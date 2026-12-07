@@ -228,6 +228,14 @@ summary:hover { color: var(--ink); }
 .vide { text-align: center; padding: 48px 20px; }
 .vide code { background: var(--surface-2); padding: 1px 6px; border-radius: 4px; font-size: 13px; }
 
+.site-nav { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 18px; }
+.site-nav a {
+  color: var(--ink-2); text-decoration: none; font-size: 14px;
+  padding: 6px 12px; border-radius: 999px; border: 1px solid transparent;
+}
+.site-nav a:hover { color: var(--ink); border-color: var(--border); }
+.site-nav a[aria-current="page"] { color: var(--ink); background: var(--surface-2); border-color: var(--border); }
+
 footer.wrap { padding-top: 28px; padding-bottom: 40px; font-size: 13px; color: var(--muted); }
 footer p { margin: 4px 0; }
 
@@ -256,6 +264,10 @@ footer p { margin: 4px 0; }
 <body>
 
 <header class="wrap">
+  <nav class="site-nav" aria-label="Portail">
+    <a href="./" aria-current="page">Le climat hivernal</a>
+    <a href="circulation.html">Circulation atmosphérique</a>
+  </nav>
   <p class="kicker">Portail climatique perso</p>
   <h1 id="titre">Le climat hivernal</h1>
   <p class="lede" id="lede">Chargement des données…</p>

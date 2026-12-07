@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circulation atmosphérique · régimes de temps</title>
+<meta name="description" content="Portail climatique perso : les régimes de temps nord-atlantiques / européens de Grams et leurs anomalies de température et de pression en hiver (ERA5, 1991-2020).">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/exo-2@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/exo-2@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/exo-2@5/700.css">
+<style>
+:root {
+  color-scheme: dark;
+  --page: #060A13;
+  --panel: #0A1220;
+  --panel-2: #0F1A2C;
+  --ink: #E6EDF7;
+  --ink-2: #A9B6CB;
+  --muted: #74839C;
+  --line: rgba(160, 190, 230, 0.12);
+  --line-2: rgba(160, 190, 230, 0.22);
+  --glow: 0 0 0 1px var(--line), 0 10px 40px rgba(0, 0, 0, .45);
+  --wr: #E6EDF7;
+  --wr-fond: #808080;
+  --titre: "Exo 2", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink);
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(68, 110, 190, .14), transparent 60%),
+    radial-gradient(900px 500px at -10% 20%, rgba(120, 70, 200, .10), transparent 60%),
+    var(--page);
+  background-attachment: fixed;
+  font: 15px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 18px; }
+a { color: #9EC5F4; }
+:focus-visible { outline: 2px solid #9EC5F4; outline-offset: 3px; }
+
+/* Navigation commune au portail */
+.site-nav { display: flex; flex-wrap: wrap; gap: 4px; padding-top: 18px; }
+.site-nav a {
+  color: var(--ink-2); text-decoration: none; font-size: 14px;
+  padding: 6px 12px; border-radius: 999px; border: 1px solid transparent;
+}
+.site-nav a:hover { color: var(--ink); border-color: var(--line-2); }
+.site-nav a[aria-current="page"] { color: var(--ink); background: rgba(255,255,255,.06); border-color: var(--line-2); }
+
+header.hero { padding-top: 28px; padding-bottom: 8px; }
+.kicker { margin: 0 0 8px; color: var(--muted); font: 600 12px/1 var(--titre); letter-spacing: .18em; text-transform: uppercase; }
+h1 { margin: 0; font: 700 clamp(30px, 5vw, 46px)/1.08 var(--titre); letter-spacing: -.01em; }
+h1 .grad {
+  background: linear-gradient(90deg, #B799CD, #9999FF 35%, #85C8BD 65%, #FFE559);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.lede { margin: 14px 0 0; max-width: 78ch; color: var(--ink-2); font-size: 16px; }
+
+h2 { margin: 0; font: 600 22px/1.2 var(--titre); letter-spacing: .01em; }
+.section { margin-top: 44px; }
+.section-intro { margin: 6px 0 0; color: var(--ink-2); max-width: 80ch; }
+
+/* Barre des fréquences */
+.freq { margin-top: 22px; }
+.freq-bar {
+  display: flex; height: 14px; border-radius: 999px; overflow: hidden;
+  box-shadow: 0 0 0 1px var(--line), 0 0 24px rgba(120, 140, 255, .12);
+}
+.freq-bar button { border: 0; padding: 0; cursor: pointer; background: var(--c); opacity: .55; transition: opacity .15s, filter .15s; }
+.freq-bar button:hover { opacity: .85; }
+.freq-bar button[aria-pressed="true"] { opacity: 1; filter: drop-shadow(0 0 6px var(--c)); }
+.freq-leg { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+.freq-leg span { font-variant-numeric: tabular-nums; }
+
+/* Sélecteur de régime */
+.pills { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 8px; margin-top: 18px; }
+.pill {
+  --c: #888;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  padding: 10px 12px 9px; border-radius: 12px; cursor: pointer; text-align: left;
+  background: var(--panel); color: var(--ink-2); font: inherit;
+  border: 1px solid var(--line); position: relative; overflow: hidden;
+  transition: border-color .15s, background .15s, transform .15s;
+}
+.pill::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--c); opacity: .7; }
+.pill:hover { border-color: var(--line-2); transform: translateY(-1px); }
+.pill .code { font: 700 17px/1.1 var(--titre); color: var(--ct); letter-spacing: .02em; }
+.pill .nom { font-size: 12.5px; line-height: 1.25; }
+.pill[aria-pressed="true"] {
+  color: var(--ink); background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)), var(--panel);
+  border-color: var(--ct); box-shadow: 0 0 0 1px var(--ct), 0 0 22px -6px var(--ct);
+}
+.pill[aria-pressed="true"]::before { opacity: 1; width: 4px; }
+
+/* Panneau de détail */
+.detail {
+  margin-top: 16px; border-radius: 18px; padding: 22px 22px 18px;
+  background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.01)), var(--panel);
+  box-shadow: var(--glow); border-top: 2px solid var(--wr);
+}
+.detail-head { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: flex-end; justify-content: space-between; }
+.detail-titre { margin: 0; font: 700 clamp(24px, 3.4vw, 32px)/1.1 var(--titre); color: var(--wr); }
+.detail-titre small { display: block; margin-top: 4px; font: 500 14px/1.2 var(--titre); color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+.stats { display: flex; gap: 10px; flex-wrap: wrap; }
+.stat { background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 12px; padding: 8px 14px; min-width: 110px; }
+.stat .v { font: 700 24px/1.1 var(--titre); font-variant-numeric: tabular-nums; }
+.stat .l { font-size: 12px; color: var(--muted); }
+.lecture { margin: 14px 0 0; max-width: 92ch; color: var(--ink-2); }
+.lecture strong { color: var(--ink); font-weight: 600; }
+.figs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+figure { margin: 0; }
+.fig-btn {
+  display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 12px;
+  overflow: hidden; cursor: zoom-in; background: #050911; position: relative;
+}
+.fig-btn img { display: block; width: 100%; height: auto; aspect-ratio: 2400 / 2010; }
+.fig-btn:hover { border-color: var(--line-2); }
+.fig-btn .zoom {
+  position: absolute; right: 10px; top: 10px; font-size: 12px; color: var(--ink-2);
+  background: rgba(6,10,19,.75); border: 1px solid var(--line-2); border-radius: 999px; padding: 3px 9px;
+  opacity: 0; transition: opacity .15s;
+}
+.fig-btn:hover .zoom, .fig-btn:focus-visible .zoom { opacity: 1; }
+figcaption { margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+
+/* Planches */
+.seg { display: inline-flex; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; margin-top: 14px; }
+.seg button { border: 0; background: transparent; color: var(--ink-2); font: 500 14px/1 var(--titre); padding: 8px 16px; border-radius: 999px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: rgba(255,255,255,.09); color: var(--ink); }
+.planche { max-width: 900px; margin: 14px auto 0; }
+.planche .fig-btn img { aspect-ratio: 3600 / 5100; }
+
+/* Texte */
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-top: 16px; }
+.carte-txt { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+.carte-txt h3 { margin: 0 0 6px; font: 600 16px/1.3 var(--titre); color: var(--ink); }
+.carte-txt p, .carte-txt li { color: var(--ink-2); font-size: 14px; }
+.carte-txt ul { margin: 6px 0 0; padding-left: 18px; }
+.carte-txt li { margin: 5px 0; }
+.carte-txt p { margin: 6px 0 0; }
+
+footer.wrap { padding-top: 36px; padding-bottom: 44px; font-size: 12.5px; color: var(--muted); }
+footer p { margin: 4px 0; max-width: 110ch; }
+
+/* Visionneuse */
+dialog.lb { padding: 0; border: 0; background: transparent; max-width: 96vw; max-height: 94vh; }
+dialog.lb::backdrop { background: rgba(3, 5, 10, .88); backdrop-filter: blur(4px); }
+dialog.lb img { display: block; max-width: 96vw; max-height: 90vh; width: auto; height: auto; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+dialog.lb .fermer {
+  position: fixed; top: 14px; right: 16px; width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid var(--line-2); background: rgba(10,18,32,.9); color: var(--ink); font-size: 20px; cursor: pointer;
+}
+dialog.lb .hd { position: fixed; bottom: 14px; right: 16px; font-size: 13px; }
+
+@media (max-width: 820px) {
+  .figs { grid-template-columns: 1fr; }
+  .detail { padding: 18px 14px 14px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav class="site-nav" aria-label="Portail">
+    <a href="./">Le climat hivernal</a>
+    <a href="circulation.html" aria-current="page">Circulation atmosphérique</a>
+  </nav>
+</div>
+
+<header class="wrap hero">
+  <p class="kicker">Portail climatique perso · Euro-Atlantique</p>
+  <h1>Circulation atmosphérique<br><span class="grad">les régimes de temps en hiver</span></h1>
+  <p class="lede">La circulation de l'atmosphère au-dessus de l'Atlantique nord et de l'Europe s'organise en quelques configurations récurrentes et persistantes : les <strong>régimes de temps</strong>. Chacun laisse une empreinte typique sur la pression et sur les températures. Ces cartes montrent, pour chacun des 7 régimes de Grams (et les jours sans régime), l'écart moyen à la normale des hivers (décembre-janvier-février) 1991-2020.</p>
+</header>
+
+<main class="wrap">
+
+  <section class="section" aria-labelledby="h-explorer">
+    <h2 id="h-explorer">Explorer les régimes</h2>
+    <p class="section-intro">Choisis un régime : la carte de pression montre où se placent les anticyclones et les dépressions, la carte de température montre où il fait plus doux ou plus froid que d'habitude. Clique sur une carte pour l'agrandir.</p>
+
+    <div class="freq" aria-label="Fréquence des régimes, hivers 1991-2020">
+      <div class="freq-bar" id="freq-bar"></div>
+      <div class="freq-leg"><span>Part des jours d'hiver 1991-2020 dans chaque régime</span><span id="freq-total"></span></div>
+    </div>
+
+    <div class="pills" id="pills" role="group" aria-label="Régimes de temps"></div>
+
+    <article class="detail" id="detail" aria-live="polite">
+      <div class="detail-head">
+        <h3 class="detail-titre" id="d-titre"></h3>
+        <div class="stats">
+          <div class="stat"><div class="v" id="d-jours"></div><div class="l">jours d'hiver</div></div>
+          <div class="stat"><div class="v" id="d-pct"></div><div class="l">des jours DJF</div></div>
+        </div>
+      </div>
+      <p class="lecture" id="d-lecture"></p>
+      <p class="lecture" id="d-france"></p>
+      <div class="figs">
+        <figure>
+          <button class="fig-btn" id="b-mslp" type="button"><img id="i-mslp" alt="" width="1600" height="1340" decoding="async"><span class="zoom">Agrandir</span></button>
+          <figcaption>Anomalie de pression au niveau de la mer (hPa) · isolignes tous les 4 hPa</figcaption>
+        </figure>
+        <figure>
+          <button class="fig-btn" id="b-t2m" type="button"><img id="i-t2m" alt="" width="1600" height="1340" decoding="async"><span class="zoom">Agrandir</span></button>
+          <figcaption>Anomalie de température à 2 m (°C)</figcaption>
+        </figure>
+      </div>
+    </article>
+  </section>
+
+  <section class="section" aria-labelledby="h-planches">
+    <h2 id="h-planches">Vue d'ensemble</h2>
+    <p class="section-intro">Les 8 situations sur une seule planche, avec la même échelle de couleurs pour toutes : on compare directement l'intensité des régimes.</p>
+    <div class="seg" role="group" aria-label="Variable">
+      <button type="button" data-var="mslp" aria-pressed="true">Pression</button>
+      <button type="button" data-var="t2m" aria-pressed="false">Température</button>
+    </div>
+    <figure class="planche">
+      <button class="fig-btn" id="b-planche" type="button"><img id="i-planche" src="img/circulation/planche_mslp.webp" alt="Planche des anomalies de pression au niveau de la mer pour les 8 situations" width="1400" height="1983" loading="lazy" decoding="async"><span class="zoom">Agrandir</span></button>
+    </figure>
+  </section>
+
+  <section class="section" aria-labelledby="h-methode">
+    <h2 id="h-methode">Comment ces cartes sont faites</h2>
+    <div class="cols">
+      <div class="carte-txt">
+        <h3>Les régimes de Grams</h3>
+        <p>Sept régimes définis toute l'année à partir de la hauteur du géopotentiel à 500 hPa (Grams, 2026), dans l'ordre et avec les couleurs recommandés par l'auteur : thalweg atlantique (AT), régime zonal (ZO), thalweg scandinave (ScTr), dorsale atlantique (AR), blocage européen (EuBL), blocage scandinave (ScBL) et blocage groenlandais (GL). Les jours où aucun régime n'est actif sont classés « sans régime ».</p>
+      </div>
+      <div class="carte-txt">
+        <h3>Méthode</h3>
+        <ul>
+          <li><strong>Régime du jour</strong> : régime majoritaire parmi les 8 pas de temps de 3 h de l'attribution « cycle de vie » du jeu de données (en cas d'égalité, « sans régime »).</li>
+          <li><strong>Données</strong> : réanalyse ERA5, moyennes journalières de la température à 2 m et de la pression au niveau de la mer.</li>
+          <li><strong>Normale</strong> : moyenne 1991-2020 de chaque jour calendaire, lissée sur 31 jours.</li>
+          <li><strong>Anomalie d'un régime</strong> : moyenne des écarts à la normale sur tous les jours d'hiver (DJF) de ce régime.</li>
+        </ul>
+      </div>
+      <div class="carte-txt">
+        <h3>À garder en tête</h3>
+        <ul>
+          <li>Ce sont des <strong>moyennes</strong> : un jour donné d'un régime peut s'écarter nettement de sa carte.</li>
+          <li>Aucun test de significativité n'est appliqué : les anomalies faibles, notamment pour « sans régime », peuvent ne pas être significatives.</li>
+          <li>La température ERA5 sur l'inlandsis groenlandais (relief, glace) est peu fiable ; les fortes anomalies qui y apparaissent sont à lire avec prudence.</li>
+          <li>La règle du régime majoritaire rend la classe « sans régime » un peu plus fréquente qu'un comptage pas de temps par pas de temps.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p><strong>Sources.</strong> Régimes de temps : Grams, C. M. (2026), <em>A life cycle definition of year-round weather regimes in the North Atlantic European region</em>, Weather and Climate Dynamics, 7, 1641-1680 ; données « Year-round North Atlantic-European Weather Regimes in ERA5 reanalyses », Zenodo, <a href="https://doi.org/10.5281/zenodo.17080145">doi:10.5281/zenodo.17080145</a>, licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+  <p>Réanalyse ERA5 (Hersbach et al., 2020), Copernicus Climate Change Service (C3S) Climate Data Store. Contains modified Copernicus Climate Change Service information 2026. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.</p>
+  <p>Traitements et cartes : portail climatique perso.</p>
+</footer>
+
+<dialog class="lb" id="lb" aria-label="Carte agrandie">
+  <button class="fermer" type="button" id="lb-fermer" aria-label="Fermer">×</button>
+  <img id="lb-img" alt="">
+  <a class="hd" id="lb-hd" href="#" target="_blank" rel="noopener">Ouvrir en haute définition ↗</a>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+  // Ordre et couleurs : Readme du jeu de données Grams V1.3 (palette « proche de l'originale »,
+  // adaptée aux daltoniens). « txt » = version éclaircie pour le fond sombre, identique aux cartes.
+  const WR = [
+    { id: 'at',   code: 'AT',   nom: 'Thalweg atlantique',   c: '#4B0082', txt: '#B799CD', jours: 346, pct: 12.8,
+      lecture: "Un <strong>creux dépressionnaire profond centré à l'ouest des îles Britanniques</strong> (environ −23 hPa). Le flux de sud-ouest amène de l'air doux sur presque toute l'Europe ; l'Atlantique nord-ouest est un peu plus frais que la normale.",
+      france: "En France : nettement plus doux que la normale, de +2 à +4 °C environ, surtout au centre et à l'est." },
+    { id: 'zo',   code: 'ZO',   nom: 'Régime zonal',         c: '#CC6677', txt: '#DE9CA7', jours: 355, pct: 13.1,
+      lecture: "La <strong>dépression d'Islande est creusée</strong> (environ −16 hPa) et les pressions sont élevées sur le sud de l'Europe (environ +8 hPa) : le flux d'ouest est renforcé, une configuration proche de la NAO positive. Douceur marquée sur l'Europe du Nord et de l'Est, froid sur le Groenland.",
+      france: "En France : plus doux que la normale, d'environ +1 à +2 °C, surtout au nord et à l'est." },
+    { id: 'sctr', code: 'ScTr', nom: 'Thalweg scandinave',   c: '#DDCC77', txt: '#E9DEA7', jours: 324, pct: 12.0,
+      lecture: "Un <strong>thalweg sur la Scandinavie</strong> (environ −14 hPa) face à un <strong>anticyclone sur l'Atlantique central</strong> (environ +13 hPa). Les anomalies de température restent modérées : douceur vers l'est de l'Europe, fraîcheur de l'Islande au Groenland.",
+      france: "En France : proche de la normale à légèrement doux." },
+    { id: 'ar',   code: 'AR',   nom: 'Dorsale atlantique',   c: '#FFD700', txt: '#FFE559', jours: 252, pct: 9.3,
+      lecture: "Une <strong>dorsale anticyclonique puissante sur l'Atlantique nord-est</strong> (environ +23 hPa). Sur son flanc est, le flux de nord fait descendre de l'air froid sur la majeure partie du continent ; le sud du Groenland est au contraire plus doux.",
+      france: "En France : plus froid que la normale, d'environ −1 à −3 °C." },
+    { id: 'eubl', code: 'EuBL', nom: 'Blocage européen',     c: '#44AA99', txt: '#85C8BD', jours: 279, pct: 10.3,
+      lecture: "Un <strong>anticyclone centré sur la mer du Nord</strong> (environ +21 hPa) bloque le flux d'ouest. Froid sur l'Europe centrale et orientale ; douceur en Islande et dans le nord de la Scandinavie.",
+      france: "En France : plus froid que la normale, d'environ −1 à −3 °C." },
+    { id: 'scbl', code: 'ScBL', nom: 'Blocage scandinave',   c: '#117733', txt: '#64A77A', jours: 200, pct: 7.4,
+      lecture: "Un <strong>blocage anticyclonique sur la Scandinavie</strong> (environ +24 hPa, le plus intense des régimes), avec un creux à l'ouest de la péninsule Ibérique. De l'air continental froid gagne l'Europe centrale et orientale ; le Groenland et l'Islande sont nettement plus doux.",
+      france: "En France : plus froid dans le nord-est (−1 à −2 °C environ), proche de la normale ailleurs." },
+    { id: 'gl',   code: 'GL',   nom: 'Blocage groenlandais', c: '#0000FF', txt: '#9999FF', jours: 242, pct: 8.9,
+      lecture: "Un <strong>anticyclone sur le Groenland et l'Islande</strong> (environ +22 hPa) et des dépressions décalées vers le sud sur l'Atlantique (environ −13 hPa) : une configuration proche de la NAO négative. Froid sur la Scandinavie et l'Europe du Nord, douceur sur le Groenland et autour de la Méditerranée orientale.",
+      france: "En France : plus froid que la normale, d'environ −1 à −3 °C, surtout dans la moitié nord." },
+    { id: 'no',   code: 'no',   nom: 'Sans régime',          c: '#808080', txt: '#ACACAC', jours: 710, pct: 26.2,
+      lecture: "Les jours où <strong>aucun régime n'est actif</strong> : transitions et situations hétérogènes. Leur moyenne donne des anomalies faibles partout, sans structure marquée.",
+      france: "En France : proche de la normale." }
+  ];
+  const $ = (s) => document.querySelector(s);
+  const img = (id, v, hd) => 'img/circulation/' + (hd ? 'hd/' : '') + id + '_' + v + '.webp';
+  const nf1 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const nf0 = new Intl.NumberFormat('fr-FR');
+
+  // Barre des fréquences
+  const bar = $('#freq-bar');
+  WR.forEach((w) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.style.flex = String(w.jours); b.style.setProperty('--c', w.txt);
+    b.title = w.code + ' · ' + w.nom + ' : ' + nf1.format(w.pct) + ' %';
+    b.setAttribute('aria-label', w.nom + ', ' + nf1.format(w.pct) + ' % des jours');
+    b.dataset.id = w.id; b.addEventListener('click', () => choisir(w.id, true));
+    bar.appendChild(b);
+  });
+  $('#freq-total').textContent = nf0.format(WR.reduce((s, w) => s + w.jours, 0)) + ' jours au total';
+
+  // Pastilles
+  const pills = $('#pills');
+  WR.forEach((w) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'pill'; b.dataset.id = w.id;
+    b.style.setProperty('--c', w.c); b.style.setProperty('--ct', w.txt);
+    b.innerHTML = '<span class="code">' + w.code + '</span><span class="nom">' + w.nom + '</span>';
+    b.addEventListener('click', () => choisir(w.id, true));
+    pills.appendChild(b);
+  });
+  pills.addEventListener('keydown', (e) => {
+    if (!['ArrowRight', 'ArrowLeft'].includes(e.key)) return;
+    const i = WR.findIndex((w) => w.id === courant);
+    const j = (i + (e.key === 'ArrowRight' ? 1 : WR.length - 1)) % WR.length;
+    choisir(WR[j].id, true);
+    pills.querySelector('[data-id="' + WR[j].id + '"]').focus();
+    e.preventDefault();
+  });
+
+  // Précharge les cartes web pour un changement instantané
+  WR.forEach((w) => ['mslp', 't2m'].forEach((v) => { const i = new Image(); i.src = img(w.id, v); }));
+
+  let courant = null;
+  function choisir(id, maj) {
+    const w = WR.find((x) => x.id === id) || WR[0];
+    courant = w.id;
+    document.querySelectorAll('.pill, #freq-bar button').forEach((el) => el.setAttribute('aria-pressed', String(el.dataset.id === w.id)));
+    const d = $('#detail');
+    d.style.setProperty('--wr', w.txt);
+    $('#d-titre').innerHTML = w.code + ' · ' + w.nom + '<small>Hivers DJF 1991-2020 · ERA5</small>';
+    $('#d-jours').textContent = nf0.format(w.jours);
+    $('#d-pct').textContent = nf1.format(w.pct) + ' %';
+    $('#d-lecture').innerHTML = w.lecture;
+    $('#d-france').textContent = w.france;
+    $('#i-mslp').src = img(w.id, 'mslp'); $('#i-mslp').alt = 'Anomalie de pression au niveau de la mer, régime ' + w.nom;
+    $('#i-t2m').src = img(w.id, 't2m');   $('#i-t2m').alt = 'Anomalie de température à 2 m, régime ' + w.nom;
+    $('#b-mslp').onclick = () => ouvrir(img(w.id, 'mslp', true), $('#i-mslp').alt);
+    $('#b-t2m').onclick = () => ouvrir(img(w.id, 't2m', true), $('#i-t2m').alt);
+    if (maj) history.replaceState(null, '', '#' + w.id);
+  }
+  choisir((location.hash || '').slice(1) || 'at', false);
+
+  // Planches
+  let varPlanche = 'mslp';
+  document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => {
+    varPlanche = b.dataset.var;
+    document.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    $('#i-planche').src = 'img/circulation/planche_' + varPlanche + '.webp';
+    $('#i-planche').alt = 'Planche des anomalies de ' + (varPlanche === 'mslp' ? 'pression au niveau de la mer' : 'température à 2 m') + ' pour les 8 situations';
+  }));
+  $('#b-planche').addEventListener('click', () => ouvrir('img/circulation/hd/planche_' + varPlanche + '.webp', $('#i-planche').alt));
+
+  // Visionneuse
+  const lb = $('#lb');
+  function ouvrir(src, alt) {
+    $('#lb-img').src = src; $('#lb-img').alt = alt; $('#lb-hd').href = src;
+    if (typeof lb.showModal === 'function') lb.showModal(); else window.open(src, '_blank');
+  }
+  $('#lb-fermer').addEventListener('click', () => lb.close());
+  lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+})();
+</script>
+</body>
+</html>
