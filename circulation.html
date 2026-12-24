@@ -48,7 +48,7 @@
 :root[data-theme="light"] .detail { border-top: 4px solid var(--wrc); }
 :root[data-theme="light"] .freq-bar button { background: var(--cc); opacity: .6; }
 :root[data-theme="light"] .freq-bar button[aria-pressed="true"] { opacity: 1; filter: none; box-shadow: inset 0 0 0 2px #142033; }
-:root[data-theme="light"] .stat, :root[data-theme="light"] .site-nav a[aria-current="page"], :root[data-theme="light"] .seg button[aria-pressed="true"] { background: var(--panel-2); }
+:root[data-theme="light"] .stat, :root[data-theme="light"] .seg button[aria-pressed="true"] { background: var(--panel-2); }
 :root[data-theme="light"] .fig-btn .zoom, :root[data-theme="light"] dialog.lb .fermer { color: #E6EDF7; }
 :root[data-theme="light"] dialog.lb a { color: #9EC5F4; }
 
@@ -65,9 +65,6 @@
 .evitement { position: fixed; left: 16px; top: -80px; z-index: 30; clip-path: inset(50%); padding: 12px 18px; border-radius: 0 0 12px 12px; background: #0A6FD6; color: #fff !important; font-weight: 600; }
 .evitement:focus { top: 0; clip-path: none; }
 @media (max-width: 640px) {
-  .wrap.barre-haut { flex-wrap: nowrap; }
-  .barre-haut .site-nav { flex-wrap: nowrap; gap: 2px; }
-  .barre-haut .site-nav a { font-size: .8125rem; padding: 9px 10px; white-space: nowrap; }
   .theme { flex: none; width: 42px; height: 42px; padding: 0; justify-content: center; }
   .theme span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
@@ -87,14 +84,36 @@ body {
 a { color: #9EC5F4; }
 :focus-visible { outline: 2px solid #9EC5F4; outline-offset: 3px; }
 
-/* Navigation commune au portail */
-.site-nav { display: flex; flex-wrap: wrap; gap: 4px; padding-top: 18px; }
-.site-nav a {
-  color: var(--ink-2); text-decoration: none; font-size: .9375rem;
-  padding: 8px 14px; border-radius: 999px; border: 1px solid transparent;
+/* Les deux pages du portail : deux grandes tuiles */
+.barre-haut .site-nav { display: flex; flex-wrap: nowrap; gap: 12px; flex: 1 1 auto; max-width: 780px; min-width: 0; }
+.page {
+  --p: #7ED0DC; display: flex; align-items: center; gap: 14px; flex: 1 1 0; min-width: 0; min-height: 70px; padding: 11px 18px 11px 13px; border-radius: 18px; text-decoration: none; color: var(--ink);
+  border: 2px solid transparent; transition: transform .16s, box-shadow .16s;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--p) 13%, var(--panel)), var(--panel)) padding-box, linear-gradient(color-mix(in srgb, var(--p) 38%, var(--panel)), color-mix(in srgb, var(--p) 38%, var(--panel))) border-box;
 }
-.site-nav a:hover { color: var(--ink); border-color: var(--line-2); }
-.site-nav a[aria-current="page"] { color: var(--ink); background: rgba(255,255,255,.06); border-color: var(--line-2); }
+.page.circ { --p: #B799CD; }
+.page i { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: color-mix(in srgb, var(--p) 20%, transparent); }
+.page svg { width: 27px; height: 27px; fill: none; stroke: var(--p); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.page span { min-width: 0; }
+.page b { display: block; font: 700 1.1875rem/1.2 var(--titre); color: color-mix(in oklab, var(--p) 45%, var(--ink)); }
+.page small { display: block; margin-top: 2px; font-size: .875rem; line-height: 1.35; color: var(--ink-2); }
+.page:hover { transform: translateY(-2px); box-shadow: 0 10px 26px -12px var(--p); }
+.page[aria-current="page"] { background: linear-gradient(180deg, color-mix(in srgb, var(--p) 24%, var(--panel)), color-mix(in srgb, var(--p) 6%, var(--panel))) padding-box, linear-gradient(90deg, #B799CD, #9999FF 35%, #85C8BD 65%, #FFE559) border-box; box-shadow: 0 0 30px -6px var(--p); }
+.page[aria-current="page"] i { background: var(--p); }
+.page[aria-current="page"] svg { stroke: #0A0F1C; }
+.page[aria-current="page"] b { color: var(--ink); }
+:root[data-theme="light"] .page { --p: #0E7490; } :root[data-theme="light"] .page.circ { --p: #6B3FA0; }
+:root[data-theme="light"] .page[aria-current="page"] svg { stroke: #fff; }
+.site-nav a.page, .site-nav a.page:hover { font-size: 1rem; }
+@media (max-width: 720px) {
+  .wrap.barre-haut { display: block; position: relative; }
+  .barre-haut .site-nav { gap: 9px; }
+  .page { min-height: 62px; padding: 8px 9px; gap: 9px; border-radius: 16px; }
+  .page i { width: 34px; height: 34px; border-radius: 10px; } .page svg { width: 22px; height: 22px; }
+  .page b { font-size: .9375rem; line-height: 1.18; } .page small { display: none; }
+  .theme { position: absolute; right: 22px; top: calc(100% + 14px); } .kicker { padding-right: 60px; line-height: 1.5; }
+}
+@media (max-width: 370px) { .page { gap: 7px; padding: 8px 7px; } .page b { font-size: .8438rem; } .page i { width: 30px; height: 30px; } }
 
 header.hero { padding-top: 28px; padding-bottom: 8px; }
 .kicker { margin: 0 0 8px; color: var(--muted); font: 600 12px/1 var(--titre); letter-spacing: .18em; text-transform: uppercase; }
@@ -213,8 +232,8 @@ dialog.lb .hd { position: fixed; bottom: 14px; right: 16px; font-size: 13px; }
 <a class="evitement" href="#contenu">Aller au contenu</a>
 <div class="wrap barre-haut">
   <nav class="site-nav" aria-label="Pages du portail">
-    <a href="./">Le climat hivernal</a>
-    <a href="circulation.html" aria-current="page">Circulation atmosphérique</a>
+    <a class="page hiver" href="./"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2L3.8 16.8M9.6 4.2L12 6.4l2.4-2.2M9.6 19.8L12 17.6l2.4 2.2"/></svg></i><span><b>Le climat hivernal</b><small>Normales, records, vagues de froid</small></span></a>
+    <a class="page circ" href="circulation.html" aria-current="page"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5h11a3 3 0 1 0-3-3M3 14.5h15a2.8 2.8 0 1 1-2.8 2.8M3 12h6"/></svg></i><span><b>Circulation atmosphérique</b><small>Les 7 régimes de temps en hiver</small></span></a>
   </nav>
     <button type="button" class="theme" id="theme">
       <svg class="soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7"/></svg>
