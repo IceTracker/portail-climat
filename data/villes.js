@@ -1,1 +1,1 @@
-window.PORTAIL_VILLES = ["dijon"];
+window.PORTAIL_VILLES = ["dijon","bergerac","metz","saint-girons"];
