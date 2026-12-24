@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Climat hivernal</title>
-<meta name="description" content="Vagues de froid, anomalies mois par mois, jours de gel et distribution des températures : le climat hivernal de plusieurs villes françaises depuis 1990-91.">
+<meta name="description" content="Vagues de froid, anomalies mois par mois, jours de gel et distribution des températures : le climat hivernal de plusieurs villes françaises depuis 1980-81.">
 <meta property="og:title" content="Le climat hivernal, ville par ville">
-<meta property="og:description" content="Vagues de froid, anomalies, gel et distribution des températures des hivers 1990-91 à 2025-26, d'après les données Météo-France.">
+<meta property="og:description" content="Vagues de froid, anomalies, gel et distribution des températures des hivers 1980-81 à 2025-26, d'après les données Météo-France.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#060A13">
 <script>try { if (localStorage.getItem('portail-theme') === 'clair') document.documentElement.dataset.theme = 'light'; } catch (e) { /* thème sombre par défaut */ }</script>
@@ -986,7 +986,7 @@ footer p { margin: 4px 0; }
       const b = h('button', { type: 'button', class: 'ville', 'data-ville': s, 'aria-pressed': String(s === etat.slug) }, [
         h('strong', { text: m.ville }),
         h('span', { class: 'v-info', text: `Normale ${fmtT(m.normale_djf)}` }),
-        h('span', { class: 'v-info', text: ta.pente_decennie == null ? '' : `${signe(ta.pente_decennie, 1)}\u00a0°C par décennie` }),
+        h('span', { class: 'v-info', text: ta.pente_decennie == null ? '' : `${signe(ta.pente_decennie, 1)}\u00a0°C par décennie depuis ${labelHiver(ta.x_debut)}` }),
         ray]);
       b.addEventListener('click', () => changerVille(s, etat.hiver));
       return b;
@@ -1436,10 +1436,10 @@ footer p { margin: 4px 0; }
       el('rect', Object.assign({ class: 'case', 'fill-opacity': force }, geo), g);
       zoneHiver(g, r, { x: xa, y: M.t, width: lc, height: ih + 12 + hFrise + 4 }, tipBarre);
     });
-    const pasX = etroit ? 10 : 5;
+    const pasX = !etroit ? 5 : C.hivers.length > 40 ? 15 : 10;
     C.hivers.forEach((r) => {
       if ((r.hiver - C.hivers[0].hiver) % pasX === 0)
-        txt('text', { x: x(r.hiver + 0.04), y: H - 7, 'text-anchor': 'middle', class: 'tick' }, r.label, svg);
+        txt('text', { x: Math.min(x(r.hiver + 0.04), W - 27), y: H - 7, 'text-anchor': 'middle', class: 'tick' }, r.label, svg);
     });
     el('line', { x1: M.l, x2: W - M.r, y1: ys, y2: ys, class: 'line-seuil', 'pointer-events': 'none' }, svg);
     if (aPic(m)) { const yp = Math.round(y(m.seuil_pic)) + 0.5; el('line', { x1: M.l, x2: W - M.r, y1: yp, y2: yp, class: 'line-pic', 'pointer-events': 'none' }, svg); }
@@ -1534,10 +1534,10 @@ footer p { margin: 4px 0; }
     return `M${x},${yBase}V${yFin - r}Q${x},${yFin} ${x + r},${yFin}H${x + w - r}Q${x + w},${yFin} ${x + w},${yFin - r}V${yBase}Z`;
   }
   function etiquettesHivers(svg, lignes, M, W, H, bande) {
-    const tous = W < 560 ? 10 : 5;
+    const tous = W >= 560 ? 5 : lignes.length > 40 ? 15 : 10;
     lignes.forEach((r, i) => {
       if ((r.hiver - lignes[0].hiver) % tous === 0)
-        txt('text', { x: M.l + bande * (i + 0.5), y: H - 6, 'text-anchor': 'middle', class: 'tick' }, r.label, svg);
+        txt('text', { x: Math.min(M.l + bande * (i + 0.5), W - 27), y: H - 6, 'text-anchor': 'middle', class: 'tick' }, r.label, svg);
     });
   }
   function marqueSelection(g, cx, bw, yBas) {
@@ -1973,6 +1973,9 @@ footer p { margin: 4px 0; }
   }
   function textesDistribution() {
     const m = C.meta, tri = toutesValeurs(C), comp = comparaison();
+    // Villes dont la série démarre après les autres : leur distribution ne couvre pas la même période
+    const premier1 = Math.min(...etat.ordre.map((k) => villes[k].meta.hiver_analyse[0]));
+    const tardives = etat.ordre.filter((k) => villes[k].meta.hiver_analyse[0] > premier1);
     const p = (q) => quantile(tri, q / 100);
     const dernier = C.hivers[C.hivers.length - 1].label, per = `${labelHiver(m.hiver_analyse[0])} à ${dernier}`;
     $('#titre-dist').textContent = etat.distVue === 'densite' ? 'Fréquence de chaque température, de P1 à P99' : 'Température de chaque percentile, de P1 à P99';
@@ -1986,23 +1989,25 @@ footer p { margin: 4px 0; }
     $('#legend-dist').replaceChildren(...leg);
     $('#note-dist').textContent = `${nf0.format(tri.length)} jours. ` +
       (etat.distVue === 'densite' ? `Les barres comptent les jours par tranche de 1 °C, la courbe en est un lissage (noyau gaussien, largeur ${fmt(largeur(tri), 1)} °C). ` : '') +
-      `Le P${m.percentile} de ce graphique (${fmtT(p(m.percentile))}) porte sur toute la période ; le seuil des vagues de froid (${fmtJ(m.seuil)}) porte seulement sur la référence ${m.hiver_ref[0]}-${m.hiver_ref[1]}.`;
+      `Le P${m.percentile} de ce graphique (${fmtT(p(m.percentile))}) porte sur toute la période ; le seuil des vagues de froid (${fmtJ(m.seuil)}) porte seulement sur la référence ${m.hiver_ref[0]}-${m.hiver_ref[1]}.` +
+      (tardives.length ? ` Attention en comparant les villes : ${tardives.map((k) => `la série de ${villes[k].meta.ville} commence seulement en ${labelHiver(villes[k].meta.hiver_analyse[0])}`).join(', ')}, sans les hivers précédents.` : '');
     // Tableau : une ligne par ville
     const ps = [1, 5, 10, 25, 50, 75, 90, 95, 99];
     $('#sum-pct').textContent = etat.ordre.length > 1 ? 'Tableau des percentiles, toutes les villes' : 'Tableau des percentiles';
     $('#tab-pct').replaceChildren(
       h('thead', null, [h('tr', null, [h('th', { scope: 'col', text: 'Ville' }), ...ps.map((q) => h('th', { scope: 'col', class: 'num', text: 'P' + q }))])]),
       h('tbody', null, etat.ordre.map((k) => h('tr', { class: k === etat.slug ? 'courant' : '' }, [
-        h('th', { scope: 'row', text: villes[k].meta.ville }),
+        h('th', { scope: 'row', text: villes[k].meta.ville + (tardives.includes(k) ? ` (dès ${labelHiver(villes[k].meta.hiver_analyse[0])})` : '') }),
         ...ps.map((q) => h('td', { class: 'num', text: fmtT(quantile(toutesValeurs(villes[k]), q / 100)) }))]))));
   }
   function majDistribution() { if (!C) return; choixComparaison(); textesDistribution(); dessinerDistribution(); typo(); }
   // Espaces insécables avant la ponctuation double, les unités et autour de « p = »
   function typo() {
-    document.querySelectorAll('.lede, .rubrique-intro, .essentiel, .note, .t-sub, .aide p, .mois-tete p, .methode li').forEach((e) => {
+    document.querySelectorAll('.lede, .rubrique-intro, .v-info, .essentiel, .note, .t-sub, .aide p, .mois-tete p, .methode li').forEach((e) => {
       const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
       while (w.nextNode()) {
-        const n = w.currentNode, t = n.data.replace(/ (?=[;:?!%»]|°C|j\b|= |< )/g, '\u00a0').replace(/([=<]) (?=\d)/g, '$1\u00a0').replace(/« /g, '«\u00a0');
+        const n = w.currentNode, t = n.data.replace(/ (?=[;:?!%»]|°C|j\b|= |< )/g, '\u00a0').replace(/([=<]) (?=\d)/g, '$1\u00a0').replace(/« /g, '«\u00a0')
+          .replace(/\b((?:19|20)\d\d)-(\d\d|(?:19|20)\d\d)\b/g, '$1\u2060-\u2060$2');   // « 1980-81 » ne se coupe pas en fin de ligne
         if (t !== n.data) n.data = t;
       }
     });
