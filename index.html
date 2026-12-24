@@ -255,6 +255,9 @@ summary:hover { color: var(--ink); }
 .apparait { animation: apparait .7s ease-out .25s both; }
 @keyframes apparait { from { opacity: 0; } }
 .line-norm { fill: none; stroke: var(--ink-2); stroke-width: 1.6; stroke-linejoin: round; }
+.line-pic { stroke: var(--froid-vif); stroke-width: 1.6; stroke-dasharray: 1.5 5; stroke-linecap: round; }
+.pic-jour { fill: var(--froid-vif); stroke: var(--surface, #0B1120); stroke-width: 1; }
+.k-pic { width: 9px; height: 9px; background: var(--froid-vif); transform: rotate(45deg); border-radius: 1px; }
 .line-seuil { stroke: var(--froid-vif); stroke-width: 1.4; stroke-dasharray: 5 5; }
 .line-ref { stroke: var(--ink-2); stroke-width: 1.4; stroke-dasharray: 5 5; }
 .band-top { fill: var(--froid-vif); }
@@ -656,6 +659,8 @@ footer p { margin: 4px 0; }
   const phraseNulle = (t, u) => `${sensTendance(t)} significative au seuil de 5 % (Mann-Kendall, ${fmtP(t.p)}). La pente de Sen est nulle, car beaucoup d'hivers sont à égalité ; ` +
     `les moindres carrés donnent ${signe(t.pente_ols_decennie, 1)}${u} par décennie`;
   const fmtT = (v) => (v == null || isNaN(v)) ? '—' : fmt(v, 1) + '\u00a0°C';
+  // Une température du jour est (Tn + Tx) / 2 : elle peut finir par 5 centièmes (−9,55). On ne l'arrondit pas.
+  const fmtJ = (v) => (v == null || isNaN(v)) ? '—' : fmt(v, Math.round(Math.abs(v) * 100) % 10 ? 2 : 1) + '\u00a0°C';
   const fmtEcart = (v) => (v == null || isNaN(v)) ? '—' : signe(v, 1) + '\u00a0°C';
   const parseISO = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)); };
   const dfLong = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -815,7 +820,8 @@ footer p { margin: 4px 0; }
   let C = null; // ville courante préparée
 
   function preparer(D) {
-    const jours = D.quotidien.d.map((d, i) => ({ d, t: D.quotidien.t[i], e: D.quotidien.e[i] }));
+    const jours = D.quotidien.d.map((d, i) => ({ d, t: D.quotidien.t[i], e: D.quotidien.e[i],
+      tn: D.quotidien.tn ? D.quotidien.tn[i] : null, tx: D.quotidien.tx ? D.quotidien.tx[i] : null }));
     const parDate = new Map(jours.map((x) => [x.d, x]));
     const normale = new Map(D.normale_quotidienne.md.map((md, i) => [md, D.normale_quotidienne.t[i]]));
     const hivers = colonnesVersLignes(D.hivers);
@@ -958,9 +964,11 @@ footer p { margin: 4px 0; }
   }
 
   // ---------- En-tête & tuiles -------------------------------------------
+  const aPic = (m) => m.seuil_pic != null && m.pic_min > 0;
   function phraseDefinition(m) {
-    return `au moins ${m.duree_min} jours consécutifs avec une ${m.variable_libelle} sous ${fmtT(m.seuil)}, ` +
-      `le ${m.percentile}e percentile des jours d'hiver (décembre-février) ${m.hiver_ref[0]}-${m.hiver_ref[1]}`;
+    return `au moins ${m.duree_min} jours consécutifs avec une ${m.variable_libelle} sous ${fmtJ(m.seuil)}, ` +
+      `le ${m.percentile}e percentile des jours d'hiver (décembre-février) ${m.hiver_ref[0]}-${m.hiver_ref[1]}` +
+      (aPic(m) ? `, dont au moins ${m.pic_min} jour${m.pic_min > 1 ? 's' : ''} de pic sous ${fmtJ(m.seuil_pic)}, le ${m.percentile_pic}e percentile` : '');
   }
   // ---------- Cartes des villes -------------------------------------------
   function cartesVilles() {
@@ -1014,7 +1022,7 @@ footer p { margin: 4px 0; }
         s: complets.length ? `soit ${fmt(joursComplets / complets.length, 1)} par hiver en moyenne` : '' },
       { l: "Épisode le plus long", v: long ? long.duree + ' jours' : '—',
         s: long ? `du ${dateCourte(long.debut)} au ${dateCourte(long.fin)}` : 'aucun épisode' },
-      { l: 'Jour le plus froid en vague de froid', v: froid ? fmtT(froid.t_min) : '—',
+      { l: 'Jour le plus froid en vague de froid', v: froid ? fmtJ(froid.t_min) : '—',
         s: froid ? dateLongue(froid.date_t_min) : 'aucun épisode' }
     ];
     $('#tiles').replaceChildren(...t.map((x) => h('div', { class: 'tile froid' }, [
@@ -1162,14 +1170,17 @@ footer p { margin: 4px 0; }
       b.setAttribute('aria-pressed', String(actif)); b.tabIndex = actif ? 0 : -1;
     });
   }
+  const legendePic = (m) => aPic(m) ? [itemLegende(cle('k-points', 'var(--froid-vif)'), `Pic P${m.percentile_pic} (${fmtJ(m.seuil_pic)})`)] : [];
   function legendeJour() {
     const m = C.meta;
     $('#legend-jour').replaceChildren(
       itemLegende(cle('k-carre chaud'), m.variable + ' au-dessus de la normale'),
       itemLegende(cle('k-carre froid'), m.variable + ' au-dessous de la normale'),
       itemLegende(cle('k-ligne', 'var(--ink-2)'), `Normale ${m.hiver_ref[0]}-${m.hiver_ref[1]} (lissée sur 15 j)`),
-      itemLegende(cle('k-tirets', 'var(--froid-vif)'), `Seuil P${m.percentile} (${fmtT(m.seuil)})`),
-      itemLegende(cle('k-bande'), 'Vague de froid')
+      itemLegende(cle('k-tirets', 'var(--froid-vif)'), `Seuil P${m.percentile} (${fmtJ(m.seuil)})`),
+      ...legendePic(m),
+      itemLegende(cle('k-bande'), 'Vague de froid'),
+      ...(aPic(m) ? [itemLegende(cle('k-pic'), 'Jour de pic')] : [])
     );
   }
 
@@ -1179,9 +1190,10 @@ footer p { margin: 4px 0; }
     const m = C.meta, hv = etat.hiver;
     const info = C.hivers.find((x) => x.hiver === hv);
     const dates = joursHiver(hv), n = dates.length;
+    const estPic = (p) => aPic(m) && p.e != null && p.t != null && p.t < m.seuil_pic;
     const pts = dates.map((d, i) => {
       const r = C.parDate.get(d);
-      return { i, d, t: r ? r.t : null, e: r ? r.e : null, obs: !!r, norm: C.normale.get(d.slice(5)) };
+      return { i, d, tn: r ? r.tn : null, tx: r ? r.tx : null, t: r ? r.t : null, e: r ? r.e : null, obs: !!r, norm: C.normale.get(d.slice(5)) };
     });
     const eps = C.episodes.filter((e) => e.hiver === hv);
 
@@ -1199,6 +1211,7 @@ footer p { margin: 4px 0; }
     const iw = W - M.l - M.r, ih = H - M.t - M.b;
     const vals = pts.flatMap((p) => [p.t, p.norm]).filter((v) => v != null && !isNaN(v));
     vals.push(m.seuil);
+    if (aPic(m)) vals.push(m.seuil_pic);
     const lo = Math.floor((Math.min(...vals) - 2.2) / 5) * 5, hi = Math.ceil((Math.max(...vals) + 1) / 5) * 5;
     const pas = iw / n;
     const x = (i) => M.l + (i + 0.5) * pas;
@@ -1276,6 +1289,13 @@ footer p { margin: 4px 0; }
     if (dNorme) el('path', { d: 'M' + dNorme, class: 'line-norm' }, svg);
     const ys = Math.round(y(m.seuil)) + 0.5;
     el('line', { x1: M.l, x2: W - M.r, y1: ys, y2: ys, class: 'line-seuil' }, svg);
+    if (aPic(m)) {
+      const yp = Math.round(y(m.seuil_pic)) + 0.5;
+      el('line', { x1: M.l, x2: W - M.r, y1: yp, y2: yp, class: 'line-pic' }, svg);
+      // Un losange sur chaque jour de pic d'une vague de froid
+      const c = Math.max(2.6, Math.min(4.2, pas * 0.42));
+      pts.filter(estPic).forEach((p) => el('path', { d: `M${x(p.i)},${y(p.t) - c}l${c},${c}l${-c},${c}l${-c},${-c}Z`, class: 'pic-jour' }, svg));
+    }
 
     // Étiquettes directes : jour le plus froid et jour le plus doux
     const valides = pts.filter((p) => p.t != null);
@@ -1285,7 +1305,7 @@ footer p { margin: 4px 0; }
         const g = el('g', { class: ton(p.t - p.norm) }, svg);
         el('circle', { cx: x(p.i), cy: y(p.t), r: 4.5, class: 'dot' }, g);
         const anc = x(p.i) > W - 80 ? 'end' : x(p.i) < M.l + 70 ? 'start' : 'middle';
-        txt('text', { x: x(p.i), y: y(p.t) + dy, 'text-anchor': anc, class: 'direct' }, fmtT(p.t) + ' le ' + jourMois(p.d), g);
+        txt('text', { x: x(p.i), y: y(p.t) + dy, 'text-anchor': anc, class: 'direct' }, fmtJ(p.t) + ' le ' + jourMois(p.d), g);
       };
       if (pmax !== pmin) extreme(pmax, -12);
       extreme(pmin, 21);
@@ -1306,13 +1326,15 @@ footer p { margin: 4px 0; }
       } else point.setAttribute('visibility', 'hidden');
       const l = [];
       if (!p.obs && p.d > m.derniere_date) l.push({ valeur: 'pas encore de données', label: '' });
-      else l.push({ valeur: p.t != null ? fmtT(p.t) : 'donnée manquante', label: m.variable, couleur: teinte(ecart) });
+      else l.push({ valeur: p.t != null ? fmtJ(p.t) : 'donnée manquante', label: m.variable, couleur: teinte(ecart) });
+      if (p.tn != null && p.tx != null) l.push({ valeur: `${fmtT(p.tn)} / ${fmtT(p.tx)}`, label: 'Tn / Tx' });
       if (ecart != null) l.push({ valeur: fmtEcart(ecart), label: 'par rapport à la normale' });
       l.push({ valeur: fmtT(p.norm), label: 'normale' });
       if (p.e != null && C.parId.has(p.e)) {
         const e = C.parId.get(p.e);
         l.push({ valeur: 'Vague de froid', label: `${e.duree} j, ${jourMois(e.debut)} → ${jourMois(e.fin)}`, couleur: 'var(--froid-vif)' });
       }
+      if (estPic(p)) l.push({ valeur: 'Jour de pic', label: `sous le P${m.percentile_pic} (${fmtJ(m.seuil_pic)})`, couleur: 'var(--froid-vif)' });
       montrerTip(dateLongue(p.d), l, cx, cy);
     }
     function cacher() { croix.setAttribute('visibility', 'hidden'); point.setAttribute('visibility', 'hidden'); cacherTip(); }
@@ -1352,7 +1374,8 @@ footer p { margin: 4px 0; }
     const m = C.meta, ep = C.episodes;
     $('#legend-bulles').replaceChildren(
       itemLegende(cle('k-bulle'), `Vague de froid (${m.variable} la plus basse de l'épisode)`),
-      itemLegende(cle('k-tirets', 'var(--froid-vif)'), `Seuil P${m.percentile} (${fmtT(m.seuil)})`),
+      itemLegende(cle('k-tirets', 'var(--froid-vif)'), `Seuil P${m.percentile} (${fmtJ(m.seuil)})`),
+      ...legendePic(m),
       ...legendeTon()
     );
     const max = ep.length ? ep.reduce((a, b) => (b.severite > a.severite ? b : a)) : null;
@@ -1419,6 +1442,7 @@ footer p { margin: 4px 0; }
         txt('text', { x: x(r.hiver + 0.04), y: H - 7, 'text-anchor': 'middle', class: 'tick' }, r.label, svg);
     });
     el('line', { x1: M.l, x2: W - M.r, y1: ys, y2: ys, class: 'line-seuil', 'pointer-events': 'none' }, svg);
+    if (aPic(m)) { const yp = Math.round(y(m.seuil_pic)) + 0.5; el('line', { x1: M.l, x2: W - M.r, y1: yp, y2: yp, class: 'line-pic', 'pointer-events': 'none' }, svg); }
 
     // Les plus grosses d'abord, pour que les petites restent visibles et survolables
     const ordre = [...eps].sort((a, b) => b.severite - a.severite);
@@ -1477,7 +1501,8 @@ footer p { margin: 4px 0; }
   function tipBulle(e, cx, cy) {
     const l = [
       { valeur: e.duree + ' jours', label: `du ${jourMois(e.debut)} au ${jourMois(e.fin)}` },
-      { valeur: fmtT(e.t_min), label: 'au plus bas, le ' + jourMois(e.date_t_min), couleur: 'var(--froid)' },
+      ...(e.n_pic != null ? [{ valeur: fmt(e.n_pic) + ' j', label: 'de pic' }] : []),
+      { valeur: fmtJ(e.t_min), label: 'au plus bas, le ' + jourMois(e.date_t_min), couleur: 'var(--froid)' },
       { valeur: fmtT(e.t_moy), label: "en moyenne sur l'épisode" },
       { valeur: fmt(e.severite, 1) + ' °C·j', label: 'sévérité' }
     ];
@@ -1488,7 +1513,7 @@ footer p { margin: 4px 0; }
 
   // Données produites par une ancienne version du script R : on le signale
   function alerteVersion() {
-    const ancien = !C.meta.version_donnees || C.meta.version_donnees < 2;
+    const ancien = !C.meta.version_donnees || C.meta.version_donnees < 4;
     let a = document.getElementById('alerte-version');
     if (!ancien) { if (a) a.remove(); return; }
     if (!a) {
@@ -1497,7 +1522,7 @@ footer p { margin: 4px 0; }
     }
     a.replaceChildren(h('strong', { text: '⚠ Données à régénérer. ' }),
       document.createTextNode(`Le fichier data/vdf_${C.meta.slug}.js a été produit par une ancienne version du script : ` +
-        'les tendances, le LOESS et les jours de gel ne peuvent pas s\'afficher. Relance la nouvelle version de VDF_portail.R, puis recharge la page (F5).'));
+        'ses températures ne sont pas calculées en (Tn + Tx) / 2 et le critère de pic n\'y est pas appliqué. Relance VDF_portail.R (version 4), puis recharge la page (F5).'));
   }
 
   // ---------- Rubrique : températures hivernales --------------------------
@@ -1641,7 +1666,7 @@ footer p { margin: 4px 0; }
     $('#note-ext').textContent = 'Tendances : ' + [phrase(T.tn_min, 'Tn la plus basse', ' °C'), phrase(T.tx_min, 'Tx la plus basse', ' °C')].filter(Boolean).join(' ; ') + '.';
   }
 
-  const RELANCER = 'Ce graphique a besoin de données récentes : relance VDF_portail.R (version 3), puis recharge la page.';
+  const RELANCER = 'Ce graphique a besoin de données récentes : relance VDF_portail.R (version 4), puis recharge la page.';
   function dessinerAnomalies() {
     if (!C) return;
     dessinerEcarts($('#chart-anom'), C.hivers, C.meta.tendances && C.meta.tendances.anomalie,
@@ -1956,12 +1981,12 @@ footer p { margin: 4px 0; }
     const leg = [
       itemLegende(cle('k-carre froid'), 'Au-dessous de la normale'), itemLegende(cle('k-carre chaud'), 'Au-dessus de la normale'),
       itemLegende(cle('k-ligne', 'var(--ink-2)'), `Normale (${fmtT(m.normale_djf)})`),
-      itemLegende(cle('k-tirets', 'var(--froid-vif)'), `Seuil de vague de froid (${fmtT(m.seuil)})`)];
+      itemLegende(cle('k-tirets', 'var(--froid-vif)'), `Seuil de vague de froid (${fmtJ(m.seuil)})`)];
     if (comp) leg.push(itemLegende(cle('k-tirets', 'var(--fort)'), comp.nom));
     $('#legend-dist').replaceChildren(...leg);
     $('#note-dist').textContent = `${nf0.format(tri.length)} jours. ` +
       (etat.distVue === 'densite' ? `Les barres comptent les jours par tranche de 1 °C, la courbe en est un lissage (noyau gaussien, largeur ${fmt(largeur(tri), 1)} °C). ` : '') +
-      `Le P${m.percentile} de ce graphique (${fmtT(p(m.percentile))}) porte sur toute la période ; le seuil des vagues de froid (${fmtT(m.seuil)}) porte seulement sur la référence ${m.hiver_ref[0]}-${m.hiver_ref[1]}.`;
+      `Le P${m.percentile} de ce graphique (${fmtT(p(m.percentile))}) porte sur toute la période ; le seuil des vagues de froid (${fmtJ(m.seuil)}) porte seulement sur la référence ${m.hiver_ref[0]}-${m.hiver_ref[1]}.`;
     // Tableau : une ligne par ville
     const ps = [1, 5, 10, 25, 50, 75, 90, 95, 99];
     $('#sum-pct').textContent = etat.ordre.length > 1 ? 'Tableau des percentiles, toutes les villes' : 'Tableau des percentiles';
@@ -2170,8 +2195,9 @@ footer p { margin: 4px 0; }
     { cle: 'debut', titre: 'Début', val: (e) => dateCourte(e.debut), flag: (e) => e.debut_tronque ? '*' : '' },
     { cle: 'fin', titre: 'Fin', val: (e) => dateCourte(e.fin), flag: (e) => e.en_cours ? 'en cours' : e.fin_tronque ? '*' : '' },
     { cle: 'duree', titre: 'Durée', val: (e) => e.duree + ' j', num: true },
-    { cle: 't_min', titre: 'T min', val: (e) => fmtT(e.t_min), num: true },
-    { cle: 't_moy', titre: 'T moy.', val: (e) => fmtT(e.t_moy), num: true },
+    { cle: 'n_pic', titre: 'Pic', val: (e) => e.n_pic == null ? '—' : e.n_pic + ' j', num: true },
+    { cle: 't_min', titre: 'Tm min', val: (e) => fmtJ(e.t_min), num: true },
+    { cle: 't_moy', titre: 'Tm moy.', val: (e) => fmtT(e.t_moy), num: true },
     { cle: 'severite', titre: 'Sévérité', val: (e) => fmt(e.severite, 1) + ' °C·j', num: true }
   ];
   function tableEpisodes() {
@@ -2229,9 +2255,13 @@ footer p { margin: 4px 0; }
     const items = [
       li('Données.', `Série quotidienne de la station ${m.station} (n° ${m.num_poste}, ${fmt(m.alti)} m), du ${dateLongue(m.premiere_date)} au ${dateLongue(m.derniere_date)}. Les valeurs marquées douteuses par Météo-France (code qualité 2) sont écartées. Ce sont des mesures contrôlées mais non homogénéisées : un changement de capteur ou d'emplacement de la station peut influencer les tendances.`),
       li('Variable.', `${m.variable_libelle.charAt(0).toUpperCase() + m.variable_libelle.slice(1)}.` +
+        (m.formule ? ` Elle est calculée pour chaque jour comme la moyenne de la minimale et de la maximale : Tm = ${m.formule}. Suivant la convention météorologique, la minimale est relevée de 18 h UTC la veille à 18 h UTC, et la maximale de 6 h UTC à 6 h UTC le lendemain. Un jour où l'une des deux manque est compté comme manquant` +
+          (m.jours_manquants != null ? ` (${fmt(m.jours_manquants)} ${pluriel(m.jours_manquants, 'jour', 'jours')} d'hiver sur la période).` : '.') : '') +
         (m.jours_remplis_tntxm > 0 ? ` Quand elle manque, elle est remplacée par (TN+TX)/2 : ${fmt(m.jours_remplis_tntxm)} jours d'hiver concernés.` : '')),
-      li('Seuil de vague de froid.', `${m.percentile}e percentile de toutes les valeurs quotidiennes de décembre, janvier et février des hivers ${labelHiver(m.hiver_ref[0])} à ${labelHiver(m.hiver_ref[1])} (période de référence ${m.hiver_ref[0]}-${m.hiver_ref[1]}, ${Math.round(100 * m.taux_ref)} % de jours disponibles) : ${fmtT(m.seuil)}. Le 10e percentile est la convention ETCCDI (Expert Team on Climate Change Detection and Indices, OMM) pour les extrêmes froids.`),
-      li('Vague de froid.', `Au moins ${m.duree_min} jours consécutifs strictement sous le seuil. Un jour manquant interrompt l'épisode. La détection se limite à la saison DJF.`),
+      li('Seuil de vague de froid.', `${m.percentile}e percentile de toutes les valeurs quotidiennes de décembre, janvier et février des hivers ${labelHiver(m.hiver_ref[0])} à ${labelHiver(m.hiver_ref[1])} (période de référence ${m.hiver_ref[0]}-${m.hiver_ref[1]}, ${Math.round(100 * m.taux_ref)} % de jours disponibles) : ${fmtJ(m.seuil)}. Le 10e percentile est la convention ETCCDI (Expert Team on Climate Change Detection and Indices, OMM) pour les extrêmes froids.`),
+      ...(aPic(m) ? [li('Pic.', `Jour de vague de froid strictement sous le ${m.percentile_pic}e percentile, calculé sur les mêmes jours de référence : ${fmtJ(m.seuil_pic)}. Ce critère écarte les séries de jours frais sans vrai coup de froid : ` +
+        `${fmt(m.suites_sans_pic)} ${pluriel(m.suites_sans_pic, 'série', 'séries')} d'au moins ${m.duree_min} jours sous le seuil ${pluriel(m.suites_sans_pic, "n'est pas retenue", 'ne sont pas retenues')} faute de pic.`)] : []),
+      li('Vague de froid.', `Au moins ${m.duree_min} jours consécutifs strictement sous le seuil${aPic(m) ? `, dont au moins ${m.pic_min} ${pluriel(m.pic_min, 'jour', 'jours')} de pic (le pic compte dans la durée : 2 jours sous le P${m.percentile} et 1 jour sous le P${m.percentile_pic} qui se suivent font une vague de froid de 3 jours)` : ''}. Un jour manquant interrompt l'épisode. La détection se limite à la saison DJF.`),
       li('Sévérité.', 'Somme, sur la durée de l\'épisode, des écarts entre le seuil et la température du jour (°C·jour).'),
       li('Hiver.', `Décembre de l'année N-1, janvier et février de l'année N (l'hiver 2012 est noté 2011-12). Les hivers avec moins de ${Math.round(100 * m.taux_min_hiver)} % de jours disponibles sont affichés en pâle et exclus des tendances.`),
       li('Anomalie.', `Température moyenne (${m.variable}) de l'hiver moins la normale DJF ${m.hiver_ref[0]}-${m.hiver_ref[1]} (${fmtT(m.normale_djf)}).`),
