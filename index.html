@@ -5,259 +5,286 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vagues de froid</title>
 <meta name="description" content="Portail climatique perso : vagues de froid hivernales détectées à partir des données quotidiennes Météo-France.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/exo-2@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/exo-2@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/exo-2@5/700.css">
 <style>
+/* =====================================================================
+   Thème néon. Règle de couleur unique pour toute la page :
+   rouge = au-dessus de la normale, bleu = au-dessous.
+   Pour changer les teintes, il suffit de modifier --chaud et --froid.
+   ===================================================================== */
 :root {
-  color-scheme: light;
-  --page: #f9f9f7;
-  --surface: #fcfcfb;
-  --surface-2: #f0efec;
-  --ink: #0b0b0b;
-  --ink-2: #52514e;
-  --muted: #898781;
-  --grid: #e1e0d9;
-  --axis: #c3c2b7;
-  --border: rgba(11, 11, 11, 0.10);
-  --wash: rgba(11, 11, 11, 0.04);
-  --series-1: #2a78d6;
-  --series-1-hover: #5598e7;
-  --series-1-strong: #1c5cab;
-  --band: rgba(42, 120, 214, 0.11);
-  --warm: #e34948;
-  --ci: rgba(11, 11, 11, 0.07);
-  --gel-1: #86b6ef;
-  --gel-2: #1c5cab;
-  --status-warning: #fab219;
-  --shadow: 0 6px 24px rgba(11, 11, 11, 0.10);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --page: #0d0d0d;
-    --surface: #1a1a19;
-    --surface-2: #262624;
-    --ink: #f0efec;
-    --ink-2: #c3c2b7;
-    --muted: #898781;
-    --grid: #2c2c2a;
-    --axis: #383835;
-    --border: rgba(255, 255, 255, 0.10);
-    --wash: rgba(255, 255, 255, 0.05);
-    --series-1: #3987e5;
-    --series-1-hover: #6da7ec;
-    --series-1-strong: #9ec5f4;
-    --band: rgba(57, 135, 229, 0.18);
-    --warm: #e66767;
-    --ci: rgba(255, 255, 255, 0.08);
-    --gel-1: #256abf;
-    --gel-2: #9ec5f4;
-    --shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
-  }
-}
-:root[data-theme="dark"] {
   color-scheme: dark;
-  --page: #0d0d0d;
-  --surface: #1a1a19;
-  --surface-2: #262624;
-  --ink: #f0efec;
-  --ink-2: #c3c2b7;
-  --muted: #898781;
-  --grid: #2c2c2a;
-  --axis: #383835;
-  --border: rgba(255, 255, 255, 0.10);
-  --wash: rgba(255, 255, 255, 0.05);
-  --series-1: #3987e5;
-  --series-1-hover: #6da7ec;
-  --series-1-strong: #9ec5f4;
-  --band: rgba(57, 135, 229, 0.18);
-  --warm: #e66767;
-  --ci: rgba(255, 255, 255, 0.08);
-  --gel-1: #256abf;
-  --gel-2: #9ec5f4;
-  --shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+  --page: #060A13;
+  --surface: #0A1220;
+  --surface-2: #0F1A2C;
+  --ink: #E6EDF7;
+  --ink-2: #A9B6CB;
+  --muted: #7F8EA8;
+  --grid: rgba(160, 190, 230, 0.08);
+  --axis: rgba(160, 190, 230, 0.34);
+  --border: rgba(160, 190, 230, 0.13);
+  --border-2: rgba(160, 190, 230, 0.26);
+  --wash: rgba(160, 190, 230, 0.07);
+  --chaud: #FF3B5C;
+  --chaud-vif: #FFA3B1;
+  --froid: #1FA2FF;
+  --froid-vif: #9ADAFF;
+  --neutre: #7F8EA8;
+  --neutre-vif: #C4CFE0;
+  --ci: rgba(230, 237, 247, 0.08);
+  --titre: "Exo 2", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
+.chaud { --t: var(--chaud); --tv: var(--chaud-vif); }
+.froid { --t: var(--froid); --tv: var(--froid-vif); }
+.neutre { --t: var(--neutre); --tv: var(--neutre-vif); }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; background: var(--page); }
 body {
-  margin: 0;
-  background: var(--page);
-  color: var(--ink);
-  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  margin: 0; color: var(--ink);
+  background:
+    radial-gradient(1000px 560px at 100% -8%, rgba(255, 59, 92, .13), transparent 62%),
+    radial-gradient(1000px 620px at -8% 6%, rgba(31, 162, 255, .16), transparent 62%),
+    var(--page);
+  background-attachment: fixed;
+  font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
-.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
-header.wrap { padding-top: 36px; padding-bottom: 20px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 18px; }
+header.wrap { padding-top: 18px; padding-bottom: 24px; }
 .kicker {
-  margin: 0 0 6px; color: var(--muted);
-  font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  margin: 0 0 8px; color: var(--muted);
+  font: 600 12px/1 var(--titre); letter-spacing: .18em; text-transform: uppercase;
 }
-h1 { margin: 0; font-size: clamp(24px, 4vw, 32px); line-height: 1.2; font-weight: 650; letter-spacing: -.01em; }
-.lede { margin: 10px 0 0; max-width: 72ch; color: var(--ink-2); }
+h1 { margin: 0; font: 700 clamp(30px, 5vw, 46px)/1.1 var(--titre); letter-spacing: -.01em; text-wrap: balance; }
+h1 .grad {
+  background: linear-gradient(90deg, var(--froid), var(--froid-vif) 38%, var(--chaud-vif) 62%, var(--chaud));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.lede { margin: 14px 0 0; max-width: 78ch; color: var(--ink-2); font-size: 16px; }
 label.field { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-2); }
 select, button { font: inherit; color: var(--ink); }
 select {
   appearance: none; -webkit-appearance: none;
-  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23898781' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center;
-  border: 1px solid var(--border); border-radius: 8px;
-  padding: 6px 30px 6px 10px; font-size: 14px; cursor: pointer;
+  background: var(--surface-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23A9B6CB' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center;
+  border: 1px solid var(--border-2); border-radius: 999px;
+  padding: 7px 32px 7px 14px; font-size: 14px; cursor: pointer; transition: border-color .15s, box-shadow .15s;
 }
-:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+select:hover { border-color: var(--froid); box-shadow: 0 0 16px -4px var(--froid); }
+option { background: var(--surface-2); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--froid-vif); outline-offset: 3px; }
 
-.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 16px; }
-.tile { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 20px; }
+.tile {
+  position: relative; border-radius: 16px; padding: 16px 18px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--t) 11%, transparent), transparent 70%), var(--surface);
+  border: 1px solid color-mix(in srgb, var(--t) 34%, transparent);
+  box-shadow: 0 0 26px -12px var(--t);
+}
 .tile .t-label { font-size: 13px; color: var(--ink-2); }
-.tile .t-value { font-size: 28px; font-weight: 600; line-height: 1.25; margin-top: 2px; }
-.tile .t-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
-
-.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px 16px; margin-top: 16px; }
-.card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
-.card h2, .card h3 { margin: 0; font-size: 17px; font-weight: 600; }
-
-.toolbar-wrap { position: sticky; top: 0; z-index: 5; background: var(--page); border-bottom: 1px solid var(--border); }
-.toolbar { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; padding-top: 10px; padding-bottom: 10px; }
-.rubriques { display: flex; flex-wrap: wrap; gap: 2px; }
-.rubriques a {
-  color: var(--ink-2); text-decoration: none; font-size: 14px;
-  padding: 6px 10px; border-radius: 7px;
+.tile .t-value {
+  font: 700 32px/1.2 var(--titre); margin-top: 4px; color: #fff;
+  text-shadow: 0 0 18px color-mix(in srgb, var(--t) 85%, transparent);
 }
-.rubriques a:hover { background: var(--wash); color: var(--ink); }
-.rubriques a[aria-current="true"] { color: var(--ink); font-weight: 600; background: var(--surface-2); }
-.rubrique { margin-top: 36px; scroll-margin-top: 64px; }
-.rubrique:first-child { margin-top: 20px; }
-.rubrique-head h2 { margin: 0; font-size: 22px; font-weight: 650; letter-spacing: -.01em; }
-.rubrique-intro { margin: 6px 0 0; color: var(--ink-2); max-width: 74ch; }
-.card { scroll-margin-top: 64px; }
+.tile .t-sub { font-size: 13px; color: var(--ink-2); margin-top: 4px; }
 
-.bar-a .m { transition: opacity .12s; }
-.bar-a .m.chaud { fill: var(--warm); }
-.bar-a .m.froid { fill: var(--series-1); }
-.bar-a.partial .m { opacity: .4; }
-.bar-a:hover .m, .bar-a.kb .m { opacity: .72; }
-.bar-a.partial:hover .m { opacity: .3; }
-.seg-gel1 { fill: var(--gel-1); }
-.seg-gel2 { fill: var(--gel-2); }
+.card {
+  background: linear-gradient(180deg, rgba(160, 190, 230, .045), rgba(160, 190, 230, .01) 40%), var(--surface);
+  border: 1px solid var(--border); border-radius: 18px; padding: 22px 24px 20px; margin-top: 18px;
+  box-shadow: 0 14px 44px rgba(0, 0, 0, .38); scroll-margin-top: 72px;
+}
+.card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px 20px; margin-bottom: 12px; }
+.card-head > div:first-child { flex: 1 1 340px; min-width: 0; }
+.card h2, .card h3 { margin: 0; font: 600 19px/1.3 var(--titre); }
+
+.toolbar-wrap {
+  position: sticky; top: 0; z-index: 5; background: rgba(6, 10, 19, .86);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+}
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; padding-top: 10px; padding-bottom: 10px; }
+.rubriques { display: flex; flex-wrap: wrap; gap: 4px; }
+.rubriques a { color: var(--ink-2); text-decoration: none; font: 500 14px/1.4 var(--titre); padding: 6px 12px; border-radius: 999px; }
+.rubriques a:hover { background: var(--wash); color: var(--ink); }
+.rubriques a[aria-current="true"] {
+  color: #fff; background: color-mix(in srgb, var(--froid) 20%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--froid) 60%, transparent), 0 0 18px -6px var(--froid);
+}
+.rubrique { margin-top: 52px; scroll-margin-top: 72px; }
+.rubrique:first-child { margin-top: 28px; }
+.rubrique-head h2 { margin: 0; font: 700 26px/1.2 var(--titre); }
+.rubrique-intro { margin: 6px 0 0; color: var(--ink-2); max-width: 78ch; }
+
+/* ---- Marques des graphiques ---- */
+.barre { stroke: var(--t); stroke-width: 1.2; transition: stroke .15s; }
+.cap { fill: var(--tv); }
+.lueur-m { fill: var(--t); }
+.plein { fill: var(--t); fill-opacity: .92; }
+.creux { fill: var(--t); fill-opacity: .16; stroke: var(--t); stroke-width: 1.2; stroke-opacity: .85; }
+.partial { opacity: .42; }
+.colonne { fill: var(--t); fill-opacity: 0; transition: fill-opacity .15s; pointer-events: none; }
+.colonne.sel { fill-opacity: .13; }
+.colonne.survol { fill-opacity: .2; }
+.survol .barre, .sel .barre { stroke: var(--tv); stroke-width: 1.8; }
+.sel-mark { fill: var(--tv); }
+.hit { fill: transparent; cursor: pointer; }
+.pousse { animation: pousse .55s cubic-bezier(.2, .8, .25, 1) both; }
+@keyframes pousse { from { transform: scaleY(0); } }
+.eclot { animation: eclot .5s cubic-bezier(.2, .9, .3, 1.15) both; }
+@keyframes eclot { from { transform: scale(0); } }
+
 .ci { fill: var(--ci); }
-.halo { fill: none; stroke: var(--surface); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
-.line-loess { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-.line-trend { fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; }
-.key-sq { width: 10px; height: 10px; border-radius: 2px; background: var(--k); display: inline-block; }
-.key-pair { display: inline-flex; gap: 2px; }
-.key-ci { width: 18px; height: 10px; border-radius: 2px; background: var(--ci); display: inline-block; }
-.bulle { fill: var(--series-1); fill-opacity: .55; stroke: var(--surface); stroke-width: 1.5; cursor: pointer; transition: fill-opacity .12s; }
-.bulle:hover, .bulle.kb { fill-opacity: .85; }
-.bulle.sel { fill-opacity: .85; stroke: var(--ink); stroke-width: 2; }
-.hit-bulle { fill: transparent; cursor: pointer; }
-.key-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--series-1); opacity: .7; display: inline-block; }
+.halo { fill: none; stroke: var(--surface); stroke-width: 6; stroke-opacity: .85; stroke-linejoin: round; stroke-linecap: round; }
+.line-loess { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.line-trend { fill: none; stroke: var(--ink-2); stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; }
+
+.bulle { stroke: var(--froid); stroke-width: 1.6; transition: stroke .15s; }
+.bulle-g { cursor: pointer; }
+.bulle-g:hover .bulle, .bulle-g.kb .bulle, .bulle-g.survol .bulle { stroke: #fff; }
+.bulle-g.sel .bulle { stroke: #fff; stroke-width: 2.4; }
+.hit-bulle { fill: transparent; }
+.tige { stroke: var(--froid); stroke-width: 1; stroke-opacity: .3; }
+.case { fill: var(--t); transition: stroke .15s; stroke: transparent; stroke-width: 1.5; }
+.case-g.sel .case { stroke: #fff; }
+.case-g.survol .case { stroke: var(--tv); }
+
+.line-t { fill: none; stroke: var(--t); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.trace { stroke-dasharray: 1; animation: trace 1s ease-out both; }
+@keyframes trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.apparait { animation: apparait .7s ease-out .25s both; }
+@keyframes apparait { from { opacity: 0; } }
+.line-norm { fill: none; stroke: var(--ink-2); stroke-width: 1.5; stroke-linejoin: round; }
+.line-seuil { stroke: var(--froid-vif); stroke-width: 1.2; stroke-dasharray: 5 5; }
+.line-ref { stroke: var(--ink-2); stroke-width: 1.2; stroke-dasharray: 5 5; }
+.band-top { fill: var(--froid-vif); }
+.dot { fill: #fff; stroke: var(--t); stroke-width: 2.5; }
+.cross { stroke: var(--ink-2); stroke-width: 1; stroke-opacity: .6; }
+.overlay { fill: transparent; cursor: crosshair; }
+.no-data { fill: var(--muted); font-size: 13px; }
+
+/* ---- Frise des hivers ---- */
+.frise { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 3px; margin: 4px 0 6px; }
+.frise button {
+  position: relative; height: 30px; padding: 0; border-radius: 6px; cursor: pointer; border: 0;
+  background: color-mix(in srgb, var(--t) var(--f), var(--surface-2));
+  transition: transform .15s, box-shadow .15s;
+}
+.frise button:hover, .frise button.survol { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--tv), 0 0 16px var(--t); }
+.frise button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px #fff, 0 0 22px 4px var(--t); z-index: 1; }
+.frise-bornes { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--muted); margin-bottom: 16px; }
+
+.frise-bornes span:first-child, .frise-bornes span:last-child { white-space: nowrap; }
+.frise-bornes span:nth-child(2) { text-align: center; }
+
+/* ---- Légendes ---- */
+.legend { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 13px; color: var(--ink-2); margin: 2px 0 12px; }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.legend i { display: inline-block; flex: none; }
+.k-carre { width: 11px; height: 11px; border-radius: 3px; background: var(--t); box-shadow: 0 0 9px var(--t); }
+.k-plein { width: 11px; height: 11px; border-radius: 3px; background: var(--ink-2); }
+.k-creux { width: 11px; height: 11px; border-radius: 3px; border: 1.5px solid var(--ink-2); }
+.k-bulle { width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid var(--froid); background: color-mix(in srgb, var(--froid) 30%, transparent); box-shadow: 0 0 9px var(--froid); }
+.k-ligne { width: 20px; height: 0; border-top: 2px solid var(--k); }
+.k-tirets { width: 20px; height: 0; border-top: 2px dashed var(--k); }
+.k-points { width: 20px; height: 0; border-top: 2px dotted var(--k); }
+.k-ci { width: 18px; height: 11px; border-radius: 3px; background: rgba(230, 237, 247, .18); }
+.k-bande { width: 14px; height: 13px; border-radius: 3px; background: color-mix(in srgb, var(--froid) 26%, transparent); border-top: 2px solid var(--froid-vif); }
+
 .alerte {
-  margin-top: 20px; padding: 12px 16px; border-radius: 10px; background: var(--surface);
-  border: 1px solid var(--border); border-left: 4px solid #fab219; font-size: 14px;
+  margin-top: 20px; padding: 12px 16px; border-radius: 12px; background: var(--surface);
+  border: 1px solid #fab219; font-size: 14px;
 }
 .alerte strong { font-weight: 600; }
-.sub { margin: 2px 0 0; font-size: 13px; color: var(--ink-2); }
-.note { margin: 10px 0 0; font-size: 13px; color: var(--ink-2); }
+.sub { margin: 3px 0 0; font-size: 14px; color: var(--ink-2); max-width: 88ch; }
+.note { margin: 12px 0 0; font-size: 13px; color: var(--ink-2); max-width: 105ch; }
 .note.muted { color: var(--muted); }
 
-.seg { display: inline-flex; background: var(--surface-2); border-radius: 9px; padding: 3px; gap: 2px; }
-.seg button {
-  border: 0; background: transparent; border-radius: 7px; padding: 5px 10px;
-  font-size: 13px; color: var(--ink-2); cursor: pointer;
+.seg { display: inline-flex; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 2px; }
+.seg button { border: 0; background: transparent; border-radius: 999px; padding: 7px 15px; font: 500 14px/1 var(--titre); color: var(--ink-2); cursor: pointer; }
+.seg button:hover { color: var(--ink); background: var(--wash); }
+.seg button[aria-pressed="true"] {
+  color: #fff; background: color-mix(in srgb, var(--froid) 24%, transparent);
+  box-shadow: inset 0 0 0 1px var(--froid), 0 0 16px -5px var(--froid);
 }
-.seg button:hover { background: var(--wash); }
-.seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
 
 .nav-hiver { display: inline-flex; align-items: center; gap: 6px; }
 .nav-hiver button {
-  width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border);
-  background: var(--surface); cursor: pointer; font-size: 16px; line-height: 1;
+  width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border-2);
+  background: var(--surface-2); cursor: pointer; font-size: 17px; line-height: 1; transition: border-color .15s, box-shadow .15s;
 }
-.nav-hiver button:hover:not(:disabled) { background: var(--wash); }
+.nav-hiver button:hover:not(:disabled) { border-color: var(--froid); box-shadow: 0 0 16px -3px var(--froid); }
 .nav-hiver button:disabled { opacity: .35; cursor: default; }
-
-.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--ink-2); margin: 2px 0 8px; }
-.legend span { display: inline-flex; align-items: center; gap: 7px; }
-.key-line { width: 18px; height: 2px; border-radius: 1px; background: var(--k); display: inline-block; }
-.key-line.thin { height: 1px; }
-.key-band { width: 14px; height: 12px; border-radius: 3px; background: var(--band); display: inline-block; }
 
 .chart { position: relative; }
 .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
-.chart svg:focus-visible { outline-offset: 4px; border-radius: 4px; }
+.chart svg:focus-visible { outline-offset: 6px; border-radius: 6px; }
 svg text { font-family: inherit; }
 .grid { stroke: var(--grid); stroke-width: 1; shape-rendering: crispEdges; }
 .axis { stroke: var(--axis); stroke-width: 1; shape-rendering: crispEdges; }
 .tick { fill: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
-.direct { fill: var(--ink-2); font-size: 12px; font-variant-numeric: tabular-nums; }
-.bar-mark { fill: var(--series-1); transition: fill .12s; }
-.bar.partial .bar-mark, .bar.partial .seg-gel1, .bar.partial .seg-gel2 { opacity: .45; }
-.bar:hover .seg-gel1, .bar:hover .seg-gel2, .bar.kb .seg-gel1, .bar.kb .seg-gel2 { opacity: .75; }
-.bar.sel .bar-mark { fill: var(--series-1-strong); }
-.bar:hover .bar-mark, .bar.kb .bar-mark { fill: var(--series-1-hover); }
-.sel-mark { fill: var(--ink-2); }
-.hit { fill: transparent; cursor: pointer; }
-.line-t { fill: none; stroke: var(--series-1); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-.line-norm { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linejoin: round; }
-.line-seuil { stroke: var(--ink-2); stroke-width: 1; shape-rendering: crispEdges; }
-.band { fill: var(--band); }
-.dot { fill: var(--series-1); stroke: var(--surface); stroke-width: 2; }
-.cross { stroke: var(--axis); stroke-width: 1; shape-rendering: crispEdges; }
-.overlay { fill: transparent; cursor: crosshair; }
-.no-data { fill: var(--muted); font-size: 13px; }
+.direct {
+  fill: var(--ink); font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; pointer-events: none;
+  paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round;
+}
 
 .table-wrap { overflow-x: auto; margin: 0 -4px; }
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
-th, td { padding: 8px 10px; text-align: left; white-space: nowrap; }
+th, td { padding: 9px 10px; text-align: left; white-space: nowrap; }
 th { font-size: 13px; font-weight: 600; color: var(--ink-2); border-bottom: 1px solid var(--axis); }
 td { border-bottom: 1px solid var(--grid); font-variant-numeric: tabular-nums; }
 td.num, th.num { text-align: right; }
-th button {
-  font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer;
-  display: inline-flex; gap: 4px; align-items: center;
-}
-th button .arrow { color: var(--muted); font-size: 11px; min-width: 8px; }
+td .k-carre { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; }
+th button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; display: inline-flex; gap: 4px; align-items: center; }
+th button .arrow { color: var(--froid-vif); font-size: 11px; min-width: 8px; }
 tbody tr.clic { cursor: pointer; }
 tbody tr.clic:hover, tbody tr.clic:focus-visible { background: var(--wash); }
-tbody tr.courant { background: var(--wash); }
+tbody tr.courant { background: color-mix(in srgb, var(--froid) 13%, transparent); }
 .flag { color: var(--muted); font-size: 12px; margin-left: 4px; }
-details { margin-top: 12px; }
+details { margin-top: 14px; }
 summary { cursor: pointer; font-size: 14px; color: var(--ink-2); padding: 4px 0; }
 summary:hover { color: var(--ink); }
 
-.methode ul { margin: 8px 0 0; padding-left: 18px; color: var(--ink-2); max-width: 80ch; }
-.methode li { margin: 6px 0; }
+.methode ul { margin: 0; padding-left: 18px; color: var(--ink-2); max-width: 90ch; }
+.methode li { margin: 7px 0; }
 .methode li strong { color: var(--ink); font-weight: 600; }
 
 .vide { text-align: center; padding: 48px 20px; }
-.vide code { background: var(--surface-2); padding: 1px 6px; border-radius: 4px; font-size: 13px; }
 
-.site-nav { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 18px; }
-.site-nav a {
-  color: var(--ink-2); text-decoration: none; font-size: 14px;
-  padding: 6px 12px; border-radius: 999px; border: 1px solid transparent;
-}
-.site-nav a:hover { color: var(--ink); border-color: var(--border); }
-.site-nav a[aria-current="page"] { color: var(--ink); background: var(--surface-2); border-color: var(--border); }
+.site-nav { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 28px; }
+.site-nav a { color: var(--ink-2); text-decoration: none; font-size: 14px; padding: 6px 12px; border-radius: 999px; border: 1px solid transparent; }
+.site-nav a:hover { color: var(--ink); border-color: var(--border-2); }
+.site-nav a[aria-current="page"] { color: var(--ink); background: rgba(255, 255, 255, .06); border-color: var(--border-2); }
 
-footer.wrap { padding-top: 28px; padding-bottom: 40px; font-size: 13px; color: var(--muted); }
+footer.wrap { padding-top: 32px; padding-bottom: 44px; font-size: 13px; color: var(--muted); }
 footer p { margin: 4px 0; }
 
 .tip {
   position: fixed; z-index: 20; pointer-events: none;
-  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
-  box-shadow: var(--shadow); padding: 8px 10px; font-size: 13px; min-width: 160px; max-width: 280px;
+  background: rgba(10, 18, 32, .95); border: 1px solid var(--border-2); border-radius: 12px;
+  box-shadow: 0 10px 34px rgba(0, 0, 0, .6); padding: 10px 13px; font-size: 13px; min-width: 170px; max-width: 300px;
 }
-.tip-head { color: var(--muted); font-size: 12px; margin-bottom: 4px; }
-.tip-row { display: flex; align-items: center; gap: 8px; margin: 2px 0; }
-.tip-key { width: 14px; height: 2px; border-radius: 1px; background: var(--k); flex: none; }
-.tip-key.band { height: 10px; border-radius: 2px; background: var(--band); }
-.tip-key.none { background: transparent; }
-.tip-val { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.tip-head { color: var(--ink-2); font: 600 13px/1.3 var(--titre); margin-bottom: 5px; }
+.tip-row { display: flex; align-items: center; gap: 8px; margin: 3px 0; }
+.tip-key { width: 9px; height: 9px; border-radius: 3px; background: var(--k); box-shadow: 0 0 8px var(--k); flex: none; }
+.tip-key.creux { background: transparent; border: 1.5px solid var(--k); box-shadow: none; }
+.tip-key.none { background: transparent; box-shadow: none; }
+.tip-val { font-weight: 600; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .tip-lab { color: var(--ink-2); }
 
-@media (max-width: 560px) {
-  .card { padding: 16px 14px 14px; }
-  .tile .t-value { font-size: 24px; }
+@media (max-width: 640px) {
+  .card { padding: 18px 14px 16px; }
+  .tiles { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tile { padding: 13px 13px; }
+  .tile .t-value { font-size: 25px; }
   .toolbar { gap: 6px 12px; padding-top: 8px; padding-bottom: 8px; }
-  .rubriques a { padding: 5px 7px; font-size: 13px; }
-  th, td { padding: 7px 8px; }
+  .rubriques a { padding: 5px 9px; font-size: 13px; }
+  .frise { grid-template-columns: repeat(calc(var(--n) / 2), 1fr); }
+  .rubrique, .card { scroll-margin-top: 112px; }
+  th, td { padding: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 </style>
 </head>
@@ -317,6 +344,7 @@ footer p { margin: 4px 0; }
           <button type="button" data-m="severite" aria-pressed="false">Sévérité</button>
         </div>
       </div>
+      <div class="legend" id="legend-hivers"></div>
       <div class="chart" id="chart-hivers"></div>
       <p class="note" id="note-hivers"></p>
       <details>
@@ -337,6 +365,8 @@ footer p { margin: 4px 0; }
           <button type="button" id="next" aria-label="Hiver suivant">›</button>
         </div>
       </div>
+      <div class="frise" id="frise" role="group" aria-label="Choisir un hiver"></div>
+      <div class="frise-bornes" id="frise-bornes"></div>
       <div class="legend" id="legend-jour"></div>
       <div class="chart" id="chart-jour"></div>
     </section>
@@ -476,12 +506,63 @@ footer p { margin: 4px 0; }
     return out;
   }
 
+  // ---------- Style néon : couleurs, lueurs, dégradés ----------------------
+  // Règle unique : rouge = au-dessus de la normale, bleu = au-dessous.
+  const ton = (ecart) => (ecart == null || isNaN(ecart) || ecart === 0) ? 'neutre' : ecart > 0 ? 'chaud' : 'froid';
+  const teinte = (ecart) => 'var(--' + ton(ecart) + ')';
+  const anime = () => performance.now() < (etat.animeJusqua || 0);
+  let compteurNeon = 0;
+  function neon(svg, W, H) {
+    const u = 'neon' + (++compteurNeon), defs = el('defs', null, svg);
+    // Lueur : deux flous superposés, l'un serré, l'autre large
+    const f = el('filter', { id: u + '-lueur', filterUnits: 'userSpaceOnUse', x: -30, y: -30, width: W + 60, height: H + 60, 'color-interpolation-filters': 'sRGB' }, defs);
+    el('feGaussianBlur', { in: 'SourceGraphic', stdDeviation: 9, result: 'large' }, f);
+    el('feGaussianBlur', { in: 'SourceGraphic', stdDeviation: 3, result: 'serre' }, f);
+    const fm = el('feMerge', null, f);
+    el('feMergeNode', { in: 'large' }, fm); el('feMergeNode', { in: 'serre' }, fm);
+    const degrade = (id, type, attrs, stops) => {
+      const g = el(type, Object.assign({ id: u + '-' + id }, attrs), defs);
+      stops.forEach(([o, c, a]) => el('stop', { offset: o, style: `stop-color:var(--${c});stop-opacity:${a}` }, g));
+    };
+    for (const c of ['chaud', 'froid', 'neutre']) {
+      degrade(c + '-haut', 'linearGradient', { x1: 0, y1: 0, x2: 0, y2: 1 }, [[0, c, 0.85], [1, c, 0.12]]);
+      degrade(c + '-bas', 'linearGradient', { x1: 0, y1: 1, x2: 0, y2: 0 }, [[0, c, 0.85], [1, c, 0.12]]);
+    }
+    degrade('orbe', 'radialGradient', { cx: 0.5, cy: 0.5, r: 0.5, fx: 0.36, fy: 0.3 }, [[0, 'froid-vif', 0.6], [0.4, 'froid', 0.3], [0.8, 'froid', 0.22], [1, 'froid', 0.62]]);
+    degrade('bande', 'linearGradient', { x1: 0, y1: 0, x2: 0, y2: 1 }, [[0, 'froid', 0.34], [1, 'froid', 0.06]]);
+    return {
+      defs, u, url: (id) => `url(#${u}-${id})`,
+      couche: (opacite) => el('g', { filter: `url(#${u}-lueur)`, opacity: opacite, 'pointer-events': 'none' }, svg)
+    };
+  }
+  // Survol lié : l'hiver survolé s'allume dans tous les graphiques à la fois
+  function lier(hiver) {
+    document.querySelectorAll('.survol').forEach((e) => e.classList.remove('survol'));
+    if (hiver != null) document.querySelectorAll('[data-h="' + hiver + '"]').forEach((e) => e.classList.add('survol'));
+  }
+  const cle = (classe, couleur) => { const i = h('i', { class: classe }); if (couleur) i.style.setProperty('--k', couleur); return i; };
+  const legendeTon = () => [
+    itemLegende(cle('k-carre chaud'), 'Hiver plus doux que la normale'),
+    itemLegende(cle('k-carre froid'), 'Hiver plus froid que la normale')
+  ];
+  function celluleEcart(v) {
+    return h('td', { class: 'num' }, [v == null ? null : cle('k-carre ' + ton(v)), document.createTextNode(fmtEcart(v))]);
+  }
+  // Zone d'un hiver : survol, clic et mise en lumière de la colonne
+  function zoneHiver(parent, r, geo, montrer) {
+    const hit = el('rect', Object.assign({ class: 'hit' }, geo), parent);
+    hit.addEventListener('pointermove', (ev) => { lier(r.hiver); montrer(r, ev.clientX, ev.clientY); });
+    hit.addEventListener('pointerleave', () => { lier(null); cacherTip(); });
+    hit.addEventListener('click', () => { cacherTip(); lier(null); choisirHiver(r.hiver, true); });
+    return hit;
+  }
+
   // ---------- Infobulle ---------------------------------------------------
   const tip = $('#tip');
   function montrerTip(entete, lignes, cx, cy) {
     tip.replaceChildren(h('div', { class: 'tip-head', text: entete }));
     for (const l of lignes) {
-      const cle = h('span', { class: 'tip-key' + (l.type === 'band' ? ' band' : l.couleur ? '' : ' none') });
+      const cle = h('span', { class: 'tip-key' + (!l.couleur ? ' none' : l.type === 'creux' ? ' creux' : '') });
       if (l.couleur) cle.style.setProperty('--k', l.couleur);
       tip.appendChild(h('div', { class: 'tip-row' }, [
         cle, h('span', { class: 'tip-val', text: l.valeur }), l.label ? h('span', { class: 'tip-lab', text: l.label }) : null
@@ -570,8 +651,10 @@ footer p { margin: 4px 0; }
       liens.forEach((a) => io.observe(document.getElementById(a.dataset.cible)));
     }
 
-    let attente = null;
+    let attente = null, largeur = $('#main').clientWidth;
     new ResizeObserver(() => {
+      if ($('#main').clientWidth === largeur) return;
+      largeur = $('#main').clientWidth;
       cancelAnimationFrame(attente);
       attente = requestAnimationFrame(() => { dessinerBarres(); dessinerBulles(); dessinerJour(); dessinerAnomalies(); dessinerGel(); });
     }).observe($('#main'));
@@ -587,6 +670,7 @@ footer p { margin: 4px 0; }
 
   function changerVille(slug, hiverDemande) {
     etat.slug = slug; C = villes[slug];
+    etat.animeJusqua = performance.now() + 700;
     $('#sel-ville').value = slug;
     const hv = C.hivers;
     let hiv = hiverDemande && hv.some((x) => x.hiver === hiverDemande) ? hiverDemande : null;
@@ -597,7 +681,7 @@ footer p { margin: 4px 0; }
     etat.hiver = hiv;
     remplirSelectHiver();
     entete(); tuiles(); dessinerBarres(); noteDecennies(); tableHivers();
-    legendeJour(); dessinerJour(); tableEpisodes(); legendeBulles(); dessinerBulles();
+    legendeHivers(); frise(); legendeJour(); dessinerJour(); tableEpisodes(); legendeBulles(); dessinerBulles();
     tuilesTemp(); legendesTemp(); dessinerAnomalies(); dessinerGel(); notesTemp(); tableTemp();
     methode(); pied(); alerteVersion();
     majHash();
@@ -606,7 +690,7 @@ footer p { margin: 4px 0; }
   function choisirHiver(hv, defiler) {
     etat.hiver = hv;
     $('#sel-hiver').value = String(hv);
-    dessinerBarres(); dessinerJour(); tableEpisodes(); dessinerBulles(); dessinerAnomalies(); dessinerGel();
+    dessinerBarres(); dessinerJour(true); majFrise(); tableEpisodes(); dessinerBulles(); dessinerAnomalies(); dessinerGel();
     majBoutons(); majHash();
     if (defiler) $('#card-jour').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -644,7 +728,7 @@ footer p { margin: 4px 0; }
     const m = C.meta;
     const dernier = C.hivers[C.hivers.length - 1];
     document.title = 'Climat hivernal · ' + m.ville;
-    $('#titre').textContent = 'Le climat hivernal à ' + m.ville;
+    $('#titre').replaceChildren(document.createTextNode('Le climat hivernal à '), h('span', { class: 'grad', text: m.ville }));
     $('#lede').textContent = `Station ${m.station} (n° ${m.num_poste}, ${fmt(m.alti)} m), ` +
       `hivers ${labelHiver(m.hiver_analyse[0])} à ${dernier.label} (décembre-février), comparés aux normales ${m.hiver_ref[0]}-${m.hiver_ref[1]}.`;
     $('#intro-vdf').textContent = `Une vague de froid, ici, c'est ${phraseDefinition(m)}.`;
@@ -667,89 +751,72 @@ footer p { margin: 4px 0; }
       { l: 'Jour le plus froid en vague de froid', v: froid ? fmtT(froid.t_min) : '—',
         s: froid ? dateLongue(froid.date_t_min) : 'aucun épisode' }
     ];
-    $('#tiles').replaceChildren(...t.map((x) => h('div', { class: 'tile' }, [
+    $('#tiles').replaceChildren(...t.map((x) => h('div', { class: 'tile froid' }, [
       h('div', { class: 't-label', text: x.l }), h('div', { class: 't-value', text: x.v }), h('div', { class: 't-sub', text: x.s })
     ])));
   }
 
   // ---------- Graphique 1 : barres par hiver ------------------------------
+  function legendeHivers() { $('#legend-hivers').replaceChildren(...legendeTon()); }
   function dessinerBarres() {
     if (!C) return;
     const boite = $('#chart-hivers');
-    const lignes = C.hivers, cle = etat.metrique, met = METRIQUES[cle];
+    const lignes = C.hivers, k0 = etat.metrique, met = METRIQUES[k0];
     $('#titre-hivers').textContent = met.titre;
     const incomplets = lignes.filter((x) => !x.complet).map((x) => x.label);
-    $('#sub-hivers').textContent = 'Clique sur un hiver pour le voir au jour le jour.' +
-      (incomplets.length ? ` Barres claires : hiver incomplet (${incomplets.join(', ')}).` : '');
+    $('#sub-hivers').textContent = 'La couleur indique si l\'hiver entier a été plus doux ou plus froid que la normale. Clique sur un hiver pour le voir au jour le jour.' +
+      (incomplets.length ? ` Barres pâles : hiver incomplet (${incomplets.join(', ')}).` : '');
 
     const W = Math.max(280, Math.round(boite.clientWidth || 700));
-    const H = W < 560 ? 220 : 270;
-    const M = { t: 24, r: 6, b: 30, l: 36 };
+    const H = W < 560 ? 230 : 300;
+    const M = { t: 28, r: 6, b: 32, l: 36 };
     const iw = W - M.l - M.r, ih = H - M.t - M.b;
-    const vmax = Math.max(0, ...lignes.map((x) => x[cle] || 0));
+    const vmax = Math.max(0, ...lignes.map((x) => x[k0] || 0));
     let pas = pasLisible(vmax || 1, 4);
     if (met.dec === 0) pas = Math.max(1, Math.round(pas));
     const ymax = Math.max(pas, Math.ceil(vmax / pas) * pas);
     const y = (v) => M.t + ih - (v / ymax) * ih;
     const bande = iw / lignes.length;
-    const bw = Math.max(2, Math.min(24, bande * 0.66));
+    const bw = Math.max(2, Math.min(20, bande * 0.62));
+    const cx = (i) => M.l + bande * (i + 0.5);
 
     const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, tabindex: 0, role: 'img',
       'aria-label': met.titre + ' — flèches gauche/droite pour parcourir, Entrée pour sélectionner' });
+    const N = neon(svg, W, H);
+    const colonnes = el('g', null, svg);
     for (let v = 0; v <= ymax + 1e-9; v += pas) {
       const yy = Math.round(y(v)) + 0.5;
       el('line', { x1: M.l, x2: W - M.r, y1: yy, y2: yy, class: v === 0 ? 'axis' : 'grid' }, svg);
       txt('text', { x: M.l - 8, y: yy + 4, 'text-anchor': 'end', class: 'tick' }, fmt(v, pas < 1 ? 1 : 0), svg);
     }
-    const tous = W < 560 ? 10 : 5;
-    const iMax = vmax > 0 ? lignes.findIndex((x) => x[cle] === vmax) : -1;
-    const groupes = [];
+    const lueur = N.couche(0.6);
     lignes.forEach((r, i) => {
-      const cx = M.l + bande * (i + 0.5), v = r[cle] || 0;
-      const g = el('g', { class: 'bar' + (r.hiver === etat.hiver ? ' sel' : '') + (r.complet ? '' : ' partial') }, svg);
-      groupes.push(g);
-      if (v > 0) el('path', { d: barreArrondie(cx - bw / 2, y(v), bw, y(0) - y(v), 4), class: 'bar-mark' }, g);
-      if (r.hiver === etat.hiver) {
-        const lw = Math.max(bw, 8);
-        el('rect', { x: cx - lw / 2, y: M.t + ih + 4, width: lw, height: 3, rx: 1.5, class: 'sel-mark' }, g);
-      }
-      if ((r.hiver - lignes[0].hiver) % tous === 0)
-        txt('text', { x: cx, y: H - 6, 'text-anchor': 'middle', class: 'tick' }, r.label, svg);
-      if (i === iMax) {
-        const anc = cx > W - 60 ? 'end' : cx < M.l + 40 ? 'start' : 'middle';
-        txt('text', { x: cx, y: y(v) - 7, 'text-anchor': anc, class: 'direct' }, met.unite(v) + ' · ' + r.label, svg);
-      }
-      const hit = el('rect', { x: M.l + bande * i, y: M.t - 10, width: bande, height: ih + 18, class: 'hit' }, g);
-      hit.addEventListener('pointermove', (ev) => tipBarre(r, ev.clientX, ev.clientY));
-      hit.addEventListener('pointerleave', cacherTip);
-      hit.addEventListener('click', () => { cacherTip(); choisirHiver(r.hiver, true); });
+      const v = r[k0] || 0, sel = r.hiver === etat.hiver, t = ton(r.anomalie);
+      colonne(colonnes, r, M.l + bande * i, M.t - 10, bande, ih + 10);
+      const g = el('g', { class: t + (sel ? ' sel' : '') + (r.complet ? '' : ' partial'), 'data-h': r.hiver }, svg);
+      if (v > 0) barreNeon(g, lueur, N, t, cx(i) - bw / 2, y(0), y(v), bw, i, r.complet);
+      if (sel) marqueSelection(g, cx(i), bw, M.t + ih);
+      zoneHiver(g, r, { x: M.l + bande * i, y: M.t - 10, width: bande, height: ih + 18 }, tipBarre);
     });
-
-    svg.addEventListener('keydown', (ev) => {
-      const n = lignes.length;
-      let i = etat.kbBarre == null ? lignes.findIndex((x) => x.hiver === etat.hiver) : etat.kbBarre;
-      if (ev.key === 'ArrowRight') i = Math.min(n - 1, i + 1);
-      else if (ev.key === 'ArrowLeft') i = Math.max(0, i - 1);
-      else if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); choisirHiver(lignes[i].hiver); $('#chart-hivers svg').focus(); return; }
-      else return;
-      ev.preventDefault();
-      etat.kbBarre = i;
-      groupes.forEach((g, k) => g.classList.toggle('kb', k === i));
-      const b = svg.getBoundingClientRect(), sc = b.width / W;
-      tipBarre(lignes[i], b.left + (M.l + bande * (i + 0.5)) * sc, b.top + (M.t + ih * 0.4) * sc);
-    });
-    svg.addEventListener('blur', () => { etat.kbBarre = null; groupes.forEach((g) => g.classList.remove('kb')); cacherTip(); });
+    etiquettesHivers(svg, lignes, M, W, H, bande);
+    const iMax = vmax > 0 ? lignes.findIndex((x) => x[k0] === vmax) : -1;
+    if (iMax >= 0) {
+      const c = cx(iMax), anc = c > W - 60 ? 'end' : c < M.l + 40 ? 'start' : 'middle';
+      txt('text', { x: c, y: y(vmax) - 9, 'text-anchor': anc, class: 'direct' }, met.unite(vmax) + ' · ' + lignes[iMax].label, svg);
+    }
+    clavierBarres(svg, lignes, null, (i) => [cx(i), M.t + ih * 0.4], tipBarre);
     boite.replaceChildren(svg);
   }
 
   function tipBarre(r, cx, cy) {
+    const c = teinte(r.anomalie);
     const l = [
-      { valeur: fmt(r.jours_vdf) + ' j', label: 'en vague de froid', couleur: etat.metrique === 'jours_vdf' ? 'var(--series-1)' : null },
-      { valeur: fmt(r.n_episodes), label: pluriel(r.n_episodes, 'épisode', 'épisodes'), couleur: etat.metrique === 'n_episodes' ? 'var(--series-1)' : null },
-      { valeur: fmt(r.severite, 1) + ' °C·j', label: 'sévérité', couleur: etat.metrique === 'severite' ? 'var(--series-1)' : null },
-      { valeur: fmtT(r.t_moy), label: `moyenne de l'hiver (${fmtEcart(r.anomalie)})` }
+      { valeur: fmt(r.jours_vdf) + ' j', label: 'en vague de froid', couleur: etat.metrique === 'jours_vdf' ? c : null },
+      { valeur: fmt(r.n_episodes), label: pluriel(r.n_episodes, 'épisode', 'épisodes'), couleur: etat.metrique === 'n_episodes' ? c : null },
+      { valeur: fmt(r.severite, 1) + ' °C·j', label: 'sévérité', couleur: etat.metrique === 'severite' ? c : null },
+      { valeur: fmtEcart(r.anomalie), label: `par rapport à la normale (${fmtT(r.t_moy)})` }
     ];
-    if (!r.complet) l.push({ valeur: Math.round(100 * r.taux_dispo) + ' %', label: r.en_cours ? 'de jours disponibles · hiver en cours' : 'de jours disponibles' });
+    if (!r.complet) l.push({ valeur: Math.round(100 * r.taux_dispo) + ' %', label: r.en_cours ? 'de jours disponibles · hiver en cours' : 'de jours disponibles' });
     montrerTip('Hiver ' + r.label, l, cx, cy);
   }
 
@@ -792,7 +859,7 @@ footer p { margin: 4px 0; }
         h('td', { class: 'num', text: fmt(x.jours_vdf) }),
         h('td', { class: 'num', text: fmt(x.severite, 1) }),
         h('td', { class: 'num', text: fmtT(x.t_moy) }),
-        h('td', { class: 'num', text: fmtEcart(x.anomalie) }),
+        celluleEcart(x.anomalie),
         h('td', { class: 'num', text: Math.round(100 * x.taux_dispo) + ' %' })
       ]);
       tr.addEventListener('click', () => choisirHiver(x.hiver, true));
@@ -803,20 +870,50 @@ footer p { margin: 4px 0; }
   }
 
   // ---------- Graphique 2 : l'hiver au jour le jour -----------------------
+  // Frise : un bouton par hiver, d'autant plus vif que l'écart à la normale est grand
+  function frise() {
+    const boite = $('#frise'), hv = C.hivers;
+    const amax = Math.max(...hv.map((x) => Math.abs(x.anomalie || 0)), 1e-9);
+    boite.style.setProperty('--n', hv.length + hv.length % 2);
+    boite.replaceChildren(...hv.map((r) => {
+      const b = h('button', { type: 'button', class: ton(r.anomalie), 'data-h': r.hiver,
+        'aria-label': `Hiver ${r.label}, ${fmtEcart(r.anomalie)} par rapport à la normale` });
+      b.style.setProperty('--f', Math.round(16 + 84 * Math.abs(r.anomalie || 0) / amax) + '%');
+      b.addEventListener('pointermove', (ev) => { lier(r.hiver); tipBarre(r, ev.clientX, ev.clientY); });
+      b.addEventListener('pointerleave', () => { lier(null); cacherTip(); });
+      b.addEventListener('click', () => { cacherTip(); choisirHiver(r.hiver); });
+      return b;
+    }));
+    boite.onkeydown = (ev) => {
+      const d = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      ev.preventDefault(); decaler(d);
+      const b = boite.querySelector('[aria-pressed="true"]'); if (b) b.focus();
+    };
+    $('#frise-bornes').replaceChildren(h('span', { text: hv[0].label }),
+      h('span', { text: 'un hiver par case, plus vive quand l\'écart à la normale est grand' }), h('span', { text: hv[hv.length - 1].label }));
+    majFrise();
+  }
+  function majFrise() {
+    document.querySelectorAll('#frise button').forEach((b) => {
+      const actif = Number(b.dataset.h) === etat.hiver;
+      b.setAttribute('aria-pressed', String(actif)); b.tabIndex = actif ? 0 : -1;
+    });
+  }
   function legendeJour() {
     const m = C.meta;
-    const item = (cle, texte) => h('span', null, [cle, document.createTextNode(texte)]);
-    const ligne = (couleur, fine) => { const s = h('span', { class: 'key-line' + (fine ? ' thin' : '') }); s.style.setProperty('--k', couleur); return s; };
     $('#legend-jour').replaceChildren(
-      item(ligne('var(--series-1)'), m.variable + ' quotidienne'),
-      item(ligne('var(--muted)'), `Normale ${m.hiver_ref[0]}-${m.hiver_ref[1]} (lissée sur 15 j)`),
-      item(ligne('var(--ink-2)', true), `Seuil P${m.percentile} (${fmtT(m.seuil)})`),
-      item(h('span', { class: 'key-band' }), 'Vague de froid')
+      itemLegende(cle('k-carre chaud'), m.variable + ' au-dessus de la normale'),
+      itemLegende(cle('k-carre froid'), m.variable + ' au-dessous de la normale'),
+      itemLegende(cle('k-ligne', 'var(--ink-2)'), `Normale ${m.hiver_ref[0]}-${m.hiver_ref[1]} (lissée sur 15 j)`),
+      itemLegende(cle('k-tirets', 'var(--froid-vif)'), `Seuil P${m.percentile} (${fmtT(m.seuil)})`),
+      itemLegende(cle('k-bande'), 'Vague de froid')
     );
   }
 
-  function dessinerJour() {
+  function dessinerJour(animer) {
     if (!C) return;
+    const mouvement = animer === true || anime();
     const m = C.meta, hv = etat.hiver;
     const info = C.hivers.find((x) => x.hiver === hv);
     const dates = joursHiver(hv), n = dates.length;
@@ -835,29 +932,34 @@ footer p { margin: 4px 0; }
 
     const boite = $('#chart-jour');
     const W = Math.max(280, Math.round(boite.clientWidth || 700));
-    const H = W < 560 ? 260 : 330;
-    const M = { t: 12, r: 10, b: 30, l: 40 };
+    const H = W < 560 ? 290 : 390;
+    const M = { t: 24, r: 10, b: 32, l: 40 };
     const iw = W - M.l - M.r, ih = H - M.t - M.b;
     const vals = pts.flatMap((p) => [p.t, p.norm]).filter((v) => v != null && !isNaN(v));
     vals.push(m.seuil);
-    const lo = Math.floor((Math.min(...vals) - 1) / 5) * 5, hi = Math.ceil((Math.max(...vals) + 1) / 5) * 5;
+    const lo = Math.floor((Math.min(...vals) - 2.2) / 5) * 5, hi = Math.ceil((Math.max(...vals) + 1) / 5) * 5;
     const pas = iw / n;
     const x = (i) => M.l + (i + 0.5) * pas;
     const y = (v) => M.t + ih - ((v - lo) / (hi - lo)) * ih;
+    const pt = (i, v) => x(i).toFixed(1) + ',' + y(v).toFixed(1);
 
     const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, tabindex: 0, role: 'img',
       'aria-label': `Température quotidienne de l'hiver ${info.label} — flèches gauche/droite pour parcourir les jours` });
+    const N = neon(svg, W, H);
 
     // Bandes des épisodes (sous tout le reste)
     const idx = new Map(dates.map((d, i) => [d, i]));
     for (const e of eps) {
       const i0 = idx.get(e.debut), i1 = idx.get(e.fin);
       if (i0 == null || i1 == null) continue;
-      el('rect', { x: M.l + i0 * pas, y: M.t, width: (i1 - i0 + 1) * pas, height: ih, class: 'band' }, svg);
+      const bx = M.l + i0 * pas, bl = (i1 - i0 + 1) * pas;
+      el('rect', { x: bx, y: M.t, width: bl, height: ih, fill: N.url('bande') }, svg);
+      el('rect', { x: bx, y: M.t - 1, width: bl, height: 2.5, rx: 1.2, class: 'band-top' }, svg);
+      txt('text', { x: bx + bl / 2, y: M.t - 8, 'text-anchor': 'middle', class: 'direct' }, e.duree + ' j', svg);
     }
     // Grille + axe des ordonnées
     const pasY = (hi - lo) > 30 ? 10 : 5;
-    for (let v = lo; v <= hi + 1e-9; v += pasY) {
+    for (let v = Math.ceil(lo / pasY) * pasY; v <= hi + 1e-9; v += pasY) {
       const yy = Math.round(y(v)) + 0.5;
       el('line', { x1: M.l, x2: W - M.r, y1: yy, y2: yy, class: v === 0 ? 'axis' : 'grid' }, svg);
       txt('text', { x: M.l - 8, y: yy + 4, 'text-anchor': 'end', class: 'tick' }, fmt(v), svg);
@@ -873,51 +975,81 @@ footer p { margin: 4px 0; }
         txt('text', { x: jj === '01' ? xx + 2 : x(i), y: H - 8, 'text-anchor': jj === '01' ? 'start' : 'middle', class: 'tick' }, lab, svg);
       }
     });
-    // Seuil, normale, série
+
+    // Tronçons sans trou de données : courbe et aire comprise entre la courbe et la normale
+    const troncons = [];
+    let tr = [];
+    for (const p of pts) { if (p.t != null && p.norm != null) tr.push(p); else if (tr.length) { troncons.push(tr); tr = []; } }
+    if (tr.length) troncons.push(tr);
+    const ligne = troncons.map((s) => 'M' + s.map((p) => pt(p.i, p.t)).join('L') + (s.length === 1 ? 'h0.1' : '')).join('');
+    const aire = troncons.map((s) => 'M' + s.map((p) => pt(p.i, p.t)).join('L') + 'L' + s.slice().reverse().map((p) => pt(p.i, p.norm)).join('L') + 'Z').join('');
+    const norme = pts.filter((p) => p.norm != null);
+    const dNorme = norme.length ? norme.map((p) => pt(p.i, p.norm)).join('L') : '';
+
+    // La normale découpe le graphique en deux : au-dessus tout est rouge, au-dessous tout est bleu
+    if (norme.length && troncons.length) {
+      const bordD = x(norme[norme.length - 1].i) + 20, bordG = x(norme[0].i) - 20;
+      const yG = y(norme[0].norm), yD = y(norme[norme.length - 1].norm);
+      const couper = (id, yb) => el('path', { d: `M${bordG},${yb}L${bordG},${yG}L${dNorme}L${bordD},${yD}L${bordD},${yb}Z` },
+        el('clipPath', { id: N.u + '-' + id }, N.defs));
+      couper('c-chaud', M.t - 30); couper('c-froid', H + 30);
+      // Dégradés en coordonnées du graphique : plus l'écart est fort, plus l'aire est vive
+      const yMoy = norme.reduce((s, p) => s + y(p.norm), 0) / norme.length;
+      for (const [c, y1] of [['chaud', M.t], ['froid', M.t + ih]]) {
+        const g = el('linearGradient', { id: N.u + '-aire-' + c, gradientUnits: 'userSpaceOnUse', x1: 0, x2: 0, y1: y1, y2: yMoy }, N.defs);
+        el('stop', { offset: 0, style: `stop-color:var(--${c});stop-opacity:.6` }, g);
+        el('stop', { offset: 1, style: `stop-color:var(--${c});stop-opacity:.1` }, g);
+      }
+      const lueur = N.couche(0.75);
+      for (const c of ['chaud', 'froid']) {
+        const clip = `url(#${N.u}-c-${c})`;
+        el('path', { d: aire, 'clip-path': clip, fill: N.url('aire-' + c), class: mouvement ? 'apparait' : '' }, svg);
+        for (const parent of [lueur, svg]) {
+          const attrs = { d: ligne, class: 'line-t' };
+          if (mouvement) { attrs.pathLength = 1; attrs.class += ' trace'; }
+          el('path', attrs, el('g', { 'clip-path': clip, class: c }, parent));
+        }
+      }
+    } else txt('text', { x: M.l + iw / 2, y: M.t + ih / 2, 'text-anchor': 'middle', class: 'no-data' }, 'Pas de données pour cet hiver', svg);
+    if (dNorme) el('path', { d: 'M' + dNorme, class: 'line-norm' }, svg);
     const ys = Math.round(y(m.seuil)) + 0.5;
     el('line', { x1: M.l, x2: W - M.r, y1: ys, y2: ys, class: 'line-seuil' }, svg);
-    const chemin = (cle) => {
-      let d = '', stylo = false;
-      for (const p of pts) {
-        const v = p[cle];
-        if (v == null || isNaN(v)) { stylo = false; continue; }
-        d += (stylo ? 'L' : 'M') + x(p.i).toFixed(1) + ',' + y(v).toFixed(1);
-        stylo = true;
-      }
-      return d;
-    };
-    el('path', { d: chemin('norm'), class: 'line-norm' }, svg);
-    el('path', { d: chemin('t'), class: 'line-t' }, svg);
-    if (!pts.some((p) => p.t != null)) txt('text', { x: M.l + iw / 2, y: M.t + ih / 2, 'text-anchor': 'middle', class: 'no-data' }, 'Pas de données pour cet hiver', svg);
 
-    // Étiquette directe : jour le plus froid de l'hiver
+    // Étiquettes directes : jour le plus froid et jour le plus doux
     const valides = pts.filter((p) => p.t != null);
     if (valides.length) {
-      const pmin = valides.reduce((a, b) => (b.t < a.t ? b : a));
-      el('circle', { cx: x(pmin.i), cy: y(pmin.t), r: 4, class: 'dot' }, svg);
-      const droite = x(pmin.i) > W * 0.72;
-      txt('text', { x: x(pmin.i) + (droite ? -9 : 9), y: y(pmin.t) + 4, 'text-anchor': droite ? 'end' : 'start', class: 'direct' },
-        fmtT(pmin.t) + ' le ' + dfCourt.format(parseISO(pmin.d)), svg);
+      const pmin = valides.reduce((a, b) => (b.t < a.t ? b : a)), pmax = valides.reduce((a, b) => (b.t > a.t ? b : a));
+      const extreme = (p, dy) => {
+        const g = el('g', { class: ton(p.t - p.norm) }, svg);
+        el('circle', { cx: x(p.i), cy: y(p.t), r: 4.5, class: 'dot' }, g);
+        const anc = x(p.i) > W - 80 ? 'end' : x(p.i) < M.l + 70 ? 'start' : 'middle';
+        txt('text', { x: x(p.i), y: y(p.t) + dy, 'text-anchor': anc, class: 'direct' }, fmtT(p.t) + ' le ' + dfCourt.format(parseISO(p.d)), g);
+      };
+      if (pmax !== pmin) extreme(pmax, -12);
+      extreme(pmin, 21);
       if (etat.kbJour == null) etat.kbJourDefaut = pmin.i;
     }
 
     // Réticule + infobulle
     const croix = el('line', { x1: 0, x2: 0, y1: M.t, y2: M.t + ih, class: 'cross', visibility: 'hidden' }, svg);
-    const point = el('circle', { cx: 0, cy: 0, r: 4, class: 'dot', visibility: 'hidden' }, svg);
+    const point = el('g', { visibility: 'hidden' }, svg);
+    const rond = el('circle', { cx: 0, cy: 0, r: 5, class: 'dot' }, point);
     const overlay = el('rect', { x: M.l, y: M.t, width: iw, height: ih, class: 'overlay' }, svg);
     function placer(i, cx, cy) {
-      const p = pts[i];
+      const p = pts[i], ecart = p.t != null && p.norm != null ? p.t - p.norm : null;
       croix.setAttribute('x1', x(i)); croix.setAttribute('x2', x(i)); croix.setAttribute('visibility', 'visible');
-      if (p.t != null) { point.setAttribute('cx', x(i)); point.setAttribute('cy', y(p.t)); point.setAttribute('visibility', 'visible'); }
-      else point.setAttribute('visibility', 'hidden');
+      if (p.t != null) {
+        rond.setAttribute('cx', x(i)); rond.setAttribute('cy', y(p.t));
+        point.setAttribute('class', ton(ecart)); point.setAttribute('visibility', 'visible');
+      } else point.setAttribute('visibility', 'hidden');
       const l = [];
       if (!p.obs && p.d > m.derniere_date) l.push({ valeur: 'pas encore de données', label: '' });
-      else l.push({ valeur: p.t != null ? fmtT(p.t) : 'donnée manquante', label: m.variable, couleur: 'var(--series-1)' });
-      l.push({ valeur: fmtT(p.norm), label: 'normale', couleur: 'var(--muted)' });
-      if (p.t != null && p.norm != null) l.push({ valeur: fmtEcart(p.t - p.norm), label: 'écart à la normale' });
+      else l.push({ valeur: p.t != null ? fmtT(p.t) : 'donnée manquante', label: m.variable, couleur: teinte(ecart) });
+      if (ecart != null) l.push({ valeur: fmtEcart(ecart), label: 'par rapport à la normale' });
+      l.push({ valeur: fmtT(p.norm), label: 'normale' });
       if (p.e != null && C.parId.has(p.e)) {
         const e = C.parId.get(p.e);
-        l.push({ valeur: 'Vague de froid', label: `${e.duree} j, ${dfCourt.format(parseISO(e.debut))} → ${dfCourt.format(parseISO(e.fin))}`, type: 'band' });
+        l.push({ valeur: 'Vague de froid', label: `${e.duree} j, ${dfCourt.format(parseISO(e.debut))} → ${dfCourt.format(parseISO(e.fin))}`, couleur: 'var(--froid-vif)' });
       }
       montrerTip(dateLongue(p.d), l, cx, cy);
     }
@@ -935,11 +1067,11 @@ footer p { margin: 4px 0; }
       const v = pts[i].t != null ? pts[i].t : (lo + hi) / 2;
       placer(i, b.left + x(i) * sc, b.top + y(v) * sc);
     }
-    svg.addEventListener('focus', () => placerClavier(etat.kbJour != null ? etat.kbJour : (etat.kbJourDefaut || 0)));
+    svg.addEventListener('focus', () => { if (svg.matches(':focus-visible')) placerClavier(etat.kbJour != null ? etat.kbJour : (etat.kbJourDefaut || 0)); });
     svg.addEventListener('blur', () => { etat.kbJour = null; cacher(); });
     svg.addEventListener('keydown', (ev) => {
       const pasK = ev.shiftKey ? 7 : 1;
-      let i = etat.kbJour != null ? etat.kbJour : 0;
+      let i = etat.kbJour != null ? etat.kbJour : (etat.kbJourDefaut || 0);
       if (ev.key === 'ArrowRight') i = Math.min(n - 1, i + pasK);
       else if (ev.key === 'ArrowLeft') i = Math.max(0, i - pasK);
       else return;
@@ -956,11 +1088,12 @@ footer p { margin: 4px 0; }
   }
   function legendeBulles() {
     const m = C.meta, ep = C.episodes;
-    $('#sub-bulles').textContent = 'Chaque bulle est un épisode : placée à sa date et à la température la plus basse atteinte, ' +
-      'avec une aire proportionnelle à sa sévérité. Clique sur une bulle pour voir l\'hiver au jour le jour.';
+    $('#sub-bulles').textContent = 'Chaque bulle est un épisode, placé à sa date et à la température la plus basse atteinte ; ' +
+      'son aire est proportionnelle à sa sévérité. La frise du bas montre tous les hivers. Clique sur une bulle ou sur un hiver pour le voir au jour le jour.';
     $('#legend-bulles').replaceChildren(
-      itemLegende(h('span', { class: 'key-dot' }), `Vague de froid (${m.variable} minimale de l'épisode)`),
-      itemLegende(trait('var(--ink-2)', true), `Seuil P${m.percentile} (${fmtT(m.seuil)})`)
+      itemLegende(cle('k-bulle'), `Vague de froid (${m.variable} minimale de l'épisode)`),
+      itemLegende(cle('k-tirets', 'var(--froid-vif)'), `Seuil P${m.percentile} (${fmtT(m.seuil)})`),
+      ...legendeTon()
     );
     const max = ep.length ? ep.reduce((a, b) => (b.severite > a.severite ? b : a)) : null;
     $('#note-bulles').textContent = max
@@ -970,9 +1103,10 @@ footer p { margin: 4px 0; }
     if (!C) return;
     const boite = $('#chart-bulles'), m = C.meta, eps = C.episodes;
     const W = Math.max(280, Math.round(boite.clientWidth || 700));
-    const H = W < 560 ? 260 : 340;
-    const rMax = W < 560 ? 15 : 26, rMin = 3;
-    const M = { t: 12 + rMax / 2, r: 12, b: 30, l: 40 };
+    const etroit = W < 560;
+    const H = etroit ? 320 : 430;
+    const rMax = etroit ? 17 : 30, rMin = 4, hFrise = etroit ? 14 : 18;
+    const M = { t: 14, r: 8, b: 30 + hFrise + 12, l: 40 };
     const iw = W - M.l - M.r, ih = H - M.t - M.b;
     const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, tabindex: 0, role: 'img',
       'aria-label': 'Vagues de froid en bulles : date, température minimale et sévérité — flèches gauche/droite pour parcourir, Entrée pour sélectionner' });
@@ -980,53 +1114,87 @@ footer p { margin: 4px 0; }
       txt('text', { x: W / 2, y: H / 2, 'text-anchor': 'middle', class: 'no-data' }, 'Aucun épisode à afficher', svg);
       boite.replaceChildren(svg); return;
     }
-    const x0 = m.hiver_analyse[0] - 1 + 334 / 365.25, x1 = m.hiver_analyse[1] + 59 / 365.25;
+    const N = neon(svg, W, H);
+    // Un hiver N est centré sur la mi-janvier N ; chaque colonne couvre une année
+    const x0 = C.hivers[0].hiver - 0.46, x1 = C.hivers[C.hivers.length - 1].hiver + 0.54;
     const x = (a) => M.l + ((a - x0) / (x1 - x0)) * iw;
     const tmin = Math.min(...eps.map((e) => e.t_min));
     const pasY = pasLisible(Math.max(1, m.seuil - tmin + 2), 5);
-    const lo = Math.floor((tmin - 0.5) / pasY) * pasY, hi = Math.ceil((m.seuil + 0.5) / pasY) * pasY;
-    const y = (v) => M.t + ih - ((v - lo) / (hi - lo)) * ih;
+    const hi = Math.ceil((m.seuil + 0.5) / pasY) * pasY;
+    let lo = Math.floor((tmin - 0.5) / pasY) * pasY;
     const sevMax = Math.max(...eps.map((e) => e.severite), 1e-9);
     const rayon = (s) => Math.max(rMin, Math.sqrt(s / sevMax) * rMax);   // aire ∝ sévérité
+    const y = (v) => M.t + ih - ((v - lo) / (hi - lo)) * ih;
+    // Assez de place en bas pour qu'aucune bulle ne morde sur la frise
+    for (let k = 0; k < 4 && eps.some((e) => y(e.t_min) + rayon(e.severite) > M.t + ih - 2); k++) lo -= pasY;
 
+    const colonnes = el('g', null, svg);
     const nY = Math.round((hi - lo) / pasY);
     for (let k = 0; k <= nY; k++) {
       const v = Math.round((lo + k * pasY) * 100) / 100, yy = Math.round(y(v)) + 0.5;
       el('line', { x1: M.l, x2: W - M.r, y1: yy, y2: yy, class: v === 0 ? 'axis' : 'grid' }, svg);
       txt('text', { x: M.l - 8, y: yy + 4, 'text-anchor': 'end', class: 'tick' }, fmt(v), svg);
     }
-    const pasX = W < 560 ? 10 : 5;
-    for (let a = Math.ceil(x0 / pasX) * pasX; a <= x1; a += pasX) {
-      const xx = Math.round(x(a)) + 0.5;
-      el('line', { x1: xx, x2: xx, y1: M.t, y2: M.t + ih, class: 'grid' }, svg);
-      txt('text', { x: xx, y: H - 8, 'text-anchor': 'middle', class: 'tick' }, String(a), svg);
-    }
     const ys = Math.round(y(m.seuil)) + 0.5;
-    el('line', { x1: M.l, x2: W - M.r, y1: ys, y2: ys, class: 'line-seuil' }, svg);
+    const animer = anime();
+
+    // Frise des hivers : rouge au-dessus de la normale, bleu au-dessous
+    const yF = M.t + ih + 12, lc = iw / C.hivers.length;
+    const amax = Math.max(...C.hivers.map((r) => Math.abs(r.anomalie || 0)), 1e-9);
+    const lueurF = N.couche(0.4);
+    C.hivers.forEach((r) => {
+      const xa = x(r.hiver - 0.46), force = 0.18 + 0.82 * Math.abs(r.anomalie || 0) / amax, t = ton(r.anomalie);
+      const geo = { x: xa + 1.5, y: yF, width: Math.max(2, lc - 3), height: hFrise, rx: 3 };
+      colonne(colonnes, r, xa, M.t, lc, ih + 12);
+      el('rect', Object.assign({ class: 'lueur-m ' + t, opacity: force }, geo), lueurF);
+      const g = el('g', { class: 'case-g ' + t + (r.hiver === etat.hiver ? ' sel' : ''), 'data-h': r.hiver }, svg);
+      el('rect', Object.assign({ class: 'case', 'fill-opacity': force }, geo), g);
+      zoneHiver(g, r, { x: xa, y: M.t, width: lc, height: ih + 12 + hFrise + 4 }, tipBarre);
+    });
+    const pasX = etroit ? 10 : 5;
+    C.hivers.forEach((r) => {
+      if ((r.hiver - C.hivers[0].hiver) % pasX === 0)
+        txt('text', { x: x(r.hiver + 0.04), y: H - 7, 'text-anchor': 'middle', class: 'tick' }, r.label, svg);
+    });
+    el('line', { x1: M.l, x2: W - M.r, y1: ys, y2: ys, class: 'line-seuil', 'pointer-events': 'none' }, svg);
 
     // Les plus grosses d'abord, pour que les petites restent visibles et survolables
     const ordre = [...eps].sort((a, b) => b.severite - a.severite);
-    const top3 = new Set(ordre.slice(0, 3).map((e) => e.id));
     const parId = new Map();
-    for (const e of ordre) {
+    const lueur = N.couche(0.6);
+    ordre.forEach((e, k) => {
       const cx = x(anneeDecimale(e.debut)), cy = y(e.t_min), r = rayon(e.severite);
-      const g = el('g', null, svg);
-      const c = el('circle', { cx, cy, r, class: 'bulle' + (e.hiver === etat.hiver ? ' sel' : '') }, g);
-      if (r < 10) el('circle', { cx, cy, r: 10, class: 'hit-bulle' }, g);
-      parId.set(e.id, { c, cx, cy });
-      g.addEventListener('pointermove', (ev) => tipBulle(e, ev.clientX, ev.clientY));
-      g.addEventListener('pointerleave', cacherTip);
-      g.addEventListener('click', () => { cacherTip(); choisirHiver(e.hiver, true); });
-    }
+      const style = animer ? `transform-origin:${cx}px ${cy}px;animation-delay:${k * 14}ms` : '';
+      const cl = animer ? ' eclot' : '';
+      if (cy - r > ys) el('line', { x1: cx, x2: cx, y1: ys, y2: cy - r, class: 'tige', 'pointer-events': 'none' }, svg);
+      el('circle', { cx, cy, r: r + 1, fill: 'none', style: 'stroke:var(--froid);stroke-width:3;' + style, class: cl.trim() }, lueur);
+      const g = el('g', { class: 'bulle-g' + (e.hiver === etat.hiver ? ' sel' : ''), 'data-h': e.hiver }, svg);
+      el('circle', { cx, cy, r, class: 'bulle' + cl, fill: N.url('orbe'), style }, g);
+      if (r < 11) el('circle', { cx, cy, r: 11, class: 'hit-bulle' }, g);
+      parId.set(e.id, { g, cx, cy });
+      g.addEventListener('pointermove', (ev) => { lier(e.hiver); tipBulle(e, ev.clientX, ev.clientY); });
+      g.addEventListener('pointerleave', () => { lier(null); cacherTip(); });
+      g.addEventListener('click', () => { lier(null); cacherTip(); choisirHiver(e.hiver, true); });
+    });
     for (const e of ordre.slice(0, 3)) {
       const p = parId.get(e.id), r = rayon(e.severite);
-      const droite = p.cx > W - 110;
-      txt('text', { x: p.cx + (droite ? -(r + 5) : r + 5), y: p.cy + 4, 'text-anchor': droite ? 'end' : 'start', class: 'direct' },
+      // Côté libre : on évite de poser l'étiquette sur une autre bulle
+      const gene = (x1, x2) => x1 < M.l || x2 > W - M.r || eps.some((o) => {
+        const q = parId.get(o.id), ro = rayon(o.severite);
+        return o !== e && q.cx + ro > x1 && q.cx - ro < x2 && Math.abs(q.cy - p.cy) < ro + 8;
+      });
+      const droite = gene(p.cx + r + 4, p.cx + r + 80) && !gene(p.cx - r - 80, p.cx - r - 4);
+      if (gene(p.cx + r + 4, p.cx + r + 80) && !droite) {   // aucun côté libre : on la place sous la bulle
+        txt('text', { x: p.cx, y: p.cy + r + 16, 'text-anchor': 'middle', class: 'direct' }, dfMoisA.format(parseISO(e.date_t_min)), svg);
+        continue;
+      }
+      txt('text', { x: p.cx + (droite ? -(r + 7) : r + 7), y: p.cy + 4, 'text-anchor': droite ? 'end' : 'start', class: 'direct' },
         dfMoisA.format(parseISO(e.date_t_min)), svg);
     }
     // Clavier : parcours chronologique
     const chrono = [...eps].sort((a, b) => (a.debut < b.debut ? -1 : 1));
     let i = null;
+    const eteindre = () => parId.forEach((p) => p.g.classList.remove('kb'));
     svg.addEventListener('keydown', (ev) => {
       if (i == null) { i = chrono.findIndex((e) => e.hiver === etat.hiver); if (i < 0) i = chrono.length - 1; }
       if (ev.key === 'ArrowRight') i = Math.min(chrono.length - 1, i + 1);
@@ -1035,19 +1203,19 @@ footer p { margin: 4px 0; }
         ev.preventDefault(); choisirHiver(chrono[i].hiver);
         const neuf = document.querySelector('#chart-bulles svg'); if (neuf) neuf.focus(); return;
       } else return;
-      ev.preventDefault();
-      parId.forEach((p) => p.c.classList.remove('kb'));
-      const p = parId.get(chrono[i].id); p.c.classList.add('kb');
+      ev.preventDefault(); eteindre();
+      const p = parId.get(chrono[i].id); p.g.classList.add('kb');
       const b = svg.getBoundingClientRect(), sc = b.width / W;
       tipBulle(chrono[i], b.left + p.cx * sc, b.top + p.cy * sc);
     });
-    svg.addEventListener('blur', () => { i = null; parId.forEach((p) => p.c.classList.remove('kb')); cacherTip(); });
+    svg.addEventListener('blur', () => { i = null; eteindre(); cacherTip(); });
     boite.replaceChildren(svg);
   }
+
   function tipBulle(e, cx, cy) {
     const l = [
       { valeur: e.duree + ' jours', label: `du ${dfCourt.format(parseISO(e.debut))} au ${dfCourt.format(parseISO(e.fin))}` },
-      { valeur: fmtT(e.t_min), label: 'au plus bas, le ' + dfCourt.format(parseISO(e.date_t_min)), couleur: 'var(--series-1)' },
+      { valeur: fmtT(e.t_min), label: 'au plus bas, le ' + dfCourt.format(parseISO(e.date_t_min)), couleur: 'var(--froid)' },
       { valeur: fmtT(e.t_moy), label: "en moyenne sur l'épisode" },
       { valeur: fmt(e.severite, 1) + ' °C·j', label: 'sévérité' }
     ];
@@ -1089,6 +1257,21 @@ footer p { margin: 4px 0; }
     const lw = Math.max(bw, 8);
     el('rect', { x: cx - lw / 2, y: yBas + 4, width: lw, height: 3, rx: 1.5, class: 'sel-mark' }, g);
   }
+  function colonne(parent, r, x, y, w, hh) {
+    el('rect', { x, y, width: w, height: hh, rx: 5, 'data-h': r.hiver,
+      class: 'colonne ' + ton(r.anomalie) + (r.hiver === etat.hiver ? ' sel' : '') }, parent);
+  }
+  // Barre néon : dégradé, contour lumineux, extrémité vive et lueur derrière
+  function barreNeon(g, lueur, N, t, x, yBase, yFin, w, i, complet) {
+    const d = barreDepuis(x, yBase, yFin, w, 4), haut = yFin <= yBase;
+    const a = anime() ? { class: ' pousse', style: `transform-origin:0 ${yBase}px;animation-delay:${i * 12}ms` } : { class: '', style: '' };
+    el('path', { d, class: 'lueur-m ' + t + a.class, style: a.style, opacity: complet ? 1 : 0.35 }, lueur);
+    const m = el('g', { class: a.class.trim(), style: a.style }, g);
+    el('path', { d, class: 'barre', fill: N.url(t + (haut ? '-haut' : '-bas')) }, m);
+    if (Math.abs(yFin - yBase) > 7 && w > 7)
+      el('rect', { x: x + 3, y: haut ? yFin + 1 : yFin - 3, width: w - 6, height: 2, rx: 1, class: 'cap' }, m);
+  }
+
   // Navigation clavier commune : flèches pour parcourir, Entrée pour sélectionner
   function clavierBarres(svg, lignes, groupes, position, montrer) {
     let i = null;
@@ -1105,15 +1288,13 @@ footer p { margin: 4px 0; }
         return;
       } else return;
       ev.preventDefault();
-      groupes.forEach((g, k) => g.classList.toggle('kb', k === i));
+      lier(lignes[i].hiver);
       const b = svg.getBoundingClientRect(), sc = b.width / Number(svg.getAttribute('width'));
       const [px, py] = position(i);
       montrer(lignes[i], b.left + px * sc, b.top + py * sc);
     });
-    svg.addEventListener('blur', () => { i = null; groupes.forEach((g) => g.classList.remove('kb')); cacherTip(); });
+    svg.addEventListener('blur', () => { i = null; lier(null); cacherTip(); });
   }
-  function carre(couleur) { const s = h('span', { class: 'key-sq' }); s.style.setProperty('--k', couleur); return s; }
-  function trait(couleur, fin) { const s = h('span', { class: 'key-line' + (fin ? ' thin' : '') }); s.style.setProperty('--k', couleur); return s; }
   const itemLegende = (cle, texte) => h('span', null, [cle, document.createTextNode(texte)]);
   const pct = (v) => Math.round(100 * v) + ' %';
 
@@ -1126,7 +1307,7 @@ footer p { margin: 4px 0; }
     const sousTend = (t, u) => t.pente_decennie == null ? 'tendance non calculable'
       : `tendance ${signe(t.pente_decennie, 1)} ${u} par décennie, ${signif(t.p)}`;
     const t = [
-      { l: 'Tendance des hivers, par décennie', v: ta.pente_decennie == null ? '—' : signe(ta.pente_decennie, 2) + '\u00a0°C',
+      { l: 'Tendance des hivers, par décennie', c: ton(ta.pente_decennie), v: ta.pente_decennie == null ? '—' : signe(ta.pente_decennie, 2) + '\u00a0°C',
         s: ta.pente_decennie == null ? '' : `${signif(ta.p)} (${fmtP(ta.p)}), ${labelHiver(ta.x_debut)} → ${labelHiver(ta.x_fin)}` },
       { l: 'Jours de gel par hiver', v: fmt(m.normale_gel, 1) + '\u00a0j',
         s: `normale ${m.hiver_ref[0]}-${m.hiver_ref[1]} · ${sousTend(tg, 'j')}` },
@@ -1135,29 +1316,30 @@ footer p { margin: 4px 0; }
       { l: 'Hiver le plus froid (écart à la normale)', v: froid ? fmtEcart(froid.anomalie) : '—',
         s: froid ? `${froid.label} · le plus doux : ${doux.label} (${fmtEcart(doux.anomalie)})` : '' }
     ];
-    $('#tiles-temp').replaceChildren(...t.map((x) => h('div', { class: 'tile' }, [
+    $('#tiles-temp').replaceChildren(...t.map((x) => h('div', { class: 'tile ' + (x.c || 'froid') }, [
       h('div', { class: 't-label', text: x.l }), h('div', { class: 't-value', text: x.v }), h('div', { class: 't-sub', text: x.s })
     ])));
   }
 
   function legendesTemp() {
     const m = C.meta;
-    const paire = h('span', { class: 'key-pair' }, [carre('var(--warm)'), carre('var(--series-1)')]);
     $('#legend-anom').replaceChildren(
-      itemLegende(paire, 'Hiver plus doux / plus froid que la normale'),
-      itemLegende(trait('var(--ink)'), `LOESS (span ${fmt(m.loess_span, 2)})`),
-      itemLegende(h('span', { class: 'key-ci' }), 'Intervalle de confiance à 95 %'),
-      itemLegende(trait('var(--muted)'), (m.tendances && m.tendances.anomalie && m.tendances.anomalie.pente_decennie != null)
+      ...legendeTon(),
+      itemLegende(cle('k-ligne', '#fff'), `LOESS (span ${fmt(m.loess_span, 2)})`),
+      itemLegende(cle('k-ci'), 'Intervalle de confiance à 95 %'),
+      itemLegende(cle('k-points', 'var(--ink-2)'), (m.tendances && m.tendances.anomalie && m.tendances.anomalie.pente_decennie != null)
         ? `Tendance de Sen (${signe(m.tendances.anomalie.pente_decennie, 2)} °C par décennie)` : 'Tendance de Sen')
     );
     $('#legend-gel').replaceChildren(
-      itemLegende(carre('var(--gel-2)'), 'Jours sans dégel (maximale < 0 °C)'),
-      itemLegende(carre('var(--gel-1)'), 'Autres jours de gel (minimale < 0 °C)'),
-      itemLegende(trait('var(--ink-2)', true), `Normale ${m.hiver_ref[0]}-${m.hiver_ref[1]} des jours de gel (${fmt(m.normale_gel, 1)} j)`)
+      ...legendeTon(),
+      itemLegende(cle('k-plein'), 'Plein : jours sans dégel (maximale < 0 °C)'),
+      itemLegende(cle('k-creux'), 'Contour : autres jours de gel (minimale < 0 °C)'),
+      itemLegende(cle('k-tirets', 'var(--ink-2)'), `Normale ${m.hiver_ref[0]}-${m.hiver_ref[1]} des jours de gel (${fmt(m.normale_gel, 1)} j)`)
     );
     $('#sub-anom').textContent = `Écart entre la température moyenne (${m.variable}) de l'hiver et la normale ${m.hiver_ref[0]}-${m.hiver_ref[1]} ` +
       `(${fmtT(m.normale_djf)}). Clique sur un hiver pour le voir au jour le jour.`;
-    $('#sub-gel').textContent = `Décembre à février. Une barre = tous les jours de gel de l'hiver ; la partie foncée = ceux qui sont aussi sans dégel.`;
+    $('#sub-gel').textContent = 'Décembre à février. La barre entière compte tous les jours de gel de l\'hiver, la partie pleine ceux qui sont aussi sans dégel. ' +
+      'La couleur indique si l\'hiver a été plus doux ou plus froid que la normale.';
   }
 
   function notesTemp() {
@@ -1179,8 +1361,8 @@ footer p { margin: 4px 0; }
     if (!C) return;
     const boite = $('#chart-anom'), m = C.meta, lignes = C.hivers;
     const W = Math.max(280, Math.round(boite.clientWidth || 700));
-    const H = W < 560 ? 240 : 300;
-    const M = { t: 18, r: 6, b: 30, l: 40 };
+    const H = W < 560 ? 270 : 370;
+    const M = { t: 18, r: 6, b: 34, l: 40 };
     const iw = W - M.l - M.r, ih = H - M.t - M.b;
     const vals = [0];
     lignes.forEach((r) => [r.anomalie, r.loess_bas, r.loess_haut].forEach((v) => { if (v != null && !isNaN(v)) vals.push(v); }));
@@ -1188,13 +1370,15 @@ footer p { margin: 4px 0; }
     const pas = pasLisible((vmax - vmin) || 1, 5);
     const lo = Math.floor(vmin / pas) * pas, hi = Math.ceil(vmax / pas) * pas;
     const y = (v) => M.t + ih - ((v - lo) / (hi - lo)) * ih;
-    const bande = iw / lignes.length, bw = Math.max(2, Math.min(24, bande * 0.66));
+    const bande = iw / lignes.length, bw = Math.max(2, Math.min(20, bande * 0.62));
     const cx = (i) => M.l + bande * (i + 0.5);
     const indice = new Map(lignes.map((r, i) => [r.hiver, i]));
 
     const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, tabindex: 0, role: 'img',
       'aria-label': "Anomalie de température de chaque hiver, LOESS et tendance — flèches gauche/droite pour parcourir, Entrée pour sélectionner" });
-    // Intervalle de confiance du LOESS (derrière tout)
+    const N = neon(svg, W, H);
+    const colonnes = el('g', null, svg);
+    // Tronçons du LOESS et intervalle de confiance (derrière tout)
     const segments = [];
     let seg = [];
     lignes.forEach((r, i) => { if (r.loess != null) seg.push(i); else if (seg.length) { segments.push(seg); seg = []; } });
@@ -1213,40 +1397,36 @@ footer p { margin: 4px 0; }
       txt('text', { x: M.l - 8, y: yy + 4, 'text-anchor': 'end', class: 'tick' }, signe(v, pas < 1 ? 1 : 0), svg);
     }
     // Barres
-    const y0 = y(0), groupes = [];
+    const y0 = y(0), groupes = [], lueur = N.couche(0.65);
     lignes.forEach((r, i) => {
-      const g = el('g', { class: 'bar-a' + (r.complet ? '' : ' partial') }, svg);
+      const t = ton(r.anomalie), sel = r.hiver === etat.hiver;
+      colonne(colonnes, r, M.l + bande * i, M.t, bande, ih);
+      const g = el('g', { class: t + (sel ? ' sel' : '') + (r.complet ? '' : ' partial'), 'data-h': r.hiver }, svg);
       groupes.push(g);
-      if (r.anomalie != null) {
-        const yv = y(r.anomalie);
-        if (Math.abs(yv - y0) >= 0.5)
-          el('path', { d: barreDepuis(cx(i) - bw / 2, y0, yv, bw, 4), class: 'm ' + (r.anomalie > 0 ? 'chaud' : 'froid') }, g);
-      }
-      if (r.hiver === etat.hiver) marqueSelection(g, cx(i), bw, M.t + ih);
+      if (r.anomalie != null && Math.abs(y(r.anomalie) - y0) >= 0.5)
+        barreNeon(g, lueur, N, t, cx(i) - bw / 2, y0, y(r.anomalie), bw, i, r.complet);
+      if (sel) marqueSelection(g, cx(i), bw, M.t + ih);
     });
     etiquettesHivers(svg, lignes, M, W, H, bande);
-    // LOESS
-    for (const s of segments) {
-      const d = 'M' + s.map((i) => cx(i).toFixed(1) + ',' + y(lignes[i].loess).toFixed(1)).join('L');
-      el('path', { d, class: 'halo' }, svg);
-      el('path', { d, class: 'line-loess' }, svg);
-    }
     // Tendance de Sen
     const tt = m.tendances && m.tendances.anomalie;
     if (tt && tt.pente_decennie != null && indice.has(tt.x_debut) && indice.has(tt.x_fin)) {
       const f = (hv) => tt.ordonnee + (tt.pente_decennie / 10) * hv;
-      const x1 = cx(indice.get(tt.x_debut)), x2 = cx(indice.get(tt.x_fin));
-      const d = `M${x1.toFixed(1)},${y(f(tt.x_debut)).toFixed(1)}L${x2.toFixed(1)},${y(f(tt.x_fin)).toFixed(1)}`;
+      const a = cx(indice.get(tt.x_debut)), b = cx(indice.get(tt.x_fin));
+      const d = `M${a.toFixed(1)},${y(f(tt.x_debut)).toFixed(1)}L${b.toFixed(1)},${y(f(tt.x_fin)).toFixed(1)}`;
       el('path', { d, class: 'halo' }, svg);
       el('path', { d, class: 'line-trend' }, svg);
     }
-    // Survol et clic
-    lignes.forEach((r, i) => {
-      const hit = el('rect', { x: M.l + bande * i, y: M.t, width: bande, height: ih + 10, class: 'hit' }, groupes[i]);
-      hit.addEventListener('pointermove', (ev) => tipAnom(r, ev.clientX, ev.clientY));
-      hit.addEventListener('pointerleave', cacherTip);
-      hit.addEventListener('click', () => { cacherTip(); choisirHiver(r.hiver, true); });
-    });
+    // LOESS
+    const lueurL = N.couche(0.45);
+    for (const s of segments) {
+      const d = 'M' + s.map((i) => cx(i).toFixed(1) + ',' + y(lignes[i].loess).toFixed(1)).join('L');
+      el('path', { d, class: 'line-loess' }, lueurL);
+      el('path', { d, class: 'halo' }, svg);
+      el('path', { d, class: 'line-loess' }, svg);
+    }
+    // Survol et clic, au-dessus des courbes
+    lignes.forEach((r, i) => zoneHiver(svg, r, { x: M.l + bande * i, y: M.t, width: bande, height: ih + 10 }, tipAnom));
     clavierBarres(svg, lignes, groupes, (i) => [cx(i), lignes[i].anomalie != null ? y(lignes[i].anomalie) : y0], tipAnom);
     boite.replaceChildren(svg);
   }
@@ -1255,10 +1435,10 @@ footer p { margin: 4px 0; }
     const l = [];
     if (r.anomalie == null) l.push({ valeur: 'pas de données', label: '' });
     else {
-      l.push({ valeur: fmtEcart(r.anomalie), label: 'par rapport à la normale', couleur: r.anomalie > 0 ? 'var(--warm)' : 'var(--series-1)' });
+      l.push({ valeur: fmtEcart(r.anomalie), label: 'par rapport à la normale', couleur: teinte(r.anomalie) });
       l.push({ valeur: fmtT(r.t_moy), label: "température moyenne de l'hiver" });
     }
-    if (r.loess != null) l.push({ valeur: fmtEcart(r.loess), label: 'LOESS', couleur: 'var(--ink)' });
+    if (r.loess != null) l.push({ valeur: fmtEcart(r.loess), label: 'LOESS', couleur: '#fff' });
     if (!r.complet) l.push({ valeur: pct(r.taux_dispo), label: 'de jours disponibles' + (r.en_cours ? ' · hiver en cours' : '') + ' · exclu du calcul' });
     montrerTip('Hiver ' + r.label, l, cx, cy);
   }
@@ -1271,66 +1451,69 @@ footer p { margin: 4px 0; }
       return;
     }
     const W = Math.max(280, Math.round(boite.clientWidth || 700));
-    const H = W < 560 ? 220 : 270;
-    const M = { t: 24, r: 6, b: 30, l: 36 };
+    const H = W < 560 ? 240 : 320;
+    const M = { t: 28, r: 6, b: 34, l: 36 };
     const iw = W - M.l - M.r, ih = H - M.t - M.b;
     const vmax = Math.max(1, m.normale_gel || 0, ...lignes.map((x) => x.n_gel || 0));
-    let pas = Math.max(1, Math.round(pasLisible(vmax, 4)));
+    const pas = Math.max(1, Math.round(pasLisible(vmax, 4)));
     const ymax = Math.ceil(vmax / pas) * pas;
     const y = (v) => M.t + ih - (v / ymax) * ih;
-    const bande = iw / lignes.length, bw = Math.max(2, Math.min(24, bande * 0.66));
+    const bande = iw / lignes.length, bw = Math.max(2, Math.min(20, bande * 0.62));
     const cx = (i) => M.l + bande * (i + 0.5);
 
     const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, tabindex: 0, role: 'img',
       'aria-label': 'Jours de gel et jours sans dégel par hiver — flèches gauche/droite pour parcourir, Entrée pour sélectionner' });
+    const N = neon(svg, W, H);
+    const colonnes = el('g', null, svg);
     for (let v = 0; v <= ymax; v += pas) {
       const yy = Math.round(y(v)) + 0.5;
       el('line', { x1: M.l, x2: W - M.r, y1: yy, y2: yy, class: v === 0 ? 'axis' : 'grid' }, svg);
       txt('text', { x: M.l - 8, y: yy + 4, 'text-anchor': 'end', class: 'tick' }, fmt(v), svg);
     }
-    const groupes = [];
+    const groupes = [], lueur = N.couche(0.6);
     const iMax = lignes.reduce((b, r, i) => ((r.n_gel || 0) > (lignes[b].n_gel || 0) ? i : b), 0);
     lignes.forEach((r, i) => {
-      const g = el('g', { class: 'bar' + (r.complet_gel ? '' : ' partial') }, svg);
+      const t = ton(r.anomalie), sel = r.hiver === etat.hiver;
+      colonne(colonnes, r, M.l + bande * i, M.t - 10, bande, ih + 10);
+      const g = el('g', { class: t + (sel ? ' sel' : '') + (r.complet_gel ? '' : ' partial'), 'data-h': r.hiver }, svg);
       groupes.push(g);
-      const tot = r.n_gel || 0, glace = r.n_sans_degel || 0, x0 = cx(i) - bw / 2;
+      const a = anime() ? { class: 'pousse', style: `transform-origin:0 ${y(0)}px;animation-delay:${i * 12}ms` } : {};
+      const marques = el('g', a, g);
+      const tot = r.n_gel || 0, glace = r.n_sans_degel || 0, xg = cx(i) - bw / 2;
       if (glace > 0) {
-        const yg = y(glace), haut = tot > glace ? 0 : 4;
-        el('path', { d: haut ? barreArrondie(x0, yg, bw, y(0) - yg, 4) : `M${x0},${y(0)}V${yg}H${x0 + bw}V${y(0)}Z`, class: 'seg-gel2' }, g);
+        const yg = y(glace);
+        const d = tot > glace ? `M${xg},${y(0)}V${yg}H${xg + bw}V${y(0)}Z` : barreArrondie(xg, yg, bw, y(0) - yg, 4);
+        el('path', { d, class: 'lueur-m ' + t }, lueur);
+        el('path', { d, class: 'plein' }, marques);
       }
       if (tot > glace) {
-        const bas = glace > 0 ? y(glace) - 2 : y(0);   // 2 px d'écart entre segments
-        const yt = y(tot);
-        if (bas - yt > 0.5) el('path', { d: barreArrondie(x0, yt, bw, bas - yt, 4), class: 'seg-gel1' }, g);
+        const bas = glace > 0 ? y(glace) - 2.5 : y(0), yt = y(tot);   // léger écart entre les segments
+        if (bas - yt > 0.5) el('path', { d: barreArrondie(xg, yt, bw, bas - yt, 4), class: 'creux' }, marques);
       }
-      if (r.hiver === etat.hiver) marqueSelection(g, cx(i), bw, M.t + ih);
-      if (i === iMax && tot > 0) {
-        const anc = cx(i) > W - 60 ? 'end' : cx(i) < M.l + 40 ? 'start' : 'middle';
-        txt('text', { x: cx(i), y: y(tot) - 7, 'text-anchor': anc, class: 'direct' }, tot + ' j · ' + r.label, svg);
-      }
+      if (sel) marqueSelection(g, cx(i), bw, M.t + ih);
     });
     if (m.normale_gel != null) {
       const yn = Math.round(y(m.normale_gel)) + 0.5;
-      el('line', { x1: M.l, x2: W - M.r, y1: yn, y2: yn, class: 'line-seuil' }, svg);
+      el('line', { x1: M.l, x2: W - M.r, y1: yn, y2: yn, class: 'line-ref' }, svg);
+    }
+    if (lignes[iMax].n_gel > 0) {
+      const c = cx(iMax), anc = c > W - 60 ? 'end' : c < M.l + 40 ? 'start' : 'middle';
+      txt('text', { x: c, y: y(lignes[iMax].n_gel) - 9, 'text-anchor': anc, class: 'direct' }, lignes[iMax].n_gel + ' j · ' + lignes[iMax].label, svg);
     }
     etiquettesHivers(svg, lignes, M, W, H, bande);
-    lignes.forEach((r, i) => {
-      const hit = el('rect', { x: M.l + bande * i, y: M.t - 10, width: bande, height: ih + 18, class: 'hit' }, groupes[i]);
-      hit.addEventListener('pointermove', (ev) => tipGel(r, ev.clientX, ev.clientY));
-      hit.addEventListener('pointerleave', cacherTip);
-      hit.addEventListener('click', () => { cacherTip(); choisirHiver(r.hiver, true); });
-    });
+    lignes.forEach((r, i) => zoneHiver(svg, r, { x: M.l + bande * i, y: M.t - 10, width: bande, height: ih + 18 }, tipGel));
     clavierBarres(svg, lignes, groupes, (i) => [cx(i), y((lignes[i].n_gel || 0) / 2)], tipGel);
     boite.replaceChildren(svg);
   }
 
   function tipGel(r, cx, cy) {
-    const m = C.meta;
+    const m = C.meta, c = teinte(r.anomalie);
     const l = [
-      { valeur: fmt(r.n_gel) + ' j', label: 'de gel (minimale < 0 °C)', couleur: 'var(--gel-1)' },
-      { valeur: fmt(r.n_sans_degel) + ' j', label: 'dont sans dégel (maximale < 0 °C)', couleur: 'var(--gel-2)' }
+      { valeur: fmt(r.n_gel) + ' j', label: 'de gel (minimale < 0 °C)', couleur: c, type: 'creux' },
+      { valeur: fmt(r.n_sans_degel) + ' j', label: 'dont sans dégel (maximale < 0 °C)', couleur: c }
     ];
-    if (m.normale_gel != null) l.push({ valeur: signe(r.n_gel - m.normale_gel, 1) + ' j', label: 'de gel par rapport à la normale' });
+    if (m.normale_gel != null) l.push({ valeur: signe(r.n_gel - m.normale_gel, 1) + ' j', label: 'de gel par rapport à la normale' });
+    l.push({ valeur: fmtEcart(r.anomalie), label: 'sur la température de l\'hiver' });
     if (!r.complet_gel) l.push({ valeur: pct(r.taux_dispo_gel), label: 'de jours disponibles' + (r.en_cours ? ' · hiver en cours' : '') });
     montrerTip('Hiver ' + r.label, l, cx, cy);
   }
@@ -1344,7 +1527,7 @@ footer p { margin: 4px 0; }
       const tr = h('tr', { class: 'clic', tabindex: '0' }, [
         h('td', { text: x.label + (x.en_cours ? ' (en cours)' : '') }),
         h('td', { class: 'num', text: fmtT(x.t_moy) }),
-        h('td', { class: 'num', text: fmtEcart(x.anomalie) }),
+        celluleEcart(x.anomalie),
         h('td', { class: 'num', text: x.loess == null ? '—' : fmtEcart(x.loess) }),
         h('td', { class: 'num', text: fmt(x.n_gel) }),
         h('td', { class: 'num', text: fmt(x.n_sans_degel) }),
