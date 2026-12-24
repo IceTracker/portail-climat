@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Climat hivernal</title>
-<meta name="description" content="Vagues de froid, anomalies mois par mois, jours de gel et fréquence des températures : le climat hivernal de plusieurs villes françaises depuis 1980-81.">
-<meta property="og:title" content="Le climat hivernal, ville par ville">
+<title>Hiver Scope</title>
+<meta name="description" content="Hiver Scope : vagues de froid, anomalies mois par mois, jours de gel et fréquence des températures : le climat hivernal de plusieurs villes françaises depuis 1980-81.">
+<meta property="og:site_name" content="Hiver Scope">
+<meta property="og:title" content="Hiver Scope, le climat hivernal ville par ville">
 <meta property="og:description" content="Vagues de froid, anomalies, gel et fréquence des températures des hivers 1980-81 à 2025-26, d'après les données Météo-France.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#05080F">
@@ -15,7 +16,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/exo-2@5/700.css">
 <style>
 /* =====================================================================
-   Portail climatique — thème néon, version 5.
+   Hiver Scope — thème néon, version 5.
    Couleurs, une idée chacune :
      rouge / bleu  = au-dessus / au-dessous de la normale (écarts seulement)
      cyan          = vagues de froid
@@ -801,6 +802,18 @@ footer p { margin: 4px 0; }
   .direct.ecart-comp { font-size: 1.125rem; } .direct.nom-comp { font-size: .8438rem; } .face th, .face td { padding: 9px 5px; font-size: .875rem; } }
 @media (max-width: 370px) { .comparateur { padding: 10px 7px; } .comparateur .seg { padding: 3px; } .comparateur .seg button { padding: 6px 4px; font-size: .7813rem; } .comp-nav { gap: 6px; } }
 @media (max-width: 335px) { .comparateur .seg button { padding: 6px 2px; font-size: .7188rem; } .face th, .face td { padding: 8px 3px; font-size: .8125rem; } }
+
+/* ---- Hiver Scope : le nom du site, en haut des deux pages ---- */
+:root { --hs-1: #C9A6E4; --hs-2: #9F9FFF; --hs-3: #7EE6D2; --hs-4: #FFE559; } :root[data-theme="light"] { --hs-1: #6B3FA0; --hs-2: #3B49C9; --hs-3: #14776A; --hs-4: #8A6A00; }
+.marque { display: inline-flex; align-items: center; gap: 12px; flex: none; margin-right: 14px; text-decoration: none; color: var(--ink); font: 700 1.75rem/1 var(--titre); letter-spacing: -.01em; white-space: nowrap; }
+.marque svg { width: 46px; height: 46px; flex: none; filter: drop-shadow(0 0 9px rgba(153, 153, 255, .55)); } :root[data-theme="light"] .marque svg { filter: none; }
+.marque b { font-weight: 700; background: linear-gradient(90deg, var(--hs-1), var(--hs-2) 40%, var(--hs-3) 80%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (max-width: 1180px) {
+  .barre-haut, .wrap.barre-haut { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+  .marque { order: 1; } .theme, header .theme { order: 2; position: static; } .barre-haut .site-nav { order: 3; flex: 1 1 100%; max-width: none; }
+}
+@media (max-width: 720px) { .barre-haut, .wrap.barre-haut { gap: 9px; } .marque { font-size: 1.375rem; gap: 9px; margin: 0; } .marque svg { width: 34px; height: 34px; } header .theme, .barre-haut .theme { width: 40px; height: 40px; min-height: 40px; } .lede, .kicker { padding-right: 0; } }
+@media print { .marque { display: inline-flex; } }
 </style>
 </head>
 <body>
@@ -808,7 +821,8 @@ footer p { margin: 4px 0; }
 
 <header class="wrap">
   <div class="barre-haut">
-    <nav class="site-nav" aria-label="Pages du portail">
+    <a class="marque" href="./" aria-label="Hiver Scope, accueil"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="hs-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--hs-1)"/><stop offset=".36" stop-color="var(--hs-2)"/><stop offset=".68" stop-color="var(--hs-3)"/><stop offset="1" stop-color="var(--hs-4)"/></linearGradient></defs><g fill="none" stroke="url(#hs-grad)" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17.500" stroke-width="3.200"/><path stroke-width="3.200" d="M24.010 2.500V9M24.010 39v6.500M2.500 24.010H9M39 24.010h6.500"/><path stroke-width="2.600" d="M24.010 14.500v19M15.800 19.250l16.400 9.500M32.200 19.250l-16.400 9.500M21.600 16.600l2.400 2.300 2.400-2.300M21.600 31.400l2.400-2.300 2.400 2.300"/></g></svg><span>Hiver <b>Scope</b></span></a>
+    <nav class="site-nav" aria-label="Pages de Hiver Scope">
       <a class="page hiver" href="./" aria-current="page"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2L3.8 16.8M9.6 4.2L12 6.4l2.4-2.2M9.6 19.8L12 17.6l2.4 2.2"/></svg></i><span><b>Le climat hivernal</b><small>Normales, records, vagues de froid</small></span></a>
       <a class="page circ" href="circulation.html"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5h11a3 3 0 1 0-3-3M3 14.5h15a2.8 2.8 0 1 1-2.8 2.8M3 12h6"/></svg></i><span><b>Circulation atmosphérique</b><small>Les 7 régimes de temps en hiver</small></span></a>
     </nav>
@@ -1800,9 +1814,9 @@ footer p { margin: 4px 0; }
   }
   function entete() {
     const m = C.meta;
-    document.title = 'Climat hivernal · ' + m.ville;
+    document.title = 'Hiver Scope · ' + m.ville;
     $('#titre').replaceChildren(document.createTextNode('Le climat hivernal à '), h('span', { class: 'grad', text: m.ville }));
-    $('#lede').textContent = `Station ${m.station}, ${fmt(m.alti)} m. ${C.hivers.length} hivers, de ${C.hivers[0].label} à ${C.hivers[C.hivers.length - 1].label}, comparés à la normale ${m.hiver_ref[0]}-${m.hiver_ref[1]}.`;
+    $('#lede').replaceChildren(document.createTextNode(`Station ${m.station}, ${fmt(m.alti)} m. ${C.hivers.length} hivers, de ${C.hivers[0].label} à ${C.hivers[C.hivers.length - 1].label}`), h('span', { class: 'lg', text: `, comparés à la normale ${m.hiver_ref[0]}-${m.hiver_ref[1]}` }), document.createTextNode('.'));
   }
   const poserTuiles = (id, l) => $(id).replaceChildren(...l.map((x) => h('div', { class: 'tile ' + x.c }, [h('div', { class: 't-label', text: x.l }), h('div', { class: 't-value', text: x.v }), x.s ? h('div', { class: 't-sub', text: x.s }) : null])));
 
@@ -2108,7 +2122,7 @@ footer p { margin: 4px 0; }
   function tuiles() {
     const m = C.meta, ep = C.episodes, n = C.hivers.length, avec = C.hivers.filter((x) => x.n_episodes > 0).length, tot = ep.reduce((s, e) => s + e.duree, 0);
     $('#intro-vdf').textContent = `Au moins ${m.duree_min} jours de suite sous ${fmtJ(m.seuil)} (P${m.percentile} des hivers ${m.hiver_ref[0]}-${m.hiver_ref[1]})` +
-      (aPic(m) ? `, dont au moins ${m.pic_min} jour de pic sous ${fmtJ(m.seuil_pic)} (P${m.percentile_pic}).` : '.') + ` Une définition propre à ce portail, calée sur le climat de ${m.ville}.`;
+      (aPic(m) ? `, dont au moins ${m.pic_min} jour de pic sous ${fmtJ(m.seuil_pic)} (P${m.percentile_pic}).` : '.') + ` Une définition propre à Hiver Scope, calée sur le climat de ${m.ville}.`;
     const long = ep.length ? ep.reduce((a, b) => (b.duree > a.duree || (b.duree === a.duree && b.severite > a.severite) ? b : a)) : null, froid = ep.length ? ep.reduce((a, b) => (b.t_min < a.t_min ? b : a)) : null;
     poserTuiles('#tiles', [{ c: 'vdf', l: 'Vagues de froid', v: fmt(ep.length), s: 'depuis ' + C.hivers[0].label }, { c: 'vdf', l: 'Hivers avec une vague', v: `${avec} sur ${n}`, s: `${fmt(100 * avec / n)}\u00a0% des hivers ; ${fmt(tot / n, 1)} jours par hiver en moyenne` },
       { c: 'vdf', l: 'La plus longue', v: long ? long.duree + ' jours' : '—', s: long ? plage(long.debut, long.fin) : '' }, { c: 'vdf', l: 'Jour le plus froid', v: froid ? fmtJ(froid.t_min) : '—', s: froid ? dateCourte(froid.date_t_min) : '' }]);
@@ -2595,7 +2609,7 @@ footer p { margin: 4px 0; }
       d('Normales', `Moyennes ${ref}. Les normales de l'hiver portent sur les hivers ${labelHiver(m.hiver_ref[0])} à ${labelHiver(m.hiver_ref[1])} : les décembres vont donc de ${m.hiver_ref[0] - 1} à ${m.hiver_ref[1] - 1}. La normale du jour est la moyenne de chaque date, lissée sur 15 jours.`),
       d('Climat centré', `Normale ${ref} déplacée jusqu'à l'hiver N : normale + rythme × (N − ${milieuTxt()}), avec un rythme constant de ${signe(10 * rythmeDe(C).an, 2)} °C par décennie, la pente de Sen des hivers sur toute la période. Le même rythme sert aux trois mois, car mois par mois il est trop incertain. L'intervalle à 95 % vient des rangs de Mann-Kendall. La démarche est proche de celle de MétéoSuisse et de Rigal et al. (2019) sur les normales d'un climat qui change.`),
       d('Seuil de vague de froid', `${m.percentile}e percentile de tous les jours de décembre à février des hivers ${labelHiver(m.hiver_ref[0])} à ${labelHiver(m.hiver_ref[1])} : ${fmtJ(m.seuil)}. Le choix du P10 vient des indices de froid de l'ETCCDI (Expert Team on Climate Change Detection and Indices, OMM). Eux le calculent sur la Tn et la Tx, pour chaque jour du calendrier. Ici, c'est une adaptation : un seul seuil pour tout l'hiver, sur la Tm.`),
-      d('Vague de froid et pic', `Au moins ${m.duree_min} jours consécutifs strictement sous le seuil` + (aPic(m) ? `, dont au moins ${m.pic_min} jour de pic, sous le ${m.percentile_pic}e percentile (${fmtJ(m.seuil_pic)}). Le pic compte dans la durée : 2 jours sous le P10 et 1 jour sous le P5 qui se suivent font une vague de froid de 3 jours. ${fmt(m.suites_sans_pic)} ${pluriel(m.suites_sans_pic, 'série est écartée', 'séries sont écartées')} faute de pic` : '') + '. Un jour manquant interrompt l\'épisode. La recherche se limite à décembre, janvier et février. L\'exigence d\'un pic sous le P5 est un ajout de ce portail. La durée de 3 jours est plus souple que celle de l\'indice de durée du froid de l\'ETCCDI (CSDI), qui en demande 6. La définition de Météo-France, elle, porte sur la température moyenne du pays : elle ne s\'applique pas à une station seule.'),
+      d('Vague de froid et pic', `Au moins ${m.duree_min} jours consécutifs strictement sous le seuil` + (aPic(m) ? `, dont au moins ${m.pic_min} jour de pic, sous le ${m.percentile_pic}e percentile (${fmtJ(m.seuil_pic)}). Le pic compte dans la durée : 2 jours sous le P10 et 1 jour sous le P5 qui se suivent font une vague de froid de 3 jours. ${fmt(m.suites_sans_pic)} ${pluriel(m.suites_sans_pic, 'série est écartée', 'séries sont écartées')} faute de pic` : '') + '. Un jour manquant interrompt l\'épisode. La recherche se limite à décembre, janvier et février. L\'exigence d\'un pic sous le P5 est un ajout de Hiver Scope. La durée de 3 jours est plus souple que celle de l\'indice de durée du froid de l\'ETCCDI (CSDI), qui en demande 6. La définition de Météo-France, elle, porte sur la température moyenne du pays : elle ne s\'applique pas à une station seule.'),
       d('Sévérité', 'Somme, sur la durée de l\'épisode, des écarts entre le seuil P10 et la température du jour, en °C·jour.'),
       d('Gel et pointes de froid', `Jour de gel : Tn sous 0 °C. Jour sans dégel : Tx sous 0 °C (indices ETCCDI FD et ID). Les pointes sont la plus basse Tn et la plus basse Tx de chaque hiver (indices TNn et TXn). Tout est compté de décembre à février.`),
       d('Percentiles', 'Interpolés comme le seuil (quantile de type 7 de R), sur la Tm, la Tn ou la Tx de chaque jour, au choix. La vue Évolution calcule P10, P50 et P90 séparément pour chaque hiver ou chaque mois.'),

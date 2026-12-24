@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Circulation atmosphérique · régimes de temps</title>
-<meta name="description" content="Portail climatique perso : les régimes de temps nord-atlantiques / européens de Grams et leurs anomalies de température et de pression en hiver (ERA5, 1991-2020).">
+<title>Hiver Scope · Circulation atmosphérique</title>
+<meta name="description" content="Hiver Scope : les régimes de temps nord-atlantiques / européens de Grams et leurs anomalies de température et de pression en hiver (ERA5, 1991-2020).">
 <meta name="theme-color" content="#060A13">
 <script>try { if (localStorage.getItem('portail-theme') === 'clair') document.documentElement.dataset.theme = 'light'; } catch (e) { /* thème sombre par défaut */ }</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/exo-2@5/500.css">
@@ -225,13 +225,25 @@ dialog.lb .hd { position: fixed; bottom: 14px; right: 16px; font-size: 13px; }
   .detail { padding: 18px 14px 14px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+/* ---- Hiver Scope : le nom du site, en haut des deux pages ---- */
+:root { --hs-1: #C9A6E4; --hs-2: #9F9FFF; --hs-3: #7EE6D2; --hs-4: #FFE559; } :root[data-theme="light"] { --hs-1: #6B3FA0; --hs-2: #3B49C9; --hs-3: #14776A; --hs-4: #8A6A00; }
+.marque { display: inline-flex; align-items: center; gap: 12px; flex: none; margin-right: 14px; text-decoration: none; color: var(--ink); font: 700 1.75rem/1 var(--titre); letter-spacing: -.01em; white-space: nowrap; }
+.marque svg { width: 46px; height: 46px; flex: none; filter: drop-shadow(0 0 9px rgba(153, 153, 255, .55)); } :root[data-theme="light"] .marque svg { filter: none; }
+.marque b { font-weight: 700; background: linear-gradient(90deg, var(--hs-1), var(--hs-2) 40%, var(--hs-3) 80%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (max-width: 1180px) {
+  .barre-haut, .wrap.barre-haut { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+  .marque { order: 1; } .theme, header .theme { order: 2; position: static; } .barre-haut .site-nav { order: 3; flex: 1 1 100%; max-width: none; }
+}
+@media (max-width: 720px) { .barre-haut, .wrap.barre-haut { gap: 9px; } .marque { font-size: 1.375rem; gap: 9px; margin: 0; } .marque svg { width: 34px; height: 34px; } header .theme, .barre-haut .theme { width: 40px; height: 40px; min-height: 40px; } .lede, .kicker { padding-right: 0; } }
+@media print { .marque { display: inline-flex; } }
 </style>
 </head>
 <body>
 
 <a class="evitement" href="#contenu">Aller au contenu</a>
 <div class="wrap barre-haut">
-  <nav class="site-nav" aria-label="Pages du portail">
+  <a class="marque" href="./" aria-label="Hiver Scope, accueil"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="hs-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--hs-1)"/><stop offset=".36" stop-color="var(--hs-2)"/><stop offset=".68" stop-color="var(--hs-3)"/><stop offset="1" stop-color="var(--hs-4)"/></linearGradient></defs><g fill="none" stroke="url(#hs-grad)" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17.500" stroke-width="3.200"/><path stroke-width="3.200" d="M24.010 2.500V9M24.010 39v6.500M2.500 24.010H9M39 24.010h6.500"/><path stroke-width="2.600" d="M24.010 14.500v19M15.800 19.250l16.400 9.500M32.200 19.250l-16.400 9.500M21.600 16.600l2.400 2.300 2.400-2.300M21.600 31.400l2.400-2.300 2.400 2.300"/></g></svg><span>Hiver <b>Scope</b></span></a>
+  <nav class="site-nav" aria-label="Pages de Hiver Scope">
     <a class="page hiver" href="./"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2L3.8 16.8M9.6 4.2L12 6.4l2.4-2.2M9.6 19.8L12 17.6l2.4 2.2"/></svg></i><span><b>Le climat hivernal</b><small>Normales, records, vagues de froid</small></span></a>
     <a class="page circ" href="circulation.html" aria-current="page"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5h11a3 3 0 1 0-3-3M3 14.5h15a2.8 2.8 0 1 1-2.8 2.8M3 12h6"/></svg></i><span><b>Circulation atmosphérique</b><small>Les 7 régimes de temps en hiver</small></span></a>
   </nav>
@@ -243,7 +255,7 @@ dialog.lb .hd { position: fixed; bottom: 14px; right: 16px; font-size: 13px; }
 </div>
 
 <header class="wrap hero">
-  <p class="kicker">Portail climatique perso · Euro-Atlantique</p>
+  <p class="kicker">Hiver Scope · Euro-Atlantique</p>
   <h1>Circulation atmosphérique<br><span class="grad">les régimes de temps en hiver</span></h1>
   <p class="lede">La circulation de l'atmosphère au-dessus de l'Atlantique nord et de l'Europe s'organise en quelques configurations récurrentes et persistantes : les <strong>régimes de temps</strong>. Chacun laisse une empreinte typique sur la pression et sur les températures. Ces cartes montrent, pour chacun des 7 régimes de Grams (et les jours sans régime), l'écart moyen à la normale des hivers (décembre-janvier-février) 1991-2020.</p>
 </header>
@@ -328,7 +340,7 @@ dialog.lb .hd { position: fixed; bottom: 14px; right: 16px; font-size: 13px; }
 <footer class="wrap">
   <p><strong>Sources.</strong> Régimes de temps : Grams, C. M. (2026), <em>A life cycle definition of year-round weather regimes in the North Atlantic European region</em>, Weather and Climate Dynamics, 7, 1641-1680 ; données « Year-round North Atlantic-European Weather Regimes in ERA5 reanalyses », Zenodo, <a href="https://doi.org/10.5281/zenodo.17080145">doi:10.5281/zenodo.17080145</a>, licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
   <p>Réanalyse ERA5 (Hersbach et al., 2020), Copernicus Climate Change Service (C3S) Climate Data Store. Contains modified Copernicus Climate Change Service information 2026. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.</p>
-  <p>Traitements et cartes : portail climatique perso.</p>
+  <p>Traitements et cartes : Hiver Scope.</p>
 </footer>
 
 <dialog class="lb" id="lb" aria-label="Carte agrandie">
