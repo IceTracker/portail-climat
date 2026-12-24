@@ -50,6 +50,8 @@
   --ombre: 0 18px 50px rgba(0, 0, 0, .42);
   --halo-1: rgba(0, 189, 208, .15);
   --halo-2: rgba(143, 109, 255, .15);
+  --nav-texte: #05080F; --nav-normales: #F2A32E; --nav-hivers: #FF5C78; --nav-hivers-fond: linear-gradient(95deg, #45B2FF, #C39BEE 52%, #FF6F88);
+  --nav-percentiles: #2CCB87; --nav-percentiles-vif: #8DF0C1; --nav-methode: #A9B7CE;
   --titre: "Exo 2", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 :root[data-theme="light"] {
@@ -74,6 +76,8 @@
   --vdf: #007F90;    --vdf-vif: #005C69;    --vdf-eclat: #A9E9F0;
   --gel: #6A45E0;    --gel-vif: #4B2BB3;    --gel-eclat: #D6CAFF;
   --tx: #B26A00;     --tx-vif: #7F4B00;     --tx-eclat: #FFDDA6;
+  --nav-texte: #FFFFFF; --nav-normales: #9A5B00; --nav-hivers: #C2123A; --nav-hivers-fond: linear-gradient(95deg, #0A62BE, #7A3BA3 52%, #C9133A);
+  --nav-percentiles: #0B7748; --nav-percentiles-vif: #0A5C39; --nav-methode: #4A5A73;
   --ci: rgba(20, 45, 90, .10);
   --lueur: .45;
   --ombre: 0 10px 30px rgba(30, 60, 110, .10);
@@ -170,10 +174,28 @@ h1 .grad {
   color: var(--fort); background: color-mix(in srgb, var(--t, var(--vdf)) 26%, transparent); box-shadow: inset 0 0 0 1.4px var(--t, var(--vdf));
 }
 .pilules button:focus-visible, .seg button:focus-visible { outline-offset: -2px; border-radius: 999px; }
-.rubriques { display: flex; gap: 4px; }
-.rubriques a { color: var(--ink-2); text-decoration: none; font: 500 .9375rem/1.4 var(--titre); padding: 8px 13px; border-radius: 999px; white-space: nowrap; }
-.rubriques a:hover { background: var(--wash); color: var(--ink); }
-.rubriques a[aria-current="true"] { color: var(--fort); background: var(--surface-3); }
+/* Une couleur par rubrique : contour et icône colorés en permanence, fond plein pour la page ouverte */
+[data-cible] { --o: var(--neutre); --o-vif: var(--neutre-vif); --o-fond: var(--o); }
+[data-cible="normales"] { --o: var(--nav-normales); --o-vif: var(--tx-vif); }
+[data-cible="hivers"] { --o: var(--nav-hivers); --o-vif: var(--chaud-vif); --o-fond: var(--nav-hivers-fond); }
+[data-cible="percentiles"] { --o: var(--nav-percentiles); --o-vif: var(--nav-percentiles-vif); }
+[data-cible="gel"] { --o: var(--gel); --o-vif: var(--gel-vif); }
+[data-cible="vagues"] { --o: var(--vdf); --o-vif: var(--vdf-vif); }
+[data-cible="methode"] { --o: var(--nav-methode); --o-vif: var(--neutre-vif); }
+.rubriques { display: flex; gap: 6px; flex: 1 1 auto; }
+.rubriques a {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; flex: 1 1 auto; min-height: 46px; padding: 6px 9px;
+  border-radius: 13px; border: 1.5px solid color-mix(in srgb, var(--o) 80%, transparent); background: color-mix(in srgb, var(--o) 25%, transparent);
+  color: var(--fort); text-decoration: none; font: 600 .9688rem/1.2 var(--titre); white-space: nowrap; transition: background .15s, box-shadow .15s;
+}
+.rubriques svg, .onglets svg { flex: none; width: 19px; height: 19px; fill: none; stroke: var(--o-vif); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rubriques a:hover { background: color-mix(in srgb, var(--o) 42%, transparent); }
+.rubriques a[aria-current="true"], .onglets a[aria-current="true"] {
+  color: var(--nav-texte); background: var(--o-fond); border-color: transparent; background-origin: border-box; font-weight: 700;
+  box-shadow: 0 0 calc(22px * var(--lueur)) color-mix(in srgb, var(--o) 60%, transparent);
+}
+.rubriques a[aria-current="true"] svg, .onglets a[aria-current="true"] svg { stroke: var(--nav-texte); }
+.toolbar .pilules button { padding: 6px 12px; }
 .onglets { display: none; }
 
 /* ---- Rubriques, tuiles, cartes ---- */
@@ -395,7 +417,6 @@ td .voir { min-height: 34px; padding: 4px 13px; }
 .tab-norm tbody th { font-weight: 600; }
 .tab-norm tr.fort th, .tab-norm tr.fort td { background: var(--wash); }
 .tab-norm tr.total th, .tab-norm tr.total td { border-top: 1px solid var(--axis); font-weight: 700; }
-.tab-norm td.nul { color: var(--muted); }
 
 /* Tableau des percentiles : une ligne par percentile, teintée selon l'écart à la normale */
 .tab-pct { table-layout: fixed; }
@@ -432,11 +453,14 @@ footer p { margin: 4px 0; }
 .tip-val { font-weight: 650; color: var(--fort); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .tip-lab { color: var(--ink-2); }
 
+@media (max-width: 1335px) { .rubriques svg { display: none; } }
+@media (max-width: 1130px) {
+  .toolbar { flex-wrap: wrap; }
+  .rubriques { flex: 1 0 100%; }
+}
+@media (min-width: 940px) and (max-width: 1130px) { .rubriques svg { display: block; } }
 @media (max-width: 1080px) {
   .villes { grid-template-columns: 1fr 1fr; }
-  .toolbar { flex-wrap: wrap; }
-  .rubriques { flex-wrap: wrap; }
-  .rubriques a { padding: 8px 10px; }
   .tiles { grid-template-columns: 1fr 1fr; }
   .tiles.six { grid-template-columns: repeat(3, 1fr); }
   .duo { grid-template-columns: 1fr; }
@@ -460,16 +484,14 @@ footer p { margin: 4px 0; }
   .toolbar { justify-content: center; padding-top: 6px; padding-bottom: 6px; }
   .toolbar .rubriques { display: none; }
   .pilules { width: 100%; }
-  .pilules button { flex: 1 0 auto; padding: 6px 10px; min-height: 40px; }
+  .toolbar .pilules button { flex: 1 0 auto; padding: 6px 10px; min-height: 40px; }
   .onglets {
     display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 9;
     background: var(--verre); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-top: 1px solid var(--border-2);
-    padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
+    padding: 5px 4px calc(5px + env(safe-area-inset-bottom)); gap: 3px;
   }
-  .onglets a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 54px; border-radius: 12px; color: var(--muted); text-decoration: none; font: 600 .75rem/1 var(--titre); }
-  .onglets svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-  .onglets a[aria-current="true"] { color: var(--fort); background: var(--surface-3); }
-  .onglets a[aria-current="true"] svg { color: var(--vdf-vif); }
+  .onglets a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 54px; border-radius: 13px; border: 1.5px solid color-mix(in srgb, var(--o) 70%, transparent); background: color-mix(in srgb, var(--o) 24%, transparent); color: var(--fort); text-decoration: none; font: 600 .75rem/1 var(--titre); }
+  .onglets svg { width: 23px; height: 23px; }
 
   .rubrique { margin-top: 20px; }
   .rubrique-head { padding: 0 4px; }
@@ -554,6 +576,13 @@ footer p { margin: 4px 0; }
 .k-sd { width: 12px; height: 12px; border-radius: 3px; background: var(--gel-vif); }
 .k-carre.gel, .k-rond.gel { background: var(--gel); }
 [hidden] { display: none !important; }
+.k-carre.tx { background: var(--tx); }
+.plage { stroke: transparent; stroke-width: 2; }
+.sel .plage { stroke: var(--fort); }
+.plage-tm { stroke: #fff; stroke-width: 3; stroke-linecap: round; }
+.separe { stroke: var(--axis); stroke-width: 1; }
+@media (max-width: 380px) { .onglets a { font-size: .6875rem; } }
+@media (min-width: 721px) and (max-width: 780px) { .rubriques { gap: 4px; } .rubriques a { padding: 6px 5px; } }
 </style>
 </head>
 <body>
@@ -578,15 +607,15 @@ footer p { margin: 4px 0; }
 
 <div class="toolbar-wrap" id="toolbar" role="region" aria-label="Choix de la ville et sommaire" hidden>
   <div class="wrap toolbar">
-    <div class="pilules" id="pilules" role="group" aria-label="Ville affichée"></div>
     <nav class="rubriques" aria-label="Rubriques">
-      <a href="#" data-cible="normales">Normales</a>
-      <a href="#" data-cible="hivers">Hivers et mois</a>
-      <a href="#" data-cible="percentiles">Percentiles</a>
-      <a href="#" data-cible="gel">Gel et pointes</a>
-      <a href="#" data-cible="vagues">Vagues de froid</a>
-      <a href="#" data-cible="methode">Méthode</a>
+      <a href="#" data-cible="normales"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4"/></svg>Normales</a>
+      <a href="#" data-cible="hivers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M9.3 20V6M14.7 20v-6M20 20V3.5"/></svg>Hivers et mois</a>
+      <a href="#" data-cible="percentiles"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19.5c4.5 0 5-13 9.5-13s5 13 9.5 13"/><path d="M2.5 19.5h19"/></svg>Percentiles</a>
+      <a href="#" data-cible="gel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 14.3V5a2.5 2.5 0 0 0-5 0v9.3a4.5 4.5 0 1 0 5 0z"/><path d="M11.5 10v7"/></svg>Gel et pointes</a>
+      <a href="#" data-cible="vagues"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2L3.8 16.8M9.6 4.2L12 6.4l2.4-2.2M9.6 19.8L12 17.6l2.4 2.2"/></svg>Vagues de froid</a>
+      <a href="#" data-cible="methode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 3.5h9l4 4v13h-13z"/><path d="M8.7 11h6.6M8.7 15h6.6"/></svg>Méthode</a>
     </nav>
+    <div class="pilules" id="pilules" role="group" aria-label="Ville affichée"></div>
   </div>
 </div>
 
@@ -594,7 +623,7 @@ footer p { margin: 4px 0; }
 
   <section class="rubrique" id="normales" aria-labelledby="h-normales" hidden>
     <div class="rubrique-head">
-      <h2 id="h-normales">Normales 1991-2020</h2>
+      <h2 id="h-normales">Les normales de l'hiver, 1991-2020</h2>
       <p class="rubrique-intro" id="intro-norm"></p>
     </div>
     <div class="tiles six" id="tiles-norm"></div>
@@ -602,7 +631,7 @@ footer p { margin: 4px 0; }
     <section class="card neutre" id="card-norm" aria-labelledby="h-norm">
       <div class="card-head">
         <div>
-          <h3 id="h-norm">Les normales mois par mois</h3>
+          <h3 id="h-norm">Décembre, janvier, février</h3>
           <p class="essentiel" id="ess-norm"></p>
         </div>
         <div class="controles"><div class="seg" role="group" aria-label="Indicateur affiché" id="seg-norm">
@@ -617,19 +646,13 @@ footer p { margin: 4px 0; }
 
     <div class="duo">
       <section class="card neutre" aria-labelledby="h-tnm">
-        <h3 id="h-tnm">Par mois</h3>
+        <h3 id="h-tnm">Mois par mois</h3>
         <div class="table-wrap"><table class="tab-norm" id="tab-norm-mois"></table></div>
       </section>
-      <div>
-        <section class="card neutre" id="card-saisons" aria-labelledby="h-tns">
-          <h3 id="h-tns">Par saison</h3>
-          <div class="table-wrap"><table class="tab-norm" id="tab-norm-saisons"></table></div>
-        </section>
-        <section class="card neutre" id="card-tnv" aria-labelledby="h-tnv">
-          <h3 id="h-tnv">L'hiver, ville par ville</h3>
-          <div class="table-wrap"><table class="tab-norm" id="tab-norm-villes"></table></div>
-        </section>
-      </div>
+      <section class="card neutre" id="card-tnv" aria-labelledby="h-tnv">
+        <h3 id="h-tnv">L'hiver, ville par ville</h3>
+        <div class="table-wrap"><table class="tab-norm" id="tab-norm-villes"></table></div>
+      </section>
     </div>
     <p class="note" id="note-norm"></p>
   </section>
@@ -1218,7 +1241,7 @@ footer p { margin: 4px 0; }
     for (const k in D.mois) mois[k] = { normale: D.mois[k].normale, tendance: D.mois[k].tendance, serie: colonnesVersLignes(D.mois[k].serie) };
     return { meta: D.meta, jours, parHiver: parHiverMap, parDate: new Map(jours.map((x) => [x.d, x])), mois, episodes,
       normale: new Map(D.normale_quotidienne.md.map((md, i) => [md, D.normale_quotidienne.t[i]])),
-      hivers: colonnesVersLignes(D.hivers), parId: new Map(episodes.map((e) => [e.id, e])), normales: D.normales || null, tris: {} };
+      hivers: colonnesVersLignes(D.hivers), parId: new Map(episodes.map((e) => [e.id, e])), tris: {} };
   }
   const joursDuMois = (hv, k) => (C.parHiver.get(hv) || []).filter((j) => j.m === MOIS3[k].mm);
   const extremeDe = (l, sens) => l.reduce((a, j) => (j.t == null ? a : !a || (sens < 0 ? j.t < a.t : j.t > a.t) ? j : a), null);
@@ -1373,87 +1396,78 @@ footer p { margin: 4px 0; }
   }
   const poserTuiles = (id, l) => $(id).replaceChildren(...l.map((x) => h('div', { class: 'tile ' + x.c }, [h('div', { class: 't-label', text: x.l }), h('div', { class: 't-value', text: x.v }), x.s ? h('div', { class: 't-sub', text: x.s }) : null])));
 
-  // ---------- Page Normales ----------------------------------------------
-  const NOMS12 = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
-  const COURTS12 = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
-  const NOMS_S = { hiver: 'Hiver', printemps: 'Printemps', ete: 'Été', automne: 'Automne', annee: 'Année' };
-  // Sans le bloc « normales » (données d'une version plus ancienne), on calcule au moins l'hiver
+  // ---------- Page Normales : décembre, janvier, février et l'hiver entier ----
+  // Calculées ici à partir des jours d'hiver de la période de référence
   function normalesDe(V) {
     if (V.nrm) return V.nrm;
-    if (V.normales) {
-      const l = (o) => colonnesVersLignes(o);
-      return (V.nrm = { complet: true, mois: l(V.normales.mois).map((r) => Object.assign(r, { i: Number(r.cle) - 1 })), saisons: l(V.normales.saisons) });
-    }
     const [a, b] = V.meta.hiver_ref, ref = V.jours.filter((j) => j.h >= a && j.h <= b && j.t != null), n = b - a + 1;
-    const calc = (l) => ({ tn: moyenne(l, 'tn'), tm: moyenne(l, 't'), tx: moyenne(l, 'tx'), gel: l.filter((j) => j.tn < 0).length / n, sans_degel: l.filter((j) => j.tx < 0).length / n });
-    return (V.nrm = { complet: false, mois: ['12', '01', '02'].map((mm) => Object.assign(calc(ref.filter((j) => j.m === mm)), { cle: mm, i: Number(mm) - 1 })), saisons: [Object.assign(calc(ref), { cle: 'hiver' })] });
+    const calc = (l) => ({ tn: moyenne(l, 'tn'), tm: moyenne(l, 't'), tx: moyenne(l, 'tx'), gel: l.filter((j) => j.tn < 0).length / n, sans_degel: l.filter((j) => j.tx < 0).length / n, nuits: 100 * l.filter((j) => j.tn < 0).length / l.length });
+    const mois = Object.keys(MOIS3).map((k) => Object.assign(calc(ref.filter((j) => j.m === MOIS3[k].mm)), { cle: k, nom: MOIS3[k].nom, court: MOIS3[k].court }));
+    return (V.nrm = { mois, hiver: Object.assign(calc(ref), { cle: 'djf', nom: 'Hiver', court: 'hiver' }) });
   }
   function pageNormales() {
-    const m = C.meta, N = normalesDe(C), H = N.saisons.find((s) => s.cle === 'hiver'), per = `${m.hiver_ref[0]}-${m.hiver_ref[1]}`;
+    const m = C.meta, N = normalesDe(C), H = N.hiver, per = `${m.hiver_ref[0]}-${m.hiver_ref[1]}`, temp = etat.norm === 'temp';
     const refs = C.hivers.filter((x) => x.hiver >= m.hiver_ref[0] && x.hiver <= m.hiver_ref[1]);
-    $('#intro-norm').textContent = `Ce qui est habituel à ${m.ville} : les moyennes ${per}, qui servent de référence à tout le site. Les six repères ci-dessous concernent l'hiver, de décembre à février.`;
+    $('#intro-norm').textContent = `Ce qui est habituel en hiver à ${m.ville} : les moyennes ${per}, qui servent de référence à tout le site. D'abord l'hiver entier, de décembre à février, puis chaque mois.`;
     poserTuiles('#tiles-norm', [
       { c: 'gel', l: 'Tn, minimale', v: fmtT(H.tn), s: "moyenne de l'hiver" }, { c: 'neutre', l: 'Tm, moyenne', v: fmtT(H.tm), s: "moyenne de l'hiver" }, { c: 'tx', l: 'Tx, maximale', v: fmtT(H.tx), s: "moyenne de l'hiver" },
       { c: 'gel', l: 'Jours de gel', v: fmt(H.gel, 1), s: 'par hiver' }, { c: 'gel', l: 'Sans dégel', v: fmt(H.sans_degel, 1), s: 'jours par hiver' }, { c: 'vdf', l: 'Vague de froid', v: fmt(moyenne(refs, 'jours_vdf'), 1), s: 'jours par hiver' }]);
-    // Graphique
-    const L = N.mois, froid = L.reduce((a, r) => (r.tm < a.tm ? r : a)), chaud = L.reduce((a, r) => (r.tm > a.tm ? r : a));
-    essentiel('#ess-norm', N.complet
-      ? (etat.norm === 'temp' ? `Le mois le plus froid est *${NOMS12[froid.i].toLowerCase()}* (${fmtT(froid.tm)} en moyenne), le plus chaud *${NOMS12[chaud.i].toLowerCase()}* (${fmtT(chaud.tm)}).`
-        : `*${fmt(N.saisons.find((s) => s.cle === 'annee').gel, 1)} jours de gel par an*, dont ${fmt(H.gel, 1)} de décembre à février.`)
-      : 'Seul l\'hiver est disponible pour l\'instant : relance *VDF_portail.R (version 5)* pour avoir les 12 mois et les 4 saisons.');
-    const lire = (i) => { const r = L[i]; return { titre: NOMS12[r.i], sous: 'normale ' + per, vals: etat.norm === 'temp'
-      ? [{ v: fmtT(r.tm), l: 'Moyenne (Tm)', c: 'var(--neutre-vif)' }, { v: fmtT(r.tn), l: 'Minimale (Tn)', c: 'var(--gel)' }, { v: fmtT(r.tx), l: 'Maximale (Tx)', c: 'var(--tx)' }, { v: fmt(r.tx - r.tn, 1) + '\u00a0°C', l: 'Écart Tn-Tx' }, { v: fmt(r.gel, 1) + '\u00a0j', l: 'Jours de gel' }, { v: fmt(r.sans_degel, 1) + '\u00a0j', l: 'Sans dégel' }]
-      : [{ v: fmt(r.gel, 1) + '\u00a0j', l: 'Jours de gel', c: 'var(--gel)' }, { v: fmt(r.sans_degel, 1) + '\u00a0j', l: 'Sans dégel', c: 'var(--gel-vif)' }, { v: fmt(100 * r.gel / [31, 28.25, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][r.i]) + '\u00a0%', l: 'des nuits avec gel' }, { v: fmtT(r.tn), l: 'Minimale (Tn)' }, { v: fmtT(r.tm), l: 'Moyenne (Tm)' }, { v: fmtT(r.tx), l: 'Maximale (Tx)' }] }; };
-    const T = toile($('#chart-norm'), [430, 320], 'Normales mois par mois'), M = marges(T, { l: T.etroit ? 30 : 44 }), svg = T.svg;
-    const bande = (T.W - M.l - M.r) / L.length, x = (i) => M.l + bande * (i + 0.5), temp = etat.norm === 'temp';
+    // Températures : les 3 mois et l'hiver. Gel : les 3 mois seulement, car l'hiver en est la somme et écraserait l'échelle.
+    const L = temp ? [...N.mois, H] : N.mois, froid = N.mois.reduce((x, r) => (r.tm < x.tm ? r : x)), gele = N.mois.reduce((x, r) => (r.gel > x.gel ? r : x));
+    essentiel('#ess-norm', temp ? `Le mois le plus froid est *${froid.nom.toLowerCase()}*, avec ${fmtT(froid.tm)} en moyenne. L'hiver entier est à *${fmtT(H.tm)}*.`
+      : `*${fmt(H.gel, 1)} jours de gel* par hiver, surtout en ${gele.nom.toLowerCase()} (${fmt(gele.gel, 1)}), et *${fmt(H.sans_degel, 1)} jours sans dégel*.`);
     $('#legend-norm').replaceChildren(...(temp
-      ? [itemLegende(cle('k-ligne', 'var(--tx)'), 'Maximales (Tx)'), itemLegende(cle('k-ligne', 'var(--fort)'), 'Moyennes (Tm)'), itemLegende(cle('k-ligne', 'var(--gel)'), 'Minimales (Tn)')]
+      ? [itemLegende(cle('k-carre tx'), 'Maximale (Tx)'), itemLegende(cle('k-ligne', 'var(--fort)'), 'Moyenne (Tm)'), itemLegende(cle('k-carre gel'), 'Minimale (Tn)')]
       : [itemLegende(cle('k-carre gel'), 'Jours de gel (Tn sous 0 °C)'), itemLegende(cle('k-sd'), 'Jours sans dégel (Tx sous 0 °C)')]));
-    let marquer = null;
+    const T = toile($('#chart-norm'), [380, 310], 'Normales de décembre, janvier et février'), M = marges(T, { l: T.etroit ? 34 : 48 }), svg = T.svg;
+    const bande = (T.W - M.l - M.r) / L.length, x = (i) => M.l + bande * (i + 0.5), lueur = T.couche(0.5); let groupes;
     if (temp) {
-      const E = echelle([...L.flatMap((r) => [r.tn, r.tx]), 0], { cible: 6, bas: 0.07, haut: 0.07 }), y = ordonnees(T, M, E, (v) => fmt(v) + '°', '', 0);
-      const pt = (k) => L.map((r, i) => x(i).toFixed(1) + ',' + y(r[k]).toFixed(1));
-      const g = el('linearGradient', { id: T.u + '-bandet', x1: 0, x2: 0, y1: 0, y2: 1 }, T.defs);
-      el('stop', { offset: 0, style: 'stop-color:var(--tx);stop-opacity:.26' }, g); el('stop', { offset: 1, style: 'stop-color:var(--gel);stop-opacity:.26' }, g);
-      if (L.length > 1) el('path', { d: 'M' + pt('tx').join('L') + 'L' + pt('tn').reverse().join('L') + 'Z', fill: T.url('bandet') }, svg);
-      const lueur = T.couche(0.6);
-      for (const [k, c] of [['tx', 'tx'], ['tn', 'gel'], ['tm', 'neutre']]) {
-        const d = 'M' + pt(k).join('L'), st = `--t:var(--${k === 'tm' ? 'fort' : c})`;
-        if (k !== 'tm') el('path', { d, class: 'line-t', style: st }, lueur);
-        el('path', { d, class: 'line-t' + (anime() ? ' trace' : ''), pathLength: 1, style: st + (anime() ? '' : ';stroke-dasharray:none') }, svg);
-        L.forEach((r, i) => el('circle', { cx: x(i), cy: y(r[k]), r: T.etroit ? 3 : 4, style: `fill:var(--${k === 'tm' ? 'fort' : c});stroke:var(--surface);stroke-width:1.6` }, svg));
-      }
-      if (!T.etroit) L.forEach((r, i) => {
-        txt('text', { x: x(i), y: y(r.tx) - 11, 'text-anchor': 'middle', class: 'direct' }, fmt(r.tx, 1), svg);
-        txt('text', { x: x(i), y: y(r.tn) + 20, 'text-anchor': 'middle', class: 'direct' }, fmt(r.tn, 1), svg);
+      const E = echelle([0, ...L.flatMap((r) => [r.tn, r.tx])], { cible: 6, bas: 0.12, haut: 0.12 }), y = ordonnees(T, M, E, (v) => fmt(v) + '°', '', 0), bw = Math.min(T.etroit ? 40 : 86, bande * 0.5);
+      const g = el('linearGradient', { id: T.u + '-plage', x1: 0, x2: 0, y1: 0, y2: 1 }, T.defs);
+      el('stop', { offset: 0, style: 'stop-color:var(--tx);stop-opacity:.95' }, g); el('stop', { offset: 1, style: 'stop-color:var(--gel);stop-opacity:.95' }, g);
+      groupes = L.map((r, i) => {
+        const d = { x: x(i) - bw / 2, y: y(r.tx), width: bw, height: y(r.tn) - y(r.tx), rx: T.etroit ? 9 : 14 }, a = anime() ? { class: 'eclot', style: `transform-origin:${x(i)}px ${y(r.tm)}px;animation-delay:${i * 60}ms` } : {};
+        el('rect', Object.assign({ fill: T.url('plage') }, d), lueur);
+        const q = el('g', null, svg), c = el('g', a, q);
+        el('rect', Object.assign({ fill: T.url('plage'), class: 'plage' }, d), c);
+        el('line', { x1: x(i) - bw / 2 + 5, x2: x(i) + bw / 2 - 5, y1: y(r.tm), y2: y(r.tm), class: 'plage-tm' }, c);
+        const ec = T.etroit ? '' : '\u00a0°C', deg = T.etroit ? '°' : ec;
+        txt('text', { x: x(i), y: y(r.tx) - 9, 'text-anchor': 'middle', class: 'direct' }, fmt(r.tx, 1) + deg, q);
+        // l'étiquette de Tn passe sous la ligne du zéro quand celle-ci la barrerait
+        const yn = y(r.tn) + 19, yz = y(0);
+        txt('text', { x: x(i), y: yz > yn - 14 && yz < yn + 4 ? yz + 17 : yn, 'text-anchor': 'middle', class: 'direct' }, fmt(r.tn, 1) + deg, q);
+        if (bande / 2 - bw / 2 > 34) txt('text', { x: x(i) + bw / 2 + 7, y: y(r.tm) + 5, class: 'direct' }, fmt(r.tm, 1) + (T.etroit ? '°' : '\u00a0°C'), q);
+        return q;
       });
+      const xs = Math.round(M.l + bande * 3) + 0.5;   // l'hiver, moyenne des trois mois, est mis à part
+      el('line', { x1: xs, x2: xs, y1: M.t, y2: T.H - M.b, class: 'separe' }, svg);
     } else {
-      const E = echelle(L.map((r) => r.gel), { zero: true, haut: 0.12, mini: 3, cible: 5, entier: true }), y = ordonnees(T, M, E, (v) => fmt(v), 'jours par mois', 0), lueur = T.couche(0.5);
-      const bw = Math.min(26, bande * 0.36), gr = L.map((r, i) => {
-        const g = el('g', null, svg);
-        if (r.gel > 0.04) { g.appendChild(barreNeon(T, lueur, 'gel', x(i) - bw - 1, y(0), y(r.gel), bw, i, true)); }
-        if (r.sans_degel > 0.04) el('path', { d: barreDepuis(x(i) + 1, y(0), y(r.sans_degel), bw, 4), class: 'sd' }, g);
-        if (r.gel <= 0.04) el('circle', { cx: x(i), cy: y(0), r: 2, class: 'zero' }, g);
-        else if (!T.etroit) txt('text', { x: x(i) - bw / 2 - 1, y: y(r.gel) - 8, 'text-anchor': 'middle', class: 'direct' }, fmt(r.gel, 1), svg);
-        return g;
+      const E = echelle(L.map((r) => r.gel), { zero: true, haut: 0.14, mini: 3, cible: 5, entier: true }), y = ordonnees(T, M, E, (v) => fmt(v), 'jours par mois', 0), bw = Math.min(64, bande * 0.3);
+      groupes = L.map((r, i) => {
+        const q = el('g', null, svg);
+        q.appendChild(barreNeon(T, lueur, 'gel', x(i) - bw - 2, y(0), y(r.gel), bw, i, true));
+        el('path', { d: barreDepuis(x(i) + 2, y(0), y(r.sans_degel), bw, 4), class: 'sd' }, q);
+        txt('text', { x: x(i) - bw / 2 - 2, y: y(r.gel) - 9, 'text-anchor': 'middle', class: 'direct' }, fmt(r.gel, 1), q);
+        txt('text', { x: x(i) + bw / 2 + 2, y: y(r.sans_degel) - 9, 'text-anchor': 'middle', class: 'direct' }, fmt(r.sans_degel, 1), q);
+        return q;
       });
-      marquer = marqueur(gr);
     }
-    L.forEach((r, i) => txt('text', { x: x(i), y: T.H - M.b + 23, 'text-anchor': 'middle', class: 'tick tick-x' }, T.etroit && L.length > 3 ? NOMS12[r.i][0] : COURTS12[r.i], svg));
+    L.forEach((r, i) => txt('text', { x: x(i), y: T.H - M.b + 23, 'text-anchor': 'middle', class: 'tick tick-x' }, T.etroit ? r.court : r.nom, svg));
+    const vT = (r) => [{ v: fmtT(r.tm), l: 'Moyenne (Tm)', c: 'var(--fort)' }, { v: fmtT(r.tn), l: 'Minimale (Tn)', c: 'var(--gel)' }, { v: fmtT(r.tx), l: 'Maximale (Tx)', c: 'var(--tx)' }];
+    const vG = (r) => [{ v: fmt(r.gel, 1) + '\u00a0j', l: 'Jours de gel', c: 'var(--gel)' }, { v: fmt(r.sans_degel, 1) + '\u00a0j', l: 'Sans dégel', c: 'var(--gel-vif)' }, { v: fmt(r.nuits) + '\u00a0%', l: 'Part des jours de gel' }];
     piloter(T, { cle: 'norm', n: L.length, x, largeur: () => bande, zone: { t: M.t - 6, b: T.H - M.b }, cherche: (px) => Math.max(0, Math.min(L.length - 1, Math.floor((px - M.l) / bande))),
-      id: (i) => L[i].i, defaut: 0, etiquette: (i) => COURTS12[L[i].i], lire, marquer, noms: ['Mois précédent', 'Mois suivant'], tip: 3 });
+      id: (i) => L[i].cle, defaut: temp ? 3 : 1, etiquette: (i) => T.etroit ? L[i].court : L[i].nom, marquer: marqueur(groupes), noms: ['Mois précédent', 'Mois suivant'], tip: 3,
+      lire: (i) => ({ titre: L[i].cle === 'djf' ? 'Hiver entier' : L[i].nom, sous: (L[i].cle === 'djf' ? 'décembre à février, ' : '') + 'normale ' + per, vals: temp ? [...vT(L[i]), ...vG(L[i])] : [...vG(L[i]), ...vT(L[i])] }) });
     // Tableaux
     const COLS = [['tn', 'Tn', 'gel'], ['tm', 'Tm', 'neutre'], ['tx', 'Tx', 'tx'], ['gel', 'Jours de gel', 'gel'], ['sans_degel', 'Sans dégel', 'gel']];
     const table = (id, premier, l) => $(id).replaceChildren(
       h('thead', null, [h('tr', null, [h('th', { scope: 'col', text: premier }), ...COLS.map(([, n, c]) => h('th', { scope: 'col' }, [h('i', { class: c }), document.createTextNode(n)]))])]),
-      h('tbody', null, l.map((r) => h('tr', { class: r.cl || '' }, [h('th', { scope: 'row', text: r.nom }),
-        ...COLS.map(([k]) => h('td', { class: r[k] === 0 && !k.startsWith('t') ? 'nul' : '', text: k.startsWith('t') ? fmt(r[k], 1) + '°' : fmt(r[k], 1) }))]))));
-    table('#tab-norm-mois', 'Mois', L.map((r) => Object.assign({ nom: NOMS12[r.i], cl: [0, 1, 11].includes(r.i) ? 'fort' : '' }, r)));
-    table('#tab-norm-saisons', 'Saison', N.saisons.map((r) => Object.assign({ nom: NOMS_S[r.cle], cl: r.cle === 'hiver' ? 'fort' : r.cle === 'annee' ? 'total' : '' }, r)));
+      h('tbody', null, l.map(([nom, cl, r]) => h('tr', { class: cl }, [h('th', { scope: 'row', text: nom }), ...COLS.map(([k]) => h('td', { text: fmt(r[k], 1) + (k[0] === 't' ? '°' : '') }))]))));
+    table('#tab-norm-mois', 'Mois', [...N.mois.map((r) => [r.nom, '', r]), ['Hiver', 'total', H]]);
     $('#card-tnv').hidden = etat.ordre.length < 2;
-    table('#tab-norm-villes', 'Ville', etat.ordre.map((s) => Object.assign({ nom: villes[s].meta.ville, cl: s === etat.slug ? 'fort' : '' }, normalesDe(villes[s]).saisons.find((x) => x.cle === 'hiver'))));
+    table('#tab-norm-villes', 'Ville', etat.ordre.map((s) => [villes[s].meta.ville, s === etat.slug ? 'fort' : '', normalesDe(villes[s]).hiver]));
     $('#note-norm').textContent = 'Tn, Tm et Tx : moyennes des minimales, des moyennes (Tn + Tx) / 2 et des maximales de chaque jour. Jour de gel : Tn sous 0 °C. Jour sans dégel : Tx sous 0 °C. ' +
-      `Les décembres pris en compte vont de ${m.hiver_ref[0] - 1} à ${m.hiver_ref[1] - 1}, pour que chaque hiver soit d'un seul tenant : la normale de décembre peut donc différer d'environ 0,1 °C de celle publiée par Météo-France.`;
+      `Hivers ${labelHiver(m.hiver_ref[0])} à ${labelHiver(m.hiver_ref[1])} : les décembres vont donc de ${m.hiver_ref[0] - 1} à ${m.hiver_ref[1] - 1}, ce qui peut donner environ 0,1 °C d'écart avec la normale de décembre publiée par Météo-France.`;
   }
 
   // ---------- Page Hivers et mois ------------------------------------------
@@ -1904,7 +1918,7 @@ footer p { margin: 4px 0; }
       d('Seuil de vague de froid', `${m.percentile}e percentile de tous les jours de décembre à février des hivers ${labelHiver(m.hiver_ref[0])} à ${labelHiver(m.hiver_ref[1])} : ${fmtJ(m.seuil)}. Le 10e percentile est la convention ETCCDI (Expert Team on Climate Change Detection and Indices, OMM) pour les froids extrêmes.`),
       d('Vague de froid et pic', `Au moins ${m.duree_min} jours consécutifs strictement sous le seuil` + (aPic(m) ? `, dont au moins ${m.pic_min} jour de pic, sous le ${m.percentile_pic}e percentile (${fmtJ(m.seuil_pic)}). Le pic compte dans la durée : 2 jours sous le P10 et 1 jour sous le P5 qui se suivent font une vague de froid de 3 jours. ${fmt(m.suites_sans_pic)} ${pluriel(m.suites_sans_pic, 'série est écartée', 'séries sont écartées')} faute de pic` : '') + '. Un jour manquant interrompt l\'épisode. La recherche se limite à décembre, janvier et février.'),
       d('Sévérité', 'Somme, sur la durée de l\'épisode, des écarts entre le seuil P10 et la température du jour, en °C·jour.'),
-      d('Gel et pointes de froid', `Jour de gel : Tn sous 0 °C. Jour sans dégel : Tx sous 0 °C (indices ETCCDI FD et ID). Les pointes sont la plus basse Tn et la plus basse Tx de chaque hiver (indices TNn et TXn). Tout est compté de décembre à février, sauf dans la page Normales.`),
+      d('Gel et pointes de froid', `Jour de gel : Tn sous 0 °C. Jour sans dégel : Tx sous 0 °C (indices ETCCDI FD et ID). Les pointes sont la plus basse Tn et la plus basse Tx de chaque hiver (indices TNn et TXn). Tout est compté de décembre à février.`),
       d('Percentiles', 'Interpolés comme le seuil (quantile de type 7 de R), sur les températures moyennes du jour. La vue Évolution calcule P10, P50 et P90 séparément pour chaque hiver ou chaque mois.'),
       d('Tendance et LOESS', `Tendance : pente de Sen (médiane des pentes entre toutes les paires d'hivers), par décennie, testée par Mann-Kendall au seuil de 5 %, sans correction de l'autocorrélation. LOESS : régression locale de degré 2 (span ${fmt(m.loess_span, 2)}), avec son intervalle de confiance à 95 %.`));
   }
