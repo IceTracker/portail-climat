@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hiver Scope</title>
-<meta name="description" content="Hiver Scope : vagues de froid, anomalies mois par mois, jours de gel et fréquence des températures : le climat hivernal de plusieurs villes françaises depuis 1980-81.">
+<meta name="description" content="Hiver Scope : vagues de froid, anomalies mois par mois, jours de gel et fréquence des températures : le climat hivernal de 32 villes françaises depuis 1980-81.">
 <meta property="og:site_name" content="Hiver Scope">
 <meta property="og:title" content="Hiver Scope, le climat hivernal ville par ville">
 <meta property="og:description" content="Vagues de froid, anomalies, gel et fréquence des températures des hivers 1980-81 à 2025-26, d'après les données Météo-France.">
@@ -165,17 +165,7 @@ h1 .grad {
 }
 .lede { margin: 12px 0 0; max-width: 72ch; color: var(--ink-2); font-size: 1.0625rem; text-wrap: pretty; }
 
-/* ---- Cartes des villes ---- */
-.villes { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 26px; }
-.ville {
-  display: flex; flex-direction: column; text-align: left; padding: 15px 17px 16px; border-radius: 16px; cursor: pointer;
-  background: var(--surface); border: 1px solid var(--border-2); color: var(--ink); font: inherit;
-  transition: border-color .15s, box-shadow .15s, transform .15s;
-}
-.ville:hover { transform: translateY(-2px); border-color: #9999FF; }
-.ville[aria-pressed="true"] { border: 2px solid transparent; padding: 14px 16px 15px; background: linear-gradient(180deg, color-mix(in srgb, #9999FF 15%, var(--surface)), var(--surface) 75%) padding-box, var(--titre-grad) border-box; box-shadow: 0 0 calc(34px * var(--lueur)) -10px #9999FF; }
-.ville strong { display: block; font: 700 1.25rem/1.2 var(--titre); }
-.ville .v-info { display: block; margin-top: 4px; font-size: .875rem; color: var(--ink-2); }
+/* ---- Bandes des hivers ---- */
 .rayures { display: flex; width: 100%; height: 22px; margin-top: 12px; border-radius: 6px; overflow: hidden; }
 .rayures i { flex: 1; background: color-mix(in oklab, var(--t) var(--f), var(--surface-2)); }
 
@@ -504,7 +494,6 @@ footer p { margin: 4px 0; }
   .card { scroll-margin-top: 142px; }
 }
 @media (max-width: 1080px) {
-  .villes { grid-template-columns: 1fr 1fr; }
   .tiles { grid-template-columns: 1fr 1fr; }
   .tiles.six { grid-template-columns: repeat(3, 1fr); }
   .lec-vals { grid-template-columns: repeat(3, 1fr); gap: 10px 0; }
@@ -527,7 +516,6 @@ footer p { margin: 4px 0; }
   .theme { width: 44px; height: 44px; padding: 0; justify-content: center; }
   .theme span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .lede { font-size: .9375rem; margin-top: 8px; }
-  .villes { display: none; }   /* le choix de la ville est dans la barre collante */
 
   .toolbar { justify-content: center; padding-top: 6px; padding-bottom: 6px; }
   .toolbar .rubriques { display: none; }
@@ -814,6 +802,72 @@ footer p { margin: 4px 0; }
 }
 @media (max-width: 720px) { .barre-haut, .wrap.barre-haut { gap: 9px; } .marque { font-size: 1.375rem; gap: 9px; margin: 0; } .marque svg { width: 34px; height: 34px; } header .theme, .barre-haut .theme { width: 40px; height: 40px; min-height: 40px; } .lede, .kicker { padding-right: 0; } }
 @media print { .marque { display: inline-flex; } }
+
+/* ---- 32 villes : le bouton de la barre, la fenêtre de choix, la carte et le classement ---- */
+#bouton-ville { display: inline-flex; align-items: center; gap: 9px; padding: 6px 10px 6px 12px; min-height: 46px; background: var(--titre-grad) border-box; color: var(--nav-texte); }
+#bouton-ville b { font: 700 1.0625rem/1 var(--titre); }
+#bouton-ville .combien { font-weight: 600; font-size: .8125rem; padding: 5px 8px; border-radius: 8px; background: color-mix(in srgb, var(--nav-texte) 16%, transparent); }
+#bouton-ville .repere-ville { display: block; stroke: currentColor; } #bouton-ville > svg:last-child { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transform: rotate(90deg); }
+#bouton-ville:focus-visible { border-radius: 12px; outline-offset: 2px; } .compacte #bouton-ville { min-height: 40px; }
+.attente > .rubrique { opacity: .35; transition: opacity .2s .15s; pointer-events: none; }
+.fige { overflow: hidden; }
+dialog.choix { padding: 0; border: 0; background: none; color: var(--ink); width: min(1120px, calc(100vw - 32px)); max-width: none; height: min(780px, calc(100dvh - 32px)); max-height: none; margin: auto; }
+dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.choix-boite { display: flex; flex-direction: column; height: 100%; border-radius: 24px; border: 1.5px solid transparent; background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--titre-grad) border-box; overflow: hidden; box-shadow: 0 0 calc(70px * var(--lueur)) -20px #9999FF; }
+.choix-tete { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px 22px; padding: 18px 22px 14px; border-bottom: 1px solid var(--border); }
+.choix-tete h2 { margin: 0; font: 700 1.5rem/1.15 var(--titre); color: var(--fort); } .choix-tete .cherche { grid-column: 2; grid-row: 1; } #fermer-choix { grid-column: 3; grid-row: 1; width: 44px; height: 44px; }
+.cherche { position: relative; display: block; } .cherche svg { position: absolute; left: 15px; top: 50%; width: 20px; height: 20px; margin-top: -10px; fill: none; stroke: var(--ink-2); stroke-width: 2; stroke-linecap: round; }
+.cherche input { width: 100%; min-height: 48px; padding: 8px 14px 8px 46px; border-radius: 14px; border: 1.5px solid var(--border-2); background: var(--surface-2); color: var(--ink); font: 500 1rem/1.2 inherit; font-family: inherit; }
+.cherche input::placeholder { color: var(--ink-2); opacity: 1; } .cherche input:focus { outline: none; border-color: #9999FF; box-shadow: 0 0 0 3px color-mix(in srgb, #9999FF 28%, transparent); }
+.choix-corps { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); }
+.choix-corps .carte-fr { padding: 14px 6px 14px 18px; display: flex; align-items: center; min-width: 0; }
+.liste-villes { overflow-y: auto; overscroll-behavior: contain; padding: 14px 18px 18px 12px; display: grid; grid-template-columns: 1fr; gap: 8px; align-content: start; scrollbar-width: thin; scrollbar-color: var(--border-2) transparent; }
+.ville { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; align-items: center; text-align: left; padding: 9px 14px 11px; border-radius: 14px; cursor: pointer; background: var(--surface-2); border: 1.5px solid var(--border); color: var(--ink); }
+.ville[hidden] { display: none; } .ville:hover, .ville.vise { border-color: #9999FF; } .ville:focus-visible { outline: 2px solid #9999FF; outline-offset: 2px; }
+.ville[aria-pressed="true"] { border-color: transparent; background: linear-gradient(var(--surface-2), var(--surface-2)) padding-box, var(--titre-grad) border-box; }
+.v-nom { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 9px; min-width: 0; } .ville strong { font: 700 1.0625rem/1.3 var(--titre); color: var(--fort); } .ville small { font-size: .8125rem; color: var(--ink-2); }
+.v-tm { font: 650 1rem/1.2 var(--titre); color: var(--fort); font-variant-numeric: tabular-nums; } .ville .rayures { grid-column: 1 / -1; height: 9px; margin-top: 7px; border-radius: 4px; }
+.rien { margin: 18px 6px; color: var(--ink-2); } .rien[hidden] { display: none; }
+.france { display: block; width: 100%; height: auto; max-height: 100%; overflow: visible; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.france .terre { fill: color-mix(in srgb, #9999FF 9%, var(--surface-2)); stroke: color-mix(in srgb, #9999FF 55%, var(--border-2)); stroke-width: 1.5px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.france .pt circle { fill: var(--surface); stroke: var(--t, #85C8BD); transition: fill .12s; } .france .pt .nom { fill: var(--ink-2); font-weight: 500; }
+.france .pt.vise circle, .france .pt.actif circle { fill: var(--t, #85C8BD); } .france .pt.actif { --t: #FFE559; } :root[data-theme="light"] .france .pt.actif { --t: #8A6A00; } .france .pt.actif .nom, .france .pt.vise .nom { fill: var(--fort); font-weight: 700; } .france .pt.hors { opacity: .18; }
+.france .pt.val.actif { --t: inherit; } .france .pt.val text { fill: var(--fort); font-weight: 700; font-variant-numeric: tabular-nums; } .france .pt.val.vise circle, .france .pt.val.actif circle { fill: var(--fort); } .france .pt.val.vise text, .france .pt.val.actif text { fill: var(--page); }
+.bulle-nom { pointer-events: none; } .bulle-nom rect { fill: var(--fort); } .bulle-nom text { fill: var(--page); font-weight: 700; }
+.cv { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 26px; align-items: start; margin-top: 8px; }
+.carte-col { position: sticky; top: 118px; min-width: 0; } .carte-col .carte-fr { max-width: 540px; margin: 0 auto; } .carte-col .lecture { margin: 12px 0 0; }
+#lec-cv .lec-vals { grid-template-columns: repeat(3, 1fr); gap: 10px 0; } #lec-cv .lec-vals > div:nth-child(3n + 1) { padding-left: 0; border-left: 0; } #lec-cv .voir { width: 100%; margin-top: 12px; min-height: 42px; }
+#lec-cv .lec-vals:has(> div:nth-child(4):last-child) { grid-template-columns: 1fr 1fr; } #lec-cv .lec-vals:has(> div:nth-child(4):last-child) > div:nth-child(odd) { padding-left: 0; border-left: 0; } #lec-cv .lec-vals:has(> div:nth-child(4):last-child) > div:nth-child(even) { padding-left: 14px; border-left: 1px solid var(--border); }
+.rang { list-style: none; margin: 0; padding: 0; } .rang li { border-bottom: 1px solid var(--border); } .rang li:last-child { border-bottom: 0; }
+.rang li > button, .r-axe { display: grid; grid-template-columns: 1.7rem 10.4rem minmax(0, 1fr) 3.2rem; align-items: center; gap: 0 8px; width: 100%; padding: 0 8px 0 4px; }
+.rang li > button { min-height: 34px; border: 0; border-radius: 9px; background: none; text-align: left; cursor: pointer; color: var(--ink); } .rang li > button:hover, .rang li > button.vise { background: var(--wash); } .rang li > button[aria-pressed="true"] { background: color-mix(in srgb, var(--o) 17%, transparent); }
+.r-n { font-size: .8125rem; color: var(--ink-2); text-align: right; font-variant-numeric: tabular-nums; } .r-nom { font-weight: 550; font-size: .9375rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .rang .ici .r-nom { color: color-mix(in oklab, var(--o) 78%, var(--nav-clair)); font-weight: 750; } .rang .ici .r-n { color: var(--o); font-weight: 700; }
+.r-v { text-align: right; font-weight: 700; color: var(--fort); font-variant-numeric: tabular-nums; }
+.r-piste { position: relative; display: block; height: 18px; } .rang .r-piste::before { content: ""; position: absolute; left: var(--zero); top: -9px; bottom: -9px; width: 1px; background: var(--ink-2); opacity: .55; } .rang.sans-zero .r-piste::before { display: none; }
+.r-piste i { position: absolute; display: block; } .r-tube { top: 5px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--temp-1), var(--temp-2) 34%, var(--temp-3) 66%, var(--temp-4)); background-repeat: no-repeat; box-shadow: 0 0 calc(9px * var(--lueur)) -3px var(--temp-2); }
+.r-tube.records { height: 6px; top: 6px; border-radius: 3px; } .r-tube.gel { background: linear-gradient(90deg, var(--gel-1), var(--gel-2)); box-shadow: 0 0 calc(10px * var(--lueur)) -2px var(--gel); top: 3px; height: 7px; } .r-tube.sd { background: var(--glace); top: 12px; height: 4px; border-radius: 2px; box-shadow: none; }
+.r-tm { top: 3px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--surface); border: 2.5px solid var(--fort); }
+.r-axe { padding-bottom: 4px; } .r-axe s { position: absolute; bottom: 0; transform: translateX(-50%); text-decoration: none; font-size: .8125rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.rang-col .plus { display: none; }
+.tab-pct.villes32 { table-layout: auto; min-width: 640px; } .tab-pct.villes32 thead th { text-align: center; } .tab-pct.villes32 th:first-child { width: auto; position: sticky; left: 0; z-index: 1; background: var(--surface); white-space: nowrap; padding: 5px 12px 5px 4px; text-align: left; } .tab-pct.villes32 td i { padding: 6px 2px; }
+.tab-pct.villes32 tr.actif th { color: color-mix(in oklab, var(--o) 78%, var(--nav-clair)); font-weight: 750; box-shadow: inset 3px 0 0 var(--o); padding-left: 10px; }
+.comp-nav select { min-width: 0; }
+@media (max-width: 900px) {
+  .cv { grid-template-columns: minmax(0, 1fr); gap: 14px; } .carte-col { position: static; } .carte-col .carte-fr { max-width: 460px; }
+  .rang-col .plus { display: block; } .rang-col .plus[hidden] { display: none; } .rang.ferme .pli { display: none; }
+  .rang li > .lecture { margin: 4px 0 12px; }
+}
+@media (max-width: 720px) {
+  .toolbar .pilules { width: 100%; } #bouton-ville { width: 100%; min-height: 44px; justify-content: flex-start; } #bouton-ville .combien { margin-left: auto; } .compacte #bouton-ville { min-height: 38px; }
+  dialog.choix { width: 100vw; height: 100dvh; margin: 0; } .choix-boite { border-radius: 0; border: 0; background: var(--surface); }
+  .choix-tete { grid-template-columns: 1fr auto; padding: calc(12px + env(safe-area-inset-top)) 14px 12px; gap: 10px; } .choix-tete h2 { font-size: 1.3125rem; } .choix-tete .cherche { grid-column: 1 / -1; grid-row: 2; } #fermer-choix { grid-column: 2; }
+  .choix-corps { display: block; overflow-y: auto; overscroll-behavior: contain; } .choix-corps .carte-fr { padding: 12px 14px 4px; max-width: 420px; margin: 0 auto; } .liste-villes { overflow: visible; padding: 10px 12px calc(20px + env(safe-area-inset-bottom)); }
+  .filtre .choix-corps .carte-fr { display: none; }
+  .rang li > button, .r-axe { grid-template-columns: 1.35rem 6.9rem minmax(0, 1fr) 3.15rem; gap: 0 6px; padding: 0 5px 0 2px; } .rang li > button { min-height: 44px; } .r-nom { font-size: .875rem; white-space: normal; line-height: 1.15; } .r-v { font-size: .9375rem; } .r-axe s { font-size: .75rem; }
+  .tab-pct.villes32 { min-width: 0; } .tab-pct.villes32 td i { min-width: 2.35rem; } .tab-pct.villes32 th:first-child { font-size: .8125rem; white-space: normal; min-width: 5.2rem; width: 5.2rem; padding: 4px 6px 4px 2px; } .tab-pct.villes32 td i { padding: 8px 0; }
+}
+@media (max-width: 360px) { .rang li > button, .r-axe { grid-template-columns: 1.2rem 5.9rem minmax(0, 1fr) 3.1rem; } .r-nom { font-size: .8125rem; } }
+@media print { dialog.choix { display: none; } .rang.ferme .pli { display: list-item; } .carte-col { position: static; } }
 </style>
 </head>
 <body>
@@ -855,7 +909,7 @@ footer p { margin: 4px 0; }
       <a href="#" data-cible="vagues"><i class="puce"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2L3.8 16.8M9.6 4.2L12 6.4l2.4-2.2M9.6 19.8L12 17.6l2.4 2.2"/></svg></i><span>Vagues<b> de froid</b></span></a>
       <a href="#" data-cible="methode"><i class="puce"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 3.5h9l4 4v13h-13z"/><path d="M8.7 11h6.6M8.7 15h6.6"/></svg></i><span>Méthode</span></a>
     </nav>
-    <div class="pilules" id="pilules" role="group" aria-label="Ville affichée"></div>
+    <div class="pilules" id="pilules" role="group" aria-label="Choix de la ville"></div>
   </div>
   <div class="options" id="options" hidden><div class="wrap">
     <div class="opt" data-pour="hivers">
@@ -892,8 +946,6 @@ footer p { margin: 4px 0; }
     </div>
   </div></div>
 </div>
-
-<div class="wrap"><div class="villes" id="villes" role="group" aria-label="Choisir une ville" hidden></div></div>
 
 <main class="wrap" id="main" tabindex="-1">
 
@@ -953,7 +1005,7 @@ footer p { margin: 4px 0; }
     <section class="card neutre" id="card-cv" aria-labelledby="h-cv">
       <div class="card-head">
         <div>
-          <h3 id="h-cv">Les villes côte à côte</h3>
+          <h3 id="h-cv">Les villes comparées</h3>
           <p class="essentiel" id="ess-cv"></p>
         </div>
       </div>
@@ -971,8 +1023,18 @@ footer p { margin: 4px 0; }
         </div>
       </div>
       <div class="legend" id="legend-cv"></div>
-      <div class="lecture" id="lec-cv"></div>
-      <div class="chart" id="chart-cv"></div>
+      <div class="cv">
+        <div class="carte-col" id="carte-col">
+          <div class="carte-fr" id="chart-cv"></div>
+          <div class="lecture" id="lec-cv"></div>
+        </div>
+        <div class="rang-col">
+          <div id="axe-cv"></div>
+          <ol class="rang" id="rang-cv" aria-label="Classement des villes"></ol>
+          <button type="button" class="plus" id="plus-cv" aria-controls="rang-cv"></button>
+        </div>
+      </div>
+      <p class="note" id="note-cv"></p>
     </section>
     <p class="note" id="note-norm"></p>
   </section>
@@ -1225,6 +1287,20 @@ footer p { margin: 4px 0; }
 <footer class="wrap" id="footer"></footer>
 
 
+<dialog class="choix" id="choix-ville" aria-labelledby="h-choix">
+  <div class="choix-boite">
+    <div class="choix-tete">
+      <h2 id="h-choix">Choisis une ville</h2>
+      <button type="button" class="rond-btn" id="fermer-choix" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <label class="cherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.500"/><path d="M15.500 15.500L20.500 20.500"/></svg><input type="search" id="cherche-ville" placeholder="Ville, département ou région" aria-label="Chercher une ville, un département ou une région" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"></label>
+    </div>
+    <div class="choix-corps">
+      <div class="carte-fr" id="carte-choix"></div>
+      <div class="liste-villes" id="liste-villes" role="group" aria-label="Villes"></div>
+    </div>
+  </div>
+</dialog>
+
 <div class="tip" id="tip" aria-hidden="true" hidden></div>
 <div class="lecteur" id="annonce" aria-live="polite"></div>
 
@@ -1245,7 +1321,7 @@ footer p { margin: 4px 0; }
   const fmt = (v, dec) => {
     if (v == null || isNaN(v)) return '—';
     const f = Math.pow(10, dec || 0);
-    let r = Math.round(v * f) / f;
+    let r = Math.round(+(v * f).toPrecision(12)) / f;   // 9,1499999999 et 9,15 s'arrondissent pareil
     if (r === 0) r = 0; // évite « −0 »
     return moins((dec === 2 ? nf2 : dec ? nf1 : nf0).format(r));
   };
@@ -1603,6 +1679,197 @@ footer p { margin: 4px 0; }
       id: (i) => lignes[i].hiver, etiquette: (i) => o.annee ? o.court + ' ' + lignes[i].annee : lignes[i].label, lire: (i) => o.lire(lignes[i]), marquer: marqueur(groupes), noms: o.noms, tip: 3 });
   }
 
+  // ---------- Les villes : résumés, carte, choix, comparaison ----------------
+  // Contour : Natural Earth (domaine public), projection conique conforme (parallèles 44 et 49 degrés, comme le Lambert-93)
+  const FRANCE = { w: 744, h: 708, d: 'M360 0L364 9L363 18L371 26L377 29L380 25L388 23L394 31L395 42L399 44L405 42L406 45L411 45L415 58L418 55L430 55L436 61L438 61L436 71L438 71L440 76L436 79L436 82L452 85L461 81L462 74L469 68L471 69L467 83L471 86L471 95L477 95L486 103L491 102L493 108L498 108L500 116L514 112L525 119L536 115L546 117L555 124L554 127L561 135L562 139L567 139L568 135L572 135L577 136L578 142L580 139L590 142L596 136L607 145L622 145L635 150L631 161L625 165L618 176L616 197L609 214L611 224L607 244L611 253L606 257L606 261L603 261L602 265L595 266L591 265L591 261L581 262L582 265L576 272L583 271L585 274L569 292L567 297L556 303L556 317L541 331L542 333L538 343L542 347L541 355L534 360L534 365L543 363L550 356L547 350L549 346L560 340L567 339L576 342L574 347L578 352L576 363L581 364L580 368L583 369L589 377L586 383L578 385L578 393L587 399L589 408L599 415L594 430L589 430L583 437L577 435L571 439L573 444L577 446L579 453L593 459L596 469L591 469L585 481L589 488L587 493L594 502L613 510L630 505L632 513L622 527L622 536L617 537L614 542L605 545L605 553L595 554L592 563L583 565L583 569L576 575L582 575L581 580L566 585L565 589L556 587L553 589L555 593L550 594L552 592L551 590L546 591L541 587L538 588L542 591L537 593L527 584L523 585L519 582L510 582L508 573L506 571L503 573L492 573L491 568L499 566L502 562L502 560L497 562L491 557L493 566L483 567L483 571L485 571L482 573L477 567L473 556L476 567L480 571L479 573L468 572L467 567L464 565L446 565L442 558L434 559L416 572L410 579L399 580L388 592L384 604L384 627L385 633L390 635L392 642L379 639L365 644L363 646L364 649L355 649L343 642L335 643L327 648L323 641L312 637L315 631L312 628L302 625L299 625L296 629L292 620L281 620L278 615L258 609L254 611L254 621L240 621L238 618L234 621L228 617L217 620L212 617L210 611L206 612L202 607L196 611L190 609L188 612L179 603L178 599L168 598L157 593L149 588L150 585L147 586L146 590L142 590L139 587L144 580L144 575L137 571L133 574L131 572L130 569L126 570L124 563L131 562L142 550L155 497L157 478L162 470L169 470L163 462L158 473L170 405L172 404L172 408L186 422L188 436L196 448L196 454L197 449L194 445L199 447L191 439L189 420L185 411L171 397L163 393L164 387L167 386L176 393L168 381L173 378L171 370L174 369L166 358L172 349L169 347L165 350L160 345L155 345L153 340L146 338L138 330L138 333L133 318L123 308L123 303L131 292L129 288L118 284L122 282L123 275L131 273L145 280L131 271L124 272L117 276L104 271L109 271L104 265L112 262L109 262L108 257L114 256L101 255L104 252L98 256L91 255L87 251L95 252L98 245L97 248L94 245L87 248L84 243L86 250L82 247L79 249L77 247L78 256L76 256L76 247L73 244L78 237L74 236L76 238L72 242L66 239L69 239L66 238L70 232L65 237L61 238L58 232L42 229L37 221L33 224L29 219L29 223L26 222L27 225L25 227L16 226L18 222L14 213L9 209L8 211L0 207L2 205L22 204L22 198L19 195L13 194L9 198L10 192L7 191L10 186L12 190L28 190L22 189L25 186L16 187L24 180L9 185L0 185L2 172L6 168L11 169L10 166L14 167L12 165L23 162L25 165L31 165L32 162L37 163L42 160L42 165L45 164L47 168L50 160L60 165L61 161L63 161L61 157L65 153L70 157L79 152L79 158L86 153L83 161L87 157L89 157L87 159L93 161L92 164L103 181L114 172L119 172L122 168L124 171L121 174L125 172L127 177L128 175L129 178L130 174L135 173L138 183L140 182L138 178L140 179L136 174L140 170L145 169L144 174L147 176L169 175L160 167L158 160L161 153L161 146L163 146L159 146L161 138L159 132L162 132L158 132L155 122L150 119L147 108L150 102L145 97L146 94L161 100L171 96L178 98L179 103L175 108L181 119L180 123L183 124L186 120L192 121L217 126L227 131L238 127L245 122L257 119L261 116L254 119L242 114L247 100L267 90L297 81L309 71L312 64L319 66L313 59L314 54L316 53L314 50L317 39L315 30L316 16L332 6ZM688 647L687 645L695 642L690 639L690 637L687 638L686 635L692 631L694 619L698 620L699 617L711 613L715 606L722 607L725 610L728 604L725 598L727 591L726 585L730 584L733 586L735 600L734 612L739 617L743 648L736 663L737 681L735 688L731 689L735 691L730 695L728 707L722 705L723 703L721 699L718 701L704 695L704 689L711 684L696 681L702 675L700 674L703 669L701 667L692 670L691 665L694 664L699 658L696 654L688 652L690 650ZM165 376L167 379L165 385L157 372L156 367L158 367L164 371ZM76 267L78 268L76 269L70 268L69 263L70 261ZM163 360L152 355L149 352L152 352L163 357ZM120 296L122 298L122 301L119 296L115 292L120 293Z' };
+  function projeter(lon, lat) {
+    const r = 1.84614735 / Math.pow(Math.tan(Math.PI / 4 + lat * Math.PI / 360), 0.72560484), a = 0.72560484 * (lon - 3) * Math.PI / 180;
+    return [4247.3333 * r * Math.sin(a) - (-382.22), -4247.3333 * (0.94776008 - r * Math.cos(a)) - (-340.13)];
+  }
+  const INDEX = {};            // slug : résumé de la ville (villes.js), chargé avant tout le reste
+  const aVille = (n) => n.startsWith('Le ') ? 'au\u00a0' + n.slice(3) : 'à ' + n;
+  const simplifier = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[-'’]/g, ' ').trim();
+  const anDe = (hv, k) => k === 'djf' ? labelHiver(hv) : String(k === 'dec' ? hv - 1 : hv);
+  const datesRec = (l, k) => l.length > 3 ? `${l.length} ${k === 'djf' ? 'hivers' : 'années'}` : l.map((x) => anDe(x, k)).join(', ');
+
+  // Résumé écrit par le script R : les records y sont en données brutes, on leur donne ici leur texte
+  function lireResume(R) {
+    const r = {};
+    for (const k in R.r) { r[k] = {}; for (const c in R.r[k]) { const o = R.r[k][c]; r[k][c] = o.d ? { v: o.v, q: dateCourte(o.d) + (o.n ? ` (+\u00a0${o.n})` : ''), an: o.d.slice(0, 4) } : { v: o.v, q: datesRec([].concat(o.h), k) }; } }
+    return Object.assign({}, R, { r });
+  }
+  // Sans résumé (anciens fichiers de données), le même calcul se fait ici, à partir des jours
+  function resumer(V) {
+    const m = V.meta, N = normalesDe(V), K = recordsDe(V), ta = (m.tendances || {}).anomalie || {}, n = { djf: N.hiver }, q = {}, garde = etat.va;
+    N.mois.forEach((x) => { n[x.cle] = x; });
+    for (const ch of ['t', 'tn', 'tx']) { etat.va = ch; q[ch] = {}; for (const k in PERIODES) { const t = valeurs(V, k); q[ch][k] = [t.length, ...PCT.map((p) => quantile(t, p / 100))]; } }
+    etat.va = garde;
+    return { ville: m.ville, dep: m.dep, nom_dep: m.nom_dep, region: m.region, station: m.station, lat: m.lat, lon: m.lon, alti: m.alti, debut: m.hiver_analyse[0],
+      pente: ta.pente_decennie, p: ta.p, depuis: ta.x_debut, anom: V.hivers.map((x) => x.anomalie), n, r: K, q };
+  }
+  const enCours = {};
+  function charger(s) {
+    if (villes[s]) return Promise.resolve(true);
+    return enCours[s] || (enCours[s] = chargerScript('data/vdf_' + s + '.js').then((ok) => {
+      const D = (window.PORTAIL_DATA || {})[s]; delete enCours[s];
+      if (!ok || !D || !D.meta) return false;
+      villes[s] = preparer(D); delete window.PORTAIL_DATA[s]; return true;
+    }));
+  }
+  const lieuDe = (R) => [R.dep, R.nom_dep].filter(Boolean).join(' · ');
+  const distance = (a, b) => { const p = projeter(INDEX[a].lon, INDEX[a].lat), q = projeter(INDEX[b].lon, INDEX[b].lat); return Math.hypot(p[0] - q[0], p[1] - q[1]); };
+  const voisine = (s) => etat.ordre.filter((k) => k !== s).reduce((p, k) => (p && distance(s, p) <= distance(s, k) ? p : k), null);
+  const rayures = (anom) => { const m = Math.max(...anom.map((x) => Math.abs(x || 0)), 1e-9);
+    return h('span', { class: 'rayures', 'aria-hidden': 'true' }, anom.map((a) => { const i = h('i', { class: ton(a) }); i.style.setProperty('--f', Math.round(26 + 74 * Math.abs(a || 0) / m) + '%'); return i; })); };
+
+  // Carte de France. o : points [{cle, texte, couleur}], valeurs (disques chiffrés, écartés les uns des autres) ou noms, choisir(cle), survol(cle)
+  function carteFrance(boite, o) {
+    const larg = Math.max(240, boite.clientWidth || 480), mg = 20, e = larg / (FRANCE.w + 2 * mg), px = (v) => v / e;   // px : taille à l'écran → unités de la carte
+    const svg = el('svg', { viewBox: `${-mg} ${-mg} ${FRANCE.w + 2 * mg} ${FRANCE.h + 2 * mg}`, class: 'france', 'aria-hidden': 'true' });
+    el('path', { d: FRANCE.d, class: 'terre' }, svg);
+    const P = o.points.map((p) => { const [x, y] = projeter(INDEX[p.cle].lon, INDEX[p.cle].lat); return Object.assign({ x0: x, y0: y, x, y }, p); }), R = px(o.valeurs ? (larg < 400 ? 12.5 : 15.5) : larg < 400 ? 4.5 : 5.5);
+    if (o.valeurs) for (let n = 0; n < 160; n++) {   // les disques qui se touchent s'écartent, sans quitter leur coin de pays
+      for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { const a = P[i], b = P[j], dx = b.x - a.x || 0.01, dy = b.y - a.y, d = Math.hypot(dx, dy), m = (2 * R + px(2) - d) / 2; if (m > 0) { a.x -= dx / d * m; a.y -= dy / d * m; b.x += dx / d * m; b.y += dy / d * m; } }
+      for (const p of P) { p.x += (p.x0 - p.x) * 0.04; p.y += (p.y0 - p.y) * 0.04; }
+    }
+    const g = {}, taille = px(larg < 400 ? 12.5 : 14), pris = P.map((p) => [p.x - R * 1.3, p.y - R * 1.3, p.x + R * 1.3, p.y + R * 1.3]);
+    const place = (p, force) => {   // un nom se pose à droite, à gauche, dessous ou dessus, seulement s'il ne couvre rien
+      const l = INDEX[p.cle].ville.length * taille * 0.56, hh = taille * 0.95, c = R + px(5);
+      for (const [x, y, a] of [[p.x + c, p.y + hh * 0.36, 'start'], [p.x - c, p.y + hh * 0.36, 'end'], [p.x, p.y + c + hh * 0.75, 'middle'], [p.x, p.y - c, 'middle']]) {
+        const x1 = a === 'start' ? x : a === 'end' ? x - l : x - l / 2, b = [x1, y - hh * 0.8, x1 + l, y + hh * 0.25];
+        if (b[0] < -mg || b[2] > FRANCE.w + mg) continue;
+        if (force || !pris.some((q, i) => P[i] !== p && b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1])) { if (!force) pris.push(b); return { x, y, a }; }
+      }
+      return null;
+    };
+    for (const p of P) {
+      const q = g[p.cle] = el('g', { class: 'pt' + (o.valeurs ? ' val' : '') }, svg); if (p.couleur) q.style.setProperty('--t', p.couleur);
+      el('circle', { cx: p.x, cy: p.y, r: R, 'stroke-width': px(o.valeurs ? 2.6 : 1.6) }, q);
+      if (o.valeurs) txt('text', { x: p.x, y: p.y + px(larg < 400 ? 3.6 : 4.2), 'text-anchor': 'middle', style: `font-size:${px(larg < 400 ? 10 : 12)}px` }, p.texte, q);
+      else { const n = place(p); if (n) txt('text', { x: n.x, y: n.y, 'text-anchor': n.a, class: 'nom', style: `font-size:${taille}px` }, INDEX[p.cle].ville, q); else q.classList.add('muet'); }
+    }
+    const bulle = el('g', { class: 'bulle-nom', visibility: 'hidden' }, svg), bf = el('rect', { rx: px(8), height: px(26) }, bulle), bt = txt('text', { 'text-anchor': 'middle', style: `font-size:${px(14)}px` }, '', bulle);
+    const nommer = (c) => { const p = P.find((x) => x.cle === c); if (!p || (!o.valeurs && !g[c].classList.contains('muet'))) return bulle.setAttribute('visibility', 'hidden');
+      const t = INDEX[c].ville, l = px(t.length * 8 + 20), x = Math.max(l / 2 - mg, Math.min(FRANCE.w + mg - l / 2, p.x)), y = p.y - R - px(32) < -mg ? p.y + R + px(6) : p.y - R - px(32);
+      bt.textContent = t; bt.setAttribute('x', x); bt.setAttribute('y', y + px(18)); bf.setAttribute('x', x - l / 2); bf.setAttribute('y', y); bf.setAttribute('width', l); bulle.setAttribute('visibility', 'visible'); };
+    let actif = null, vise = null;
+    const etats = () => { for (const c in g) { g[c].classList.toggle('actif', c === actif); g[c].classList.toggle('vise', c === vise); } if (g[actif]) svg.insertBefore(g[actif], bulle); if (g[vise]) svg.insertBefore(g[vise], bulle); nommer(vise); };
+    const proche = (ev) => { const b = svg.getBoundingClientRect(), k = (FRANCE.w + 2 * mg) / b.width, x = (ev.clientX - b.left) * k - mg, y = (ev.clientY - b.top) * k - mg; let m = null, d = px(34); for (const p of P) { const q = Math.hypot(p.x - x, p.y - y); if (q < d) { d = q; m = p.cle; } } return m; };
+    svg.addEventListener('pointermove', (ev) => { if (ev.pointerType !== 'mouse') return; const c = proche(ev); svg.style.cursor = c ? 'pointer' : ''; if (c !== vise) { vise = c; etats(); if (o.survol) o.survol(c); } });
+    svg.addEventListener('pointerleave', () => { vise = null; etats(); if (o.survol) o.survol(null); });
+    svg.addEventListener('click', (ev) => { const c = proche(ev); if (c) o.choisir(c); });
+    boite.replaceChildren(svg);
+    return { activer: (c) => { actif = c; etats(); }, viser: (c) => { vise = c; etats(); }, filtrer: (l) => { for (const c in g) g[c].classList.toggle('hors', !l.includes(c)); } };
+  }
+
+  // ---- Choisir une ville : recherche, carte et liste
+  let carteChoix = null;
+  function preparerChoix() {
+    const dlg = $('#choix-ville'), champ = $('#cherche-ville'), liste = $('#liste-villes'), n = etat.ordre.length;
+    const b = h('button', { type: 'button', id: 'bouton-ville', 'aria-haspopup': 'dialog' }, [repere(), h('b', { id: 'nom-ville' }), h('span', { class: 'combien', text: n > 1 ? `${n} villes` : '' }), chevron('d')]);
+    b.addEventListener('click', ouvrirChoix); $('#pilules').replaceChildren(b); b.disabled = n < 2;
+    const lignes = etat.ordre.map((s) => {
+      const R = INDEX[s], l = h('button', { type: 'button', class: 'ville', 'data-ville': s }, [h('span', { class: 'v-nom' }, [h('strong', { text: R.ville }), h('small', { text: lieuDe(R) })]), h('span', { class: 'v-tm', text: fmtT(R.n.djf.tm) }), rayures(R.anom)]);
+      l.addEventListener('click', () => choisir(s));
+      l.addEventListener('pointerenter', () => carteChoix && carteChoix.viser(s)); l.addEventListener('pointerleave', () => carteChoix && carteChoix.viser(null));
+      l.dataset.mots = simplifier([R.ville, R.dep, R.nom_dep, R.region, R.station].filter(Boolean).join(' ')); return l;
+    });
+    liste.replaceChildren(...lignes, h('p', { class: 'rien', id: 'rien', hidden: '', text: 'Aucune ville ne correspond. Essaie un département ou une région.' }));
+    const filtrer = () => {
+      const q = simplifier(champ.value).split(/\s+/).filter(Boolean), ok = lignes.filter((l) => { const v = q.every((m) => (' ' + l.dataset.mots).includes(' ' + m)); l.hidden = !v; return v; });
+      $('#rien').hidden = ok.length > 0; dlg.classList.toggle('filtre', q.length > 0); if (carteChoix) carteChoix.filtrer(ok.map((l) => l.dataset.ville)); return ok;
+    };
+    champ.addEventListener('input', filtrer);
+    champ.addEventListener('keydown', (ev) => { if (ev.key !== 'Enter') return; ev.preventDefault(); const ok = filtrer(); if (ok.length && champ.value.trim()) choisir(ok[0].dataset.ville); });
+    $('#fermer-choix').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (ev) => { if (ev.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', () => { champ.value = ''; filtrer(); document.documentElement.classList.remove('fige'); });
+    const choisir = (s) => { dlg.close(); if (s !== etat.slug) changerVille(s); };
+    preparerChoix.choisir = choisir;
+  }
+  function ouvrirChoix() {
+    const dlg = $('#choix-ville'); if (dlg.open) return;
+    dlg.showModal(); document.documentElement.classList.add('fige');
+    carteChoix = carteFrance($('#carte-choix'), { points: etat.ordre.map((s) => ({ cle: s })), choisir: preparerChoix.choisir,
+      survol: (s) => document.querySelectorAll('#liste-villes .ville').forEach((l) => l.classList.toggle('vise', l.dataset.ville === s)) });
+    carteChoix.activer(etat.slug);
+    const act = $('#liste-villes [aria-pressed="true"]'); if (innerWidth <= 720) $('.choix-corps').scrollTop = 0; else if (act) act.scrollIntoView({ block: 'center' });
+    if (matchMedia('(hover: hover)').matches) $('#cherche-ville').focus(); else $('#fermer-choix').focus();
+  }
+
+  // ---- Toutes les villes comparées : une carte et un classement
+  const TEMP4 = (p) => { p = Math.max(0, Math.min(1, p)) * 3; const i = Math.min(2, Math.floor(p)); return `color-mix(in oklab, var(--temp-${i + 2}) ${Math.round(100 * (p - i))}%, var(--temp-${i + 1}))`; };
+  function comparerVilles() {
+    const n = etat.ordre.length; $('#card-cv').hidden = n < 2; if (n < 2) return;
+    const p = etat.cvp, q = etat.cv, quand = p === 'djf' ? 'hiver entier' : MOIS3[p].nom.toLowerCase(), per = `${C.meta.hiver_ref[0]}-${C.meta.hiver_ref[1]}`;
+    const L = etat.ordre.map((s) => { const R = INDEX[s]; return Object.assign({}, R.n[p], { cle: s, nom: R.ville, k: R.r[p], depuis: labelHiver(R.debut), tard: R.debut > 1981 }); });
+    const cote = { temp: (r) => r.tm, gel: (r) => -r.gel, records: (r) => r.k.tnBas.v }[q]; L.sort((a, b) => cote(a) - cote(b) || (a.nom < b.nom ? -1 : 1));
+    $('#h-cv').textContent = `Les ${n} villes comparées`;
+    // Au dixième affiché : les villes à égalité sont toutes citées
+    const ext = (f, sens) => { const v = Math.max(...L.map((r) => sens * Math.round(f(r) * 10))), g = L.filter((r) => sens * Math.round(f(r) * 10) === v); return { v: f(g[0]), l: g.map((r) => r.nom) }; }, et = (l, f) => l.map((x) => '*' + (f ? f(x) : x) + '*').join(' et ');
+    const froide = ext((r) => r.tm, -1), douce = ext((r) => r.tm, 1), g1 = ext((r) => r.gel, 1), g0 = ext((r) => r.gel, -1), b = ext((r) => r.k.tnBas.v, -1), t = ext((r) => r.k.txHaut.v, 1), tard = L.filter((r) => r.tard), rg = L.findIndex((r) => r.cle === etat.slug) + 1, ici = L[rg - 1];
+    essentiel('#ess-cv', q === 'temp' ? `Le plus froid en moyenne : ${et(froide.l)} (${fmtT(froide.v)}). Le plus doux : ${et(douce.l)} (${fmtT(douce.v)}). *${ici.nom}* est ${ordinal(rg, true)} sur ${n}, de la plus froide à la plus douce.`
+      : q === 'gel' ? `Il gèle le plus ${et(g1.l, aVille)} (${fmt(g1.v, 1)} jours), le moins ${et(g0.l, aVille)} (${fmt(g0.v, 1)}). *${ici.nom}* est ${ordinal(rg, true)} sur ${n}.`
+      : `Le plus froid : *${fmtT(b.v)}* ${b.l.map(aVille).join(' et ')}. Le plus doux : *${fmtT(t.v)}* ${t.l.map(aVille).join(' et ')}.`);
+    $('#legend-cv').replaceChildren(...(q === 'gel' ? [itemLegende(cle('k-carre gel'), 'Jours de gel (Tn sous 0 °C)'), itemLegende(cle('k-sd'), 'Jours sans dégel (Tx sous 0 °C)')]
+      : q === 'temp' ? [itemLegende(cle('k-rond gel'), 'Minimale (Tn)'), itemLegende(cle('k-tm'), 'Moyenne (Tm)'), itemLegende(cle('k-rond tx'), 'Maximale (Tx)')]
+      : [itemLegende(cle('k-rond gel'), 'Record de froid (Tn)'), itemLegende(cle('k-rond tx'), 'Record de douceur (Tx)')]));
+    const val = (r) => q === 'temp' ? r.tm : q === 'gel' ? r.gel : r.k.tnBas.v, vs = L.map(val), v0 = Math.min(...vs), v1 = Math.max(...vs), part = (v) => (v - v0) / ((v1 - v0) || 1);
+    const couleur = (v) => q === 'gel' ? `color-mix(in oklab, var(--gel) ${Math.round(28 + 72 * part(v))}%, var(--surface-2))` : TEMP4(part(v));
+    // Piste commune à toutes les villes : une même position, une même température
+    const bas = (r) => q === 'temp' ? r.tn : q === 'gel' ? 0 : r.k.tnBas.v, haut = (r) => q === 'temp' ? r.tx : q === 'gel' ? r.gel : r.k.txHaut.v;
+    const lp = $('.rang-col').clientWidth - (innerWidth <= 720 ? 200 : 272);   // largeur de la piste : assez de place entre deux graduations
+    const E = echelle(L.flatMap((r) => [bas(r), haut(r)]), { zero: q === 'gel', bas: 0.03, haut: 0.03, cible: Math.max(2, Math.min(7, lp / 46)), entier: true }), X = (v) => 100 * (v - E.lo) / (E.hi - E.lo), pc = (v) => v.toFixed(2) + '%';
+    const lec = $('#lec-cv'), liste = $('#rang-cv'); let carte = null;
+    const lignes = L.map((r, i) => {
+      const a = X(bas(r)), z = X(haut(r)), l = Math.max(0.8, z - a), tube = h('i', { class: 'r-tube ' + q }), piste = h('span', { class: 'r-piste', 'aria-hidden': 'true' }, [tube]);
+      tube.style.left = pc(a); tube.style.width = pc(l);
+      if (q !== 'gel') { tube.style.backgroundSize = pc(1e4 / l) + ' 100%'; tube.style.backgroundPosition = pc(l < 100 ? 100 * a / (100 - l) : 0) + ' 0'; }
+      const pt = (v, c) => { const x = h('i', { class: c }); x.style.left = pc(X(v)); piste.appendChild(x); };
+      if (q === 'temp') pt(r.tm, 'r-tm'); else if (q === 'gel') { const d = h('i', { class: 'r-tube sd' }); d.style.left = '0'; d.style.width = pc(X(r.sans_degel)); piste.appendChild(d); }
+      const ligne = h('button', { type: 'button', 'data-cle': r.cle }, [h('span', { class: 'r-n', text: String(i + 1) }), h('span', { class: 'r-nom', text: r.nom + (q === 'records' && r.tard ? '\u00a0*' : '') }), piste, h('span', { class: 'r-v', text: q === 'gel' ? fmt(r.gel, 1) : q === 'temp' ? fmt(r.tm, 1) + '°' : fmt(r.k.tnBas.v, 1) + '°' })]);
+      ligne.addEventListener('click', () => poser(i, true, ligne)); ligne.addEventListener('pointerenter', () => carte && carte.viser(r.cle)); ligne.addEventListener('pointerleave', () => carte && carte.viser(null));
+      return h('li', { class: (i > 4 && i < n - 5 && r.cle !== etat.slug ? 'pli' : '') + (r.cle === etat.slug ? ' ici' : '') }, [ligne]);
+    });
+    const axe = h('div', { class: 'r-axe', 'aria-hidden': 'true' }, [h('span'), h('span'), h('span', { class: 'r-piste' }, E.grad.map((v) => { const s = h('s', { text: fmt(v) + (q === 'gel' ? '' : '°') }); s.style.left = pc(X(v)); return s; })), h('span')]);
+    liste.style.setProperty('--zero', pc(X(0))); liste.classList.toggle('sans-zero', X(0) < 0 || X(0) > 100); liste.classList.toggle('ferme', !etat.cvTous);
+    liste.replaceChildren(...lignes); $('#axe-cv').replaceChildren(axe);
+    const plus = $('#plus-cv'); plus.hidden = n <= 11; plus.textContent = etat.cvTous ? 'Réduire la liste' : `Voir les ${n} villes`; plus.setAttribute('aria-expanded', String(!!etat.cvTous));
+    plus.onclick = () => { etat.cvTous = !etat.cvTous; comparerVilles(); };
+    function poser(i, parler, depuis) {
+      const r = L[i]; etat.sel.cv = r.cle; lignes.forEach((l, j) => l.firstChild.setAttribute('aria-pressed', String(j === i))); if (carte) carte.activer(r.cle);
+      const vals = q === 'records' ? [[fmtT(r.k.tnBas.v), 'Tn la plus basse, ' + r.k.tnBas.q, 'var(--gel)'], [fmtT(r.k.txHaut.v), 'Tx la plus haute, ' + r.k.txHaut.q, 'var(--tx-2)'], [fmtT(r.k.froid.v), 'Moyenne la plus froide, ' + r.k.froid.q], [fmtT(r.k.doux.v), 'Moyenne la plus douce, ' + r.k.doux.q]]
+        : [[fmtT(r.tm), 'Moyenne (Tm)', 'var(--fort)'], [fmtT(r.tn), 'Minimale (Tn)', 'var(--gel)'], [fmtT(r.tx), 'Maximale (Tx)', 'var(--tx-2)'], [fmt(r.gel, 1) + '\u00a0j', 'Jours de gel', 'var(--gel)'], [fmt(r.sans_degel, 1) + '\u00a0j', 'Sans dégel', 'var(--glace)'], [fmt(r.nuits) + '\u00a0%', 'Part des jours de gel']];
+      if (q === 'gel') vals.unshift(...vals.splice(3, 2));
+      const fl = (d, nom) => { const b = h('button', { type: 'button', class: 'rond-btn', 'aria-label': nom }, [chevron(d < 0 ? 'g' : 'd')]); b.disabled = i + d < 0 || i + d >= n; b.addEventListener('click', () => { poser(i + d, true); const x = lec.querySelectorAll('.rond-btn')[d < 0 ? 0 : 1]; if (x && !x.disabled) x.focus({ preventScroll: true }); }); return b; };
+      const ici = r.cle === etat.slug, voir = h('button', { type: 'button', class: 'voir', text: ici ? 'Ville affichée' : 'Ouvrir ' + r.nom }); voir.disabled = ici; voir.addEventListener('click', () => changerVille(r.cle).then(() => scrollTo({ top: debutPage(), behavior: 'instant' })));
+      lec.replaceChildren(h('div', { class: 'lec-tete' }, [h('div', { class: 'lec-titre' }, [h('strong', { text: r.nom }), h('span', { text: `${i + 1} sur ${n}, ${quand}, ${q === 'records' ? 'records depuis ' + r.depuis : 'normale ' + per}` })]), h('div', { class: 'lec-nav' }, [fl(-1, 'Ville précédente'), fl(1, 'Ville suivante')])]),
+        h('dl', { class: 'lec-vals' }, vals.map(([v, l, c]) => { const dd = h('dd'); if (c) dd.appendChild(cle('', c)); dd.appendChild(document.createTextNode(v)); return h('div', null, [h('dt', { text: l }), dd]); })), voir);
+      // Sur téléphone, la fiche s'ouvre sous la ligne touchée ; sinon elle reste sous la carte
+      if (depuis && innerWidth <= 900) depuis.after(lec); else if (lec.parentNode !== $('#carte-col')) $('#carte-col').appendChild(lec);
+      if (parler) $('#annonce').textContent = r.nom + ' : ' + vals.map((v) => v[1] + ' ' + v[0]).join(', ');
+    }
+    if (lec.parentNode !== $('#carte-col')) $('#carte-col').appendChild(lec);
+    carte = carteFrance($('#chart-cv'), { valeurs: true, points: L.map((r) => ({ cle: r.cle, texte: fmt(val(r), q === 'records' ? 0 : 1), couleur: couleur(val(r)) })), choisir: (c) => poser(L.findIndex((r) => r.cle === c), true),
+      survol: (c) => lignes.forEach((l, j) => l.classList.toggle('vise', L[j].cle === c)) });
+    poser(Math.max(0, L.findIndex((r) => r.cle === (INDEX[etat.sel.cv] ? etat.sel.cv : etat.slug))));
+    $('#note-cv').textContent = (q === 'records' ? 'Sur la carte : la Tn la plus basse, arrondie au degré. ' : q === 'gel' ? 'Sur la carte : le nombre de jours de gel. ' : 'Sur la carte : la température moyenne (Tm). ')
+      + 'L\'altitude compte : ' + (() => { const h1 = L.reduce((a, r) => (INDEX[r.cle].alti > INDEX[a.cle].alti ? r : a)); return `la station la plus haute, ${h1.nom}, est à ${fmt(INDEX[h1.cle].alti)} m.`; })()
+      + (q === 'records' && tard.length ? ` * ${tard.length === 1 ? 'Série plus courte' : 'Séries plus courtes'} : ${tard.map((r) => `${r.nom} depuis ${r.depuis}`).join(', ')}.` : '');
+  }
+
+  // Percentiles, une ligne par ville
+  const PCT = [1, 5, 10, 25, 50, 75, 90, 95, 99];
+  function percentilesParVille(per, Q) {
+    const va = etat.va, L = etat.ordre.map((s) => { const R = INDEX[s], q = R.q[va][per]; return { s, nom: R.ville, q: q.slice(1), n: R.n[per][va === 't' ? 'tm' : va] }; }).sort((a, b) => a.q[4] - b.q[4]);
+    essentiel('#ess-pct', `*Les ${L.length} villes*, pour ${Q}, de la médiane la plus froide à la plus douce.`);
+    $('#tab-pct').className = 'tab-pct villes32';
+    $('#tab-pct').replaceChildren(h('thead', null, [h('tr', null, [h('th', { scope: 'col', text: 'Ville' }), ...PCT.map((p) => h('th', { scope: 'col', text: 'P' + p }))])]),
+      h('tbody', null, L.map((r) => h('tr', { class: r.s === etat.slug ? 'actif' : '' }, [h('th', { scope: 'row', text: r.nom }), ...r.q.map((v) => { const i = h('i', { class: ton(v - r.n), text: fmt(v, 1) + '°' }); i.style.setProperty('--f', Math.round(5 + 43 * Math.min(1, Math.abs(v - r.n) / 11)) + '%'); return h('td', null, [i]); })]))));
+    const tard = L.filter((r) => INDEX[r.s].debut > 1981).map((r) => `${r.nom} (${labelHiver(INDEX[r.s].debut)})`);
+    return 'Couleur : écart à la normale de chaque ville. La période se choisit dans la carte du dessus.' + (tard.length ? ` Séries plus courtes, sans tous les grands froids des années 1980 : ${tard.join(', ')}.` : '');
+  }
+
   // ---------- Données -----------------------------------------------------
   const METRIQUES = {
     jours_vdf: { titre: 'Jours de vague de froid par hiver', lib: (v) => fmt(v) + ' j', dec: 0, unite: 'jours', u: ' j' },
@@ -1656,18 +1923,14 @@ footer p { margin: 4px 0; }
     await chargerScript('data/villes.js');
     let slugs = Array.isArray(window.PORTAIL_VILLES) ? window.PORTAIL_VILLES : ['dijon'];
     slugs = slugs.filter((s) => /^[a-z0-9_-]+$/.test(s));
-    await Promise.all(slugs.map((s) => chargerScript('data/vdf_' + s + '.js')));
-    const dispo = window.PORTAIL_DATA || {};
-    for (const s of slugs) if (dispo[s] && dispo[s].meta) villes[s] = preparer(dispo[s]);
-    etat.ordre = slugs.filter((s) => villes[s]);
+    const R = window.PORTAIL_INDEX || {};
+    await Promise.all(slugs.filter((s) => !R[s]).map(charger));
+    for (const s of slugs) if (R[s]) INDEX[s] = lireResume(R[s]); else if (villes[s]) INDEX[s] = resumer(villes[s]);
+    const alpha = (s) => simplifier(INDEX[s].ville);
+    etat.ordre = slugs.filter((s) => INDEX[s]).sort((a, b) => (alpha(a) < alpha(b) ? -1 : 1));
     if (!etat.ordre.length) return pageVide();
     $('#toolbar').hidden = false; $('#onglets').hidden = false;
-
-    $('#pilules').replaceChildren(repere(), ...etat.ordre.map((s) => {
-      const b = h('button', { type: 'button', 'data-ville': s, text: villes[s].meta.ville });
-      b.addEventListener('click', () => changerVille(s)); return b;
-    }));
-    cartesVilles();
+    preparerChoix();
     segment('#seg-metric', () => etat.metrique, (v) => { etat.metrique = v; });
     segment('#seg-gel', () => etat.gel, (v) => { etat.gel = v; });
     segment('#seg-norm', () => etat.norm, (v) => { etat.norm = v; });
@@ -1709,7 +1972,7 @@ footer p { margin: 4px 0; }
     const hv = Number(/^\d{4}$/.test(a || '') ? a : b);
     etat.vue = hv ? 'hivers' : a === 'percentiles' || a === 'distribution' ? 'frequence' : a === 'anomalies' ? 'tendances' : VUES.includes(a) ? a : 'normales';
     if (hv) etat.hiver = hv;
-    changerVille(villes[s] ? s : etat.slug || etat.ordre[0], true);
+    changerVille(INDEX[s] ? s : etat.slug || (INDEX.dijon ? 'dijon' : etat.ordre[0]), true);
   }
   function ecrireAdresse(empiler) {
     const u = '#' + etat.slug + '/' + etat.vue + (etat.vue === 'hivers' ? '/' + etat.hiver : '');
@@ -1723,8 +1986,16 @@ footer p { margin: 4px 0; }
       h('p', { text: 'Lance le script VDF_portail.R : il crée les fichiers du dossier data à côté de cette page. Recharge-la ensuite.' })]));
   }
 
-  function changerVille(slug, depuisAdresse) {
-    etat.slug = slug; C = villes[slug];
+  let demande = 0;
+  async function changerVille(slug, depuisAdresse) {
+    const n = ++demande, main = $('#main');
+    if (!villes[slug]) {   // les données d'une ville ne se chargent que lorsqu'on l'ouvre
+      main.classList.add('attente'); const ok = await charger(slug);
+      if (n !== demande) return;   // une autre ville a été choisie entre-temps
+      if (!ok) { main.classList.remove('attente'); return echec(slug); }
+    }
+    main.classList.remove('attente'); const e = document.getElementById('echec'); if (e) e.remove();
+    etat.slug = slug; C = villes[slug]; $('#nom-ville').textContent = INDEX[slug].ville;
     const hv = C.hivers.map((x) => x.hiver);
     if (!hv.includes(etat.hiver)) { const av = C.hivers.filter((x) => x.n_episodes > 0); etat.hiver = av.length ? av[av.length - 1].hiver : hv[hv.length - 1]; }
     delete etat.sel.bulles; delete etat.sel.jour; delete etat.sel.dist; delete etat.sel.cv;
@@ -1732,6 +2003,12 @@ footer p { margin: 4px 0; }
     document.querySelectorAll('[data-ville]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.ville === slug)));
     entete(); remplirSelectHiver(); alerteVersion(); methode(); pied();
     changerVue(etat.vue, false, depuisAdresse);
+  }
+
+  function echec(slug) {
+    const t = `Les données ${/^[AEIOUYÉ]/.test(INDEX[slug].ville) ? "d'" : 'de '}${INDEX[slug].ville} n'ont pas pu être chargées. Vérifie ta connexion, puis réessaie.`;
+    if (!C) $('#lede').textContent = t;
+    let a = document.getElementById('echec'); if (!a) { a = h('div', { class: 'alerte', id: 'echec', role: 'alert' }); $('#main').prepend(a); } a.textContent = t;
   }
 
   // Barre collante : dès qu'elle touche le haut de l'écran, elle se resserre pour laisser la place à la page.
@@ -1800,23 +2077,11 @@ footer p { margin: 4px 0; }
   }
   function essentiel(id, texte) { $(id).replaceChildren(...texte.split('*').map((s, i) => i % 2 ? h('b', { text: s }) : document.createTextNode(s))); }
 
-  function cartesVilles() {
-    const boite = $('#villes');
-    boite.hidden = etat.ordre.length < 2;
-    boite.replaceChildren(...etat.ordre.map((s) => {
-      const V = villes[s], m = V.meta, ta = (m.tendances || {}).anomalie || {};
-      const amax = Math.max(...V.hivers.map((x) => Math.abs(x.anomalie || 0)), 1e-9);
-      const ray = h('span', { class: 'rayures', 'aria-hidden': 'true' }, V.hivers.map((r) => { const i = h('i', { class: ton(r.anomalie) }); i.style.setProperty('--f', Math.round(26 + 74 * Math.abs(r.anomalie || 0) / amax) + '%'); return i; }));
-      const b = h('button', { type: 'button', class: 'ville', 'data-ville': s }, [h('strong', { text: m.ville }), h('span', { class: 'v-info', text: `Hiver : ${fmtT(m.normale_djf)} en moyenne` }),
-        ta.pente_decennie == null ? null : h('span', { class: 'v-info long', text: `${signe(ta.pente_decennie, 1)}\u00a0°C par décennie depuis ${labelHiver(ta.x_debut)}` }), ray]);
-      b.addEventListener('click', () => changerVille(s)); return b;
-    }));
-  }
   function entete() {
     const m = C.meta;
     document.title = 'Hiver Scope · ' + m.ville;
-    $('#titre').replaceChildren(document.createTextNode('Le climat hivernal à '), h('span', { class: 'grad', text: m.ville }));
-    $('#lede').replaceChildren(document.createTextNode(`Station ${m.station}, ${fmt(m.alti)} m. ${C.hivers.length} hivers, de ${C.hivers[0].label} à ${C.hivers[C.hivers.length - 1].label}`), h('span', { class: 'lg', text: `, comparés à la normale ${m.hiver_ref[0]}-${m.hiver_ref[1]}` }), document.createTextNode('.'));
+    $('#titre').replaceChildren(document.createTextNode('Le climat hivernal ' + aVille(m.ville).slice(0, -m.ville.replace(/^Le /, '').length)), h('span', { class: 'grad', text: m.ville.replace(/^Le /, '') }));
+    $('#lede').replaceChildren(document.createTextNode(`Station ${m.station}${m.nom_dep && m.nom_dep !== m.ville ? ' (' + m.nom_dep + ')' : ''}, ${fmt(m.alti)} m. ${C.hivers.length} hivers, de ${C.hivers[0].label} à ${C.hivers[C.hivers.length - 1].label}`), h('span', { class: 'lg', text: `, comparés à la normale ${m.hiver_ref[0]}-${m.hiver_ref[1]}` }), document.createTextNode('.'));
   }
   const poserTuiles = (id, l) => $(id).replaceChildren(...l.map((x) => h('div', { class: 'tile ' + x.c }, [h('div', { class: 't-label', text: x.l }), h('div', { class: 't-value', text: x.v }), x.s ? h('div', { class: 't-sub', text: x.s }) : null])));
 
@@ -1848,16 +2113,15 @@ footer p { margin: 4px 0; }
   function pageNormales() {
     const m = C.meta, N = normalesDe(C), H = N.hiver, per = `${m.hiver_ref[0]}-${m.hiver_ref[1]}`, K = recordsDe(C), depuis = labelHiver(m.hiver_analyse[0]);
     const refs = C.hivers.filter((x) => x.hiver >= m.hiver_ref[0] && x.hiver <= m.hiver_ref[1]);
-    $('#intro-norm').textContent = `Ce qui est habituel en hiver à ${m.ville} (moyennes ${per}), et ce qui ne l'est pas : les records depuis l'hiver ${depuis}, mois par mois et sur l'hiver entier.`;
+    $('#intro-norm').textContent = `Ce qui est habituel en hiver ${aVille(m.ville)} (moyennes ${per}), et ce qui ne l'est pas : les records depuis l'hiver ${depuis}, mois par mois et sur l'hiver entier.`;
     poserTuiles('#tiles-norm', [
       { c: 'gel', l: 'Tn, minimale', v: fmtT(H.tn), s: "moyenne de l'hiver" }, { c: 'neutre', l: 'Tm, moyenne', v: fmtT(H.tm), s: "moyenne de l'hiver" }, { c: 'tx', l: 'Tx, maximale', v: fmtT(H.tx), s: "moyenne de l'hiver" },
       { c: 'gel', l: 'Jours de gel', v: fmt(H.gel, 1), s: 'par hiver' }, { c: 'gel', l: 'Sans dégel', v: fmt(H.sans_degel, 1), s: 'jours par hiver' }, { c: 'vdf', l: 'Vague de froid', v: fmt(moyenne(refs, 'jours_vdf'), 1), s: 'jours par hiver' }]);
-    // V : comparaison des villes, un cadre par ville au lieu d'un cadre par mois
-    const graphe = (ici, mode, V) => {
-    const temp = mode === 'temp', recs = mode === 'records', Q = V ? V.K : K;
+    const graphe = (ici, mode) => {
+    const temp = mode === 'temp', recs = mode === 'records', Q = K;
     // Températures : les 3 mois et l'hiver. Gel : les 3 mois seulement, car l'hiver en est la somme et écraserait l'échelle.
-    const L = V ? V.L : temp || recs ? [...N.mois, H] : N.mois, froid = N.mois.reduce((x, r) => (r.tm < x.tm ? r : x)), gele = N.mois.reduce((x, r) => (r.gel > x.gel ? r : x));
-    essentiel('#ess-' + ici, V ? V.texte : recs ? `De *${fmtT(K.djf.tnBas.v)}* le ${K.djf.tnBas.q} à *${fmtT(K.djf.txHaut.v)}* le ${K.djf.txHaut.q}. La capsule rappelle la normale, de Tn à Tx.`
+    const L = temp || recs ? [...N.mois, H] : N.mois, froid = N.mois.reduce((x, r) => (r.tm < x.tm ? r : x)), gele = N.mois.reduce((x, r) => (r.gel > x.gel ? r : x));
+    essentiel('#ess-' + ici, recs ? `De *${fmtT(K.djf.tnBas.v)}* le ${K.djf.tnBas.q} à *${fmtT(K.djf.txHaut.v)}* le ${K.djf.txHaut.q}. La capsule rappelle la normale, de Tn à Tx.`
       : temp ? `Le mois le plus froid est *${froid.nom.toLowerCase()}*, avec ${fmtT(froid.tm)} en moyenne. L'hiver entier est à *${fmtT(H.tm)}*.`
       : `*${fmt(H.gel, 1)} jours de gel* par hiver, surtout en ${gele.nom.toLowerCase()} (${fmt(gele.gel, 1)}), et *${fmt(H.sans_degel, 1)} jours sans dégel*.`);
     $('#legend-' + ici).replaceChildren(...(recs
@@ -1865,12 +2129,12 @@ footer p { margin: 4px 0; }
       : temp
       ? [itemLegende(cle('k-rond tx'), 'Maximale (Tx)'), itemLegende(cle('k-tm'), 'Moyenne (Tm)'), itemLegende(cle('k-rond gel'), 'Minimale (Tn)')]
       : [itemLegende(cle('k-carre gel'), 'Jours de gel (Tn sous 0 °C)'), itemLegende(cle('k-sd'), 'Jours sans dégel (Tx sous 0 °C)')]));
-    const T = toile($('#chart-' + ici), [400, 330], V ? 'Comparaison des villes' : recs ? 'Records de décembre, janvier et février' : 'Normales de décembre, janvier et février'), M = marges(T, { t: 14, l: T.etroit ? 32 : 48, r: 2 }), svg = T.svg;
+    const T = toile($('#chart-' + ici), [400, 330], recs ? 'Records de décembre, janvier et février' : 'Normales de décembre, janvier et février'), M = marges(T, { t: 14, l: T.etroit ? 32 : 48, r: 2 }), svg = T.svg;
     const bande = (T.W - M.l - M.r) / L.length, x = (i) => M.l + bande * (i + 0.5), mg = T.etroit ? 3 : 7, groupes = [];
     // Un panneau par mois ; celui de l'hiver, moyenne des trois mois, est plus marqué
     const cadre = T.champ('cadre', T.H - M.b, M.t - 10, [[0, 'temp-1', 1], [0.34, 'temp-2', 1], [0.66, 'temp-3', 1], [1, 'temp-4', 1]]);
     const panneau = (r, i, q) => { const d = { x: x(i) - bande / 2 + mg, y: M.t - 10, width: bande - 2 * mg, height: T.H - M.b - M.t + 10, rx: T.etroit ? 12 : 18 };
-      el('rect', Object.assign({ class: 'panneau' + (r.cle === 'djf' || r.cle === etat.slug ? ' hiver' : '') }, d), q); el('rect', Object.assign({ class: 'cadre', stroke: cadre }, d), q); };
+      el('rect', Object.assign({ class: 'panneau' + (r.cle === 'djf' ? ' hiver' : '') }, d), q); el('rect', Object.assign({ class: 'cadre', stroke: cadre }, d), q); };
     const nombre = (v) => fmt(v, 1) + (T.etroit ? '°' : '\u00a0°C');
     if (recs) {
       const bas = Math.min(...L.map((r) => Q[r.cle].tnBas.v)), haut = Math.max(...L.map((r) => Q[r.cle].txHaut.v)), E = echelle([bas, haut], { cible: 6, bas: 0.13, haut: 0.13 });
@@ -1922,23 +2186,12 @@ footer p { margin: 4px 0; }
       { v: fmtT(k.tnHaut.v), l: 'Tn la plus haute, ' + k.tnHaut.q }, { v: fmtT(k.froid.v), l: 'Moyenne la plus froide, ' + k.froid.q }, { v: fmtT(k.doux.v), l: 'Moyenne la plus douce, ' + k.doux.q }];
     const vG = (r) => [{ v: fmt(r.gel, 1) + '\u00a0j', l: 'Jours de gel', c: 'var(--gel)' }, { v: fmt(r.sans_degel, 1) + '\u00a0j', l: 'Sans dégel', c: 'var(--glace)' }, { v: fmt(r.nuits) + '\u00a0%', l: 'Part des jours de gel' }];
     piloter(T, { cle: ici, n: L.length, x, largeur: () => bande, panneaux: true, zone: { t: M.t - 6, b: T.H - M.b }, cherche: (px) => Math.max(0, Math.min(L.length - 1, Math.floor((px - M.l) / bande))),
-      id: (i) => L[i].cle, defaut: V ? L.findIndex((r) => r.cle === etat.slug) : temp || recs ? 3 : 1, etiquette: (i) => T.etroit ? L[i].court : L[i].nom, marquer: marqueur(groupes), noms: V ? ['Ville précédente', 'Ville suivante'] : ['Mois précédent', 'Mois suivant'], tip: 3,
-      lire: (i) => ({ titre: L[i].cle === 'djf' ? 'Hiver entier' : L[i].nom, sous: (V ? V.quand + ', ' : L[i].cle === 'djf' ? 'décembre à février, ' : '') + (recs ? 'records depuis ' + (V ? L[i].depuis : depuis) : 'normale ' + per), vals: recs ? vR(Q[L[i].cle]) : temp ? [...vT(L[i]), ...vG(L[i])] : [...vG(L[i]), ...vT(L[i])] }) });
+      id: (i) => L[i].cle, defaut: temp || recs ? 3 : 1, etiquette: (i) => T.etroit ? L[i].court : L[i].nom, marquer: marqueur(groupes), noms: ['Mois précédent', 'Mois suivant'], tip: 3,
+      lire: (i) => ({ titre: L[i].cle === 'djf' ? 'Hiver entier' : L[i].nom, sous: (L[i].cle === 'djf' ? 'décembre à février, ' : '') + (recs ? 'records depuis ' + depuis : 'normale ' + per), vals: recs ? vR(Q[L[i].cle]) : temp ? [...vT(L[i]), ...vG(L[i])] : [...vG(L[i]), ...vT(L[i])] }) });
     };
     graphe('norm', etat.norm);
     graphe('rec', 'records');
-    // Les villes côte à côte : mêmes tubes, une ville par cadre
-    const plusieurs = etat.ordre.length > 1; $('#card-cv').hidden = !plusieurs;
-    if (plusieurs) {
-      const p = etat.cvp, quand = p === 'djf' ? 'hiver entier' : MOIS3[p].nom.toLowerCase(), k = {}, L = etat.ordre.map((s) => { const n = normalesDe(villes[s]), v = villes[s].meta.ville; k[s] = recordsDe(villes[s])[p];
-        return Object.assign({}, p === 'djf' ? n.hiver : n.mois.find((r) => r.cle === p), { cle: s, nom: v, court: v.replace('Saint-', 'St-'), depuis: labelHiver(villes[s].meta.hiver_analyse[0]) }); });
-      // Extrêmes au dixième affiché : les villes à égalité sont toutes citées
-      const ext = (f, sens) => { const v = Math.max(...L.map((r) => sens * Math.round(f(r) * 10))), g = L.filter((r) => sens * Math.round(f(r) * 10) === v); return { v: f(g[0]), noms: g.map((r) => r.nom).join(' et ') }; };
-      const q = etat.cv, froide = ext((r) => r.tm, -1), douce = ext((r) => r.tm, 1), g1 = ext((r) => r.gel, 1), g0 = ext((r) => r.gel, -1), b = ext((r) => k[r.cle].tnBas.v, -1), t = ext((r) => k[r.cle].txHaut.v, 1), tard = L.filter((r) => r.depuis !== L[0].depuis);
-      graphe('cv', q, { L, K: k, quand, texte: q === 'temp' ? `Le plus froid en moyenne : *${froide.noms}* (${fmtT(froide.v)}). Le plus doux : *${douce.noms}* (${fmtT(douce.v)}).`
-        : q === 'gel' ? `Il gèle le plus à *${g1.noms}* (${fmt(g1.v, 1)} jours), le moins à *${g0.noms}* (${fmt(g0.v, 1)}).`
-        : `Le plus froid : *${fmtT(b.v)}* à ${b.noms}. Le plus doux : *${fmtT(t.v)}* à ${t.noms}.` + (tard.length ? ` ${tard.map((r) => `${r.nom} ne commence qu'en ${r.depuis}`).join(', ')}.` : '') });
-    }
+    const plusieurs = etat.ordre.length > 1; comparerVilles();
     // Fiche complète : normales puis records, une colonne par mois et une pour l'hiver
     const COL4 = [...N.mois, H], dg = (v) => fmt(v, 1), G = [
       ['norm', `Normales ${per}`, [['Maximale (Tx)', (r) => [fmtT(r.tx)]], ['Moyenne (Tm)', (r) => [fmtT(r.tm)]], ['Minimale (Tn)', (r) => [fmtT(r.tn)]],
@@ -1946,8 +2199,9 @@ footer p { margin: 4px 0; }
       ['froids', `Records de froid depuis ${depuis}`, [['Minimale la plus basse (Tn)', 'tnBas'], ['Maximale la plus basse (Tx)', 'txBas'], ['Jour le plus froid (Tm)', 'tmBas'], ['Mois ou hiver le plus froid', 'froid'], ['Le plus de jours de gel', 'gelMax', 1], ['Le plus de jours sans dégel', 'sdMax', 1]]],
       ['doux', `Records de douceur depuis ${depuis}`, [['Maximale la plus haute (Tx)', 'txHaut'], ['Minimale la plus haute (Tn)', 'tnHaut'], ['Jour le plus doux (Tm)', 'tmHaut'], ['Mois ou hiver le plus doux', 'doux'], ['Le moins de jours de gel', 'gelMin', 1], ['Le moins de jours sans dégel', 'sdMin', 1]]]];
     // Un seul bloc à la fois, et une deuxième ville au choix sous chaque valeur
+    if (INDEX[etat.compF] && !villes[etat.compF]) charger(etat.compF).then((ok) => { if (ok && etat.vue === 'normales') pageNormales(); });
     const sf = $('#comp-fiche'), autre = villes[etat.compF] && etat.compF !== etat.slug ? villes[etat.compF] : null, N2 = autre && normalesDe(autre), K2 = autre && recordsDe(autre);
-    sf.replaceChildren(h('option', { value: '', text: 'aucune ville' }), ...etat.ordre.filter((x) => x !== etat.slug).map((x) => h('option', { value: x, text: villes[x].meta.ville }))); sf.value = autre ? etat.compF : '';
+    sf.replaceChildren(h('option', { value: '', text: 'aucune ville' }), ...etat.ordre.filter((x) => x !== etat.slug).map((x) => h('option', { value: x, text: INDEX[x].ville }))); sf.value = INDEX[etat.compF] && etat.compF !== etat.slug ? etat.compF : '';
     $('#champ-fiche').hidden = !plusieurs;
     const [cl, titre, lignes] = G.find((g) => g[0] === etat.fiche);
     const lu = (f, jrs, r, k) => { if (typeof f === 'function') return f(r); const o = k[r.cle][f]; return [jrs ? fmt(o.v) + '\u00a0j' : f === 'tmBas' || f === 'tmHaut' ? fmtJ(o.v) : fmtT(o.v), o.q]; };
@@ -1959,7 +2213,7 @@ footer p { margin: 4px 0; }
     $('#legend-fiche').replaceChildren(...(autre ? [itemLegende(cle('k-v1'), m.ville), itemLegende(cle('k-v2'), autre.meta.ville)] : []));
     const recents = (cles) => ['dec', 'jan', 'fev'].reduce((t, k) => t + cles.filter((x) => K[k][x].h > m.hiver_analyse[1] - 10).length, 0), enRec = cl !== 'norm';
     essentiel('#ess-fiche', enRec ? `Sur les 10 derniers hivers sont tombés *${recents(['txHaut', 'tnHaut', 'tmHaut', 'doux'])} des 12 records mensuels de douceur*, et *${recents(['tnBas', 'txBas', 'tmBas', 'froid'])} des 12 records de froid*.`
-      : `Les moyennes ${per} à *${m.ville}*` + (autre ? `, comparées à *${autre.meta.ville}*.` : ', par mois et sur l\'hiver.'));
+      : `Les moyennes ${per} ${aVille(m.ville)}` + (autre ? `, comparées à celles relevées ${aVille(autre.meta.ville)}.` : ', par mois et sur l\'hiver.'));
     $('#note-fiche').hidden = !enRec;
     $('#note-fiche').textContent = `Records calculés sur les mois de décembre à février, de l'hiver ${depuis} à ${labelHiver(m.hiver_analyse[1])}` + (autre && autre.meta.hiver_analyse[0] !== m.hiver_analyse[0] ? ` (${autre.meta.ville} : depuis ${labelHiver(autre.meta.hiver_analyse[0])})` : '') + `. Ce ne sont pas les records absolus de la station : des froids plus anciens, comme février 1956, n'y figurent pas. « (+ 1) » signale une valeur atteinte un autre jour aussi.`;
     $('#note-norm').textContent = 'Tn, Tm et Tx : moyennes des minimales, des moyennes (Tn + Tx) / 2 et des maximales de chaque jour. Jour de gel : Tn sous 0 °C. Jour sans dégel : Tx sous 0 °C. ' +
@@ -2080,7 +2334,7 @@ footer p { margin: 4px 0; }
   function dessinerGel() {
     const m = C.meta, T = m.tendances || {}, k = etat.gel, gel = k === 'n_gel', ref = gel ? m.normale_gel : m.normale_sans_degel, nom = gel ? 'jours de gel' : 'jours sans dégel';
     const der = C.hivers.filter((x) => x.complet_gel).slice(-10);
-    $('#intro-gel').textContent = `Combien de fois gèle-t-il en hiver à ${m.ville}, et jusqu'où descend le froid ? La Tn est la température la plus basse du jour, la Tx la plus haute.`;
+    $('#intro-gel').textContent = `Combien de fois gèle-t-il en hiver ${aVille(m.ville)}, et jusqu'où descend le froid ? La Tn est la température la plus basse du jour, la Tx la plus haute.`;
     $('#titre-gel').textContent = gel ? 'Jours de gel par hiver' : 'Jours sans dégel par hiver';
     essentiel('#ess-gel', `*${fmt(moyenne(der, k), 1)} ${nom}* par hiver sur les ${der.length} derniers, pour une normale de *${fmt(ref, 1)}*.`);
     pastilles('#pas-gel', [pastilleTendance(T[k], '\u00a0j', 1)]);
@@ -2396,10 +2650,16 @@ footer p { margin: 4px 0; }
   function choixComparaison() {
     const per = etat.periode, boite = $('#comp-choix'), autres = etat.ordre.filter((k) => k !== etat.slug);
     $('#comparateur').hidden = etat.dist === 'evolution'; $('#comp-hiver').textContent = per === 'djf' ? 'Un hiver' : 'Une année';
-    if (!autres.includes(etat.compV)) etat.compV = autres[0];
+    if (!autres.includes(etat.compV)) etat.compV = voisine(etat.slug);
+    if (etat.comp === 'ville' && etat.compV && !villes[etat.compV]) charger(etat.compV).then((ok) => { if (ok && etat.vue === 'frequence' && etat.comp === 'ville') dessinerVue(); });
     const hv = C.hivers.map((x) => x.hiver); if (!hv.includes(etat.compH)) etat.compH = hv[hv.length - 1];
     const changer = (f) => { f(); dessinerVue(); };
-    if (etat.comp === 'ville') boite.replaceChildren(h('div', { class: 'seg', role: 'group', 'aria-label': 'Ville comparée' }, autres.map((k) => { const b = h('button', { type: 'button', text: villes[k].meta.ville, 'aria-pressed': String(k === etat.compV) }); b.addEventListener('click', () => changer(() => { etat.compV = k; })); return b; })));
+    if (etat.comp === 'ville') {
+      const s = h('select', { 'aria-label': 'Ville comparée' }, autres.map((k) => h('option', { value: k, text: INDEX[k].ville }))), i = autres.indexOf(etat.compV);
+      s.value = etat.compV; s.addEventListener('change', () => changer(() => { etat.compV = s.value; }));
+      const fl = (d, t) => { const b = h('button', { type: 'button', class: 'rond-btn', 'aria-label': t }, [chevron(d < 0 ? 'g' : 'd')]); b.disabled = !autres[i + d]; b.addEventListener('click', () => { changer(() => { etat.compV = autres[i + d]; }); const x = $('#comp-choix').querySelectorAll('.rond-btn')[d < 0 ? 0 : 1]; if (x && !x.disabled) x.focus({ preventScroll: true }); }); return b; };
+      boite.replaceChildren(h('div', { class: 'comp-nav' }, [fl(-1, 'Ville précédente'), s, fl(1, 'Ville suivante')]));
+    }
     else if (etat.comp === 'hiver') {
       const nom = (x) => per === 'djf' ? 'Hiver ' + labelHiver(x) : MOIS3[per].nom + ' ' + (per === 'dec' ? x - 1 : x), l = (per === 'djf' ? C.hivers : C.mois[per].serie).filter((x) => x.complet && x.anomalie != null), ext = (f) => l.reduce((p, q) => (f(q) > f(p) ? q : p)).hiver;
       const s = h('select', { 'aria-label': per === 'djf' ? 'Hiver comparé' : 'Année comparée' }), og = (t, o) => { const g = h('optgroup', { label: t }); o.forEach((x) => g.appendChild(x)); return g; };
@@ -2411,9 +2671,9 @@ footer p { margin: 4px 0; }
   }
   function dessinerComparaison(K) {
     const per = etat.periode, X = VAR[etat.va], { A, B } = K, QA = (q) => quantile(A.tri, q / 100), QB = (q) => quantile(B.tri, q / 100), cA = 'var(--comp-a)', cB = 'var(--comp-b)', unite = per === 'djf' ? 'par hiver' : 'par mois';
-    const arr = (v) => Math.round(v * 10) / 10, d = arr(arr(QB(50)) - arr(QA(50))), abs = fmtT(Math.abs(d)), doux = d > 0, QQ = per === 'djf' ? "l'hiver" : PERIODES[per], mA = fmtT(QA(50)), mB = fmtT(QB(50));
+    const arr = (v) => Math.round(+(v * 10).toPrecision(12)) / 10, d = arr(arr(QB(50)) - arr(QA(50))), abs = fmtT(Math.abs(d)), doux = d > 0, QQ = per === 'djf' ? "l'hiver" : PERIODES[per], mA = fmtT(QA(50)), mB = fmtT(QB(50));
     $('#titre-dist').textContent = K.mode === 'ville' ? `${A.nom} et ${B.nom}, ${QQ} (${X.s})` : K.mode === 'hiver' ? `${B.nom} face ${per === 'djf' ? 'à tous les hivers' : 'à tous les autres'} (${X.s})` : `Avant et après, ${QQ} (${X.s})`;
-    essentiel('#ess-dist', K.mode === 'ville' ? (d ? `*${B.nom} est plus ${doux ? 'doux' : 'froid'} que ${A.nom} de ${abs}*` : `*${A.nom} et ${B.nom} sont à égalité*`) + ` : la ${X.s} médiane est de ${mB} à ${B.nom}, contre ${mA} à ${A.nom}` + (K.partiel ? `, sur leurs années communes (${K.de} à ${K.a}).` : '.')
+    essentiel('#ess-dist', K.mode === 'ville' ? (d ? `*${B.nom} est plus ${doux ? 'doux' : 'froid'} que ${A.nom} de ${abs}*` : `*${A.nom} et ${B.nom} sont à égalité*`) + ` : la ${X.s} médiane est de ${mB} ${aVille(B.nom)}, contre ${mA} ${aVille(A.nom)}` + (K.partiel ? `, sur leurs années communes (${K.de} à ${K.a}).` : '.')
       : K.mode === 'hiver' ? `*${B.nom} : ${d ? `${abs} ${doux ? 'de plus' : 'de moins'} que d'habitude` : "comme d'habitude"}.* La ${X.s} médiane y est de ${mB}, contre ${mA} sur toute la période.`
       : `*${per === 'djf' ? "L'hiver" : MOIS3[per].nom} est ${d ? `plus ${doux ? 'doux' : 'froid'} de ${abs}` : 'resté au même niveau'} dans la seconde moitié de la période.* La ${X.s} médiane est de ${mB} de ${B.nom.replace(/^.*: /, '')}, contre ${mA} de ${A.nom.replace(/^.*: /, '')}.`);
     $('#legend-dist').replaceChildren(itemLegende(cle('k-comp', cA), A.nom), itemLegende(cle('k-comp', cB), B.nom));
@@ -2476,7 +2736,7 @@ footer p { margin: 4px 0; }
     choixComparaison();
     const m = C.meta, per = etat.periode, vue = etat.dist, tri = valeurs(C, per), nrm = normaleDe(C, per), p = (q) => quantile(tri, q / 100), quand = PERIODES[per], deQuand = per === 'djf' ? "d'hiver" : 'de ' + quand;
     const X = VAR[etat.va], moy = etat.va === 't', sous0 = 100 * rang(tri, 0) / tri.length;
-    $('#intro-dist').textContent = `Quelles températures fait-il à ${m.ville}, de décembre à février, et est-ce que ça change ? Tous les jours de ${C.hivers[0].label} à ${C.hivers[C.hivers.length - 1].label}. La Tm est la référence ; la Tn et la Tx montrent les minimales et les maximales de chaque jour.`;
+    $('#intro-dist').textContent = `Quelles températures fait-il ${aVille(m.ville)}, de décembre à février, et est-ce que ça change ? Tous les jours de ${C.hivers[0].label} à ${C.hivers[C.hivers.length - 1].label}. La Tm est la référence ; la Tn et la Tx montrent les minimales et les maximales de chaque jour.`;
     const QQ = per === 'djf' ? "l'hiver" : quand;
     $('#titre-dist').textContent = { percentiles: 'Courbe des percentiles', densite: 'Fréquence de chaque température', evolution: 'Évolution des percentiles' }[vue] + ` (${X.s}), ` + QQ;
     pastilles('#pas-dist', []);
@@ -2575,14 +2835,13 @@ footer p { margin: 4px 0; }
     const per = etat.periode, mode = etat.pct, a0 = C.meta.hiver_analyse[0], a1 = C.meta.hiver_analyse[1], Q = per === 'djf' ? "l'hiver entier" : PERIODES[per]; let cols, note, evo = false;
     if (mode === 'periode') { cols = Object.keys(PERIODES).map((k) => ({ nom: k === 'djf' ? 'Hiver' : MOIS3[k].nom, tri: valeurs(C, k), n: normaleDe(C, k), actif: k === per }));
       essentiel('#ess-pct', `*${C.meta.ville}*, hiver entier et mois par mois.`); note = 'Couleur : écart à la normale de la colonne.'; }
-    else if (mode === 'ville') { cols = etat.ordre.map((k) => ({ nom: villes[k].meta.ville, tri: valeurs(villes[k], per), n: normaleDe(villes[k], per), actif: k === etat.slug }));
-      essentiel('#ess-pct', `*Les ${etat.ordre.length} villes*, pour ${Q}.`);
-      note = 'Couleur : écart à la normale de chaque ville. La période se choisit dans la carte du dessus.' + etat.ordre.filter((k) => villes[k].meta.hiver_analyse[0] > 1981).map((k) => ` ${villes[k].meta.ville} commence en ${labelHiver(villes[k].meta.hiver_analyse[0])}, sans les grands froids de 1985 et 1987.`).join(''); }
+    else if (mode === 'ville') { $('#titre-pct').textContent = `Les percentiles en tableau (${VAR[etat.va].s})`; $('#note-pct').textContent = percentilesParVille(per, Q); return; }
     else { cols = [];
       for (let d = Math.floor((a0 - 1) / 10) * 10 + 1; d <= a1; d += 10) { const x = Math.max(d, a0), y = Math.min(d + 9, a1); if (y - x + 1 >= 5) cols.push({ nom: `${x}-${String(y % 100).padStart(2, '0')}`, tri: valeurs(C, per, x, y), n: normaleDe(C, per) }); }
       evo = cols.length > 1;
       essentiel('#ess-pct', `*${C.meta.ville}*, pour ${Q}, décennie par décennie.` + (evo ? ' La dernière colonne donne la différence entre la dernière période et la première.' : ''));
       note = `Couleur : écart à la normale 1991-2020. « 1981-90 » regroupe les hivers 1980-81 à 1989-90. La dernière période ne compte que ${a1 - Math.floor((a1 - 1) / 10) * 10} hivers : elle est moins solide que les autres.`; }
+    $('#tab-pct').className = 'tab-pct';
     const T = $('#tab-pct'), vals = (c, q) => quantile(c.tri, q / 100);
     T.replaceChildren(h('thead', null, [h('tr', null, [h('th', { scope: 'col', text: innerWidth <= 720 ? '' : 'Percentile' }), ...cols.map((c) => h('th', { scope: 'col', class: c.actif ? 'actif' : '', text: c.nom })), evo ? h('th', { scope: 'col', text: 'Écart' }) : null])]),
       h('tbody', null, [1, 5, 10, 25, 50, 75, 90, 95, 99].map((q) => h('tr', null, [h('th', { scope: 'row' }, [document.createTextNode('P' + q), h('span', { text: LIB_PCT[q] })]),
@@ -2603,7 +2862,8 @@ footer p { margin: 4px 0; }
   function methode() {
     const m = C.meta, ref = `${m.hiver_ref[0]}-${m.hiver_ref[1]}`, d = (t, p) => h('details', null, [h('summary', { text: t }), h('p', { text: p })]);
     $('#liste-methode').replaceChildren(
-      d('Données', `Série quotidienne de la station ${m.station} (n° ${m.num_poste}, ${fmt(m.alti)} m), du ${dateLongue(m.premiere_date)} au ${dateLongue(m.derniere_date)}. Les valeurs marquées douteuses par Météo-France (code qualité 2) sont écartées. Ces mesures sont contrôlées mais pas homogénéisées : un changement de capteur ou un déplacement de la station peut influencer les tendances.`),
+      ...(INDEX.agen ? [d('Les villes', `${etat.ordre.length} villes. Ce sont les stations de l'indicateur thermique national (ITN), la moyenne de 30 stations avec laquelle Météo-France suit la température du pays, sauf Reims : sa station actuelle n'est ouverte que depuis 2012, trop tard pour calculer une normale 1991-2020. S'y ajoutent Bergerac, Metz et Saint-Girons. La mesure n'est pas toujours faite dans la ville elle-même : à Marignane pour Marseille, au parc Montsouris pour Paris.`)] : []),
+      d('Données', `Série quotidienne de la station ${m.station} (n° ${m.num_poste}, ${fmt(m.alti)} m), du ${dateLongue(C.jours[0].d)} au ${dateLongue(C.jours[C.jours.length - 1].d)}, de décembre à février. Rien d'antérieur n'est utilisé. Les valeurs marquées douteuses par Météo-France (code qualité 2) sont écartées. Ces mesures sont contrôlées mais pas homogénéisées : un changement de capteur ou un déplacement de la station peut influencer les tendances.`),
       d('Température moyenne (Tm)', `Tm = (Tn + Tx) / 2, pour chaque jour. Suivant la convention météorologique, la minimale est relevée de 18 h UTC la veille à 18 h UTC, et la maximale de 6 h UTC à 6 h UTC le lendemain. Un jour où l'une des deux manque est compté comme manquant (${fmt(m.jours_manquants || 0)} ${pluriel(m.jours_manquants || 0, 'jour', 'jours')} d'hiver sur la période).`),
       d('Hiver', `Décembre de l'année N-1, janvier et février de l'année N : l'hiver 2012 est noté 2011-12. Un hiver avec moins de ${Math.round(100 * m.taux_min_hiver)} % de jours disponibles est affiché en pâle et exclu des tendances.`),
       d('Normales', `Moyennes ${ref}. Les normales de l'hiver portent sur les hivers ${labelHiver(m.hiver_ref[0])} à ${labelHiver(m.hiver_ref[1])} : les décembres vont donc de ${m.hiver_ref[0] - 1} à ${m.hiver_ref[1] - 1}. La normale du jour est la moyenne de chaque date, lissée sur 15 jours.`),
