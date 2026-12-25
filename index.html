@@ -885,10 +885,17 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
 @media (max-width: 360px) { .rang li > button, .r-axe { grid-template-columns: 1.2rem 5.9rem minmax(0, 1fr) 3.1rem; } .r-nom { font-size: .8125rem; } }
 @media print { dialog.choix { display: none; } .rang.ferme .pli { display: list-item; } .carte-col { position: static; } }
 
+/* Boutons des cartes : teintés à la couleur de l'onglet, pleins au survol */
+.card .rond-btn, .card .voir { border: 1.5px solid color-mix(in srgb, var(--o, var(--vdf)) 72%, transparent); background: color-mix(in srgb, var(--o, var(--vdf)) 20%, var(--surface-2)); color: var(--fort); transition: background .15s, color .15s, box-shadow .15s; }
+.card .rond-btn svg { stroke-width: 2.7; } .card .voir { font-weight: 650; }
+.card .rond-btn:hover:not(:disabled), .card .voir:hover:not(:disabled) { background: var(--o, var(--vdf)); border-color: var(--o, var(--vdf)); color: var(--nav-texte); box-shadow: 0 0 calc(18px * var(--lueur)) -4px var(--o, var(--vdf)); }
 /* Carte des écarts : contour fin, néon sur les bulles, les chiffres et les barres */
 .ec-haut { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 30px; margin: 2px 0 12px; }
-.temps { display: flex; align-items: center; gap: 10px; } .temps select { font: 650 1.0625rem/1.2 var(--titre); padding: 11px 36px 11px 18px; border-radius: 999px; min-width: 0; }
-.temps .lire { margin: 0; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 7rem; min-height: 44px; font-weight: 650; color: var(--fort); } .temps .lire svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; } .temps .lire[aria-pressed="true"] { background: var(--o); border-color: var(--o); color: var(--nav-texte); }
+.temps { display: flex; align-items: center; gap: 12px; }
+.pas-temps { display: inline-flex; align-items: center; min-width: 0; padding: 4px; border-radius: 999px; border: 1.5px solid color-mix(in srgb, var(--o) 78%, transparent); background: color-mix(in srgb, var(--o) 17%, var(--surface-2)); box-shadow: 0 0 calc(20px * var(--lueur)) -8px var(--o); }
+.temps .rond-btn, .temps .lire { background: var(--o); border-color: var(--o); color: var(--nav-texte); } .temps .rond-btn { flex: none; width: 44px; height: 44px; } .temps .rond-btn svg { width: 21px; height: 21px; stroke-width: 3; } .temps .rond-btn:hover:not(:disabled), .temps .lire:hover { background: color-mix(in srgb, var(--o) 82%, var(--fort)); border-color: color-mix(in srgb, var(--o) 82%, var(--fort)); }
+.temps select { min-width: 0; border: 0; background-color: transparent; font: 700 1.125rem/1.2 var(--titre); color: var(--fort); padding: 10px 36px 10px 18px; }
+.temps .lire { margin: 0; display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-width: 7.8rem; min-height: 55px; padding: 0 22px; border-radius: 999px; font: 700 1.0625rem/1 var(--titre); box-shadow: 0 0 calc(22px * var(--lueur)) -5px var(--o); } .temps .lire svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; } .temps .lire[aria-pressed="true"] { background: var(--fort); border-color: var(--fort); color: var(--page); }
 .ec-bilan { display: flex; gap: 34px; } .ec-bilan > div { display: grid; grid-template-columns: auto auto; column-gap: 16px; align-items: center; } .ec-bilan b { grid-row: 1 / 3; font: 750 2.5rem/1 var(--titre); letter-spacing: -.01em; color: var(--e); text-shadow: 0 0 calc(7px * var(--lueur)) color-mix(in srgb, var(--c) 85%, transparent), 0 0 calc(26px * var(--lueur)) var(--c); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ec-bilan span { font-size: .875rem; line-height: 1.35; color: var(--ink-2); } .ec-bilan span:last-child { color: var(--ink); font-weight: 600; }
 .ruban { position: relative; height: 64px; } .egal { display: flex; align-items: center; height: 100%; } .egal i { flex: 1; height: var(--k); margin: 0 clamp(1px, .22vw, 4px); border-radius: 99px; background: var(--c); box-shadow: 0 0 calc(14px * var(--lueur) * var(--a)) var(--c); transition: opacity .2s; } .egal i.la { box-shadow: 0 0 calc(20px * var(--lueur)) var(--c); } 
@@ -908,8 +915,8 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
 .extremes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 26px; margin-top: 22px; } .extremes h4 { grid-column: 1 / -1; margin: 0; font: 700 1.0625rem/1.2 var(--titre); color: var(--fort); } .extremes h5 { margin: 0 0 4px; font: 600 .875rem/1.3 Inter, system-ui, sans-serif; color: var(--ink-2); }
 .extremes button { display: grid; grid-template-columns: 1fr auto; width: 100%; gap: 7px 8px; padding: 9px 0; border: 0; background: none; color: var(--ink); font: 500 .9375rem/1.2 Inter, system-ui, sans-serif; text-align: left; cursor: pointer; } .extremes button b { color: var(--e); font-variant-numeric: tabular-nums; text-shadow: 0 0 calc(12px * var(--lueur)) var(--c); } .extremes button:hover span { color: var(--fort); }
 .extremes .jauge { grid-column: 1 / -1; height: 3px; border-radius: 3px; background: linear-gradient(90deg, transparent, var(--c) 40%, var(--e)); box-shadow: 0 0 calc(9px * var(--lueur)) color-mix(in srgb, var(--c) 60%, transparent); transition: width .3s; } #note-ecarts { margin: 20px 0 0; font-size: .875rem; line-height: 1.5; color: var(--ink-2); } #vers-carte { flex: none; }
-@media (max-width: 720px) { .temps { width: 100%; gap: 8px; } .temps select { flex: 1; padding: 11px 28px 11px 14px; } .temps .lire { min-width: 0; } .ec-bilan { flex-wrap: wrap; gap: 12px 24px; } .ec-bilan b { font-size: 2.125rem; } .ruban, .ruban input, .ruban input::-webkit-slider-thumb { height: 54px; } .ruban input::-moz-range-thumb { height: 54px; } }
-@media (max-width: 480px) { .temps .lire { font-size: 0; gap: 0; width: 44px; padding: 0; } .f-v b { font-size: 2.375rem; } .f-corps { gap: 12px 24px; } .extremes { gap: 6px 18px; } }
+@media (max-width: 720px) { .temps { width: 100%; gap: 9px; } .pas-temps { flex: 1; } .temps select { flex: 1; width: 100%; text-align: center; text-align-last: center; padding: 10px 28px 10px 14px; } .temps .lire { min-width: 0; } .ec-bilan { flex-wrap: wrap; gap: 12px 24px; } .ec-bilan b { font-size: 2.125rem; } .ruban, .ruban input, .ruban input::-webkit-slider-thumb { height: 54px; } .ruban input::-moz-range-thumb { height: 54px; } }
+@media (max-width: 480px) { .temps .lire { flex: none; font-size: 0; gap: 0; width: 55px; padding: 0; } .temps .lire svg { width: 21px; height: 21px; } .f-v b { font-size: 2.375rem; } .f-corps { gap: 12px 24px; } .extremes { gap: 6px 18px; } }
 </style>
 </head>
 <body>
@@ -1113,9 +1120,11 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
       </div>
       <div class="ec-haut">
         <div class="temps">
-          <button type="button" class="rond-btn" id="ec-prev" aria-label="Précédent"></button>
-          <select id="sel-ecarts" aria-label="Choisir l'année de la carte"></select>
-          <button type="button" class="rond-btn" id="ec-next" aria-label="Suivant"></button>
+          <div class="pas-temps">
+            <button type="button" class="rond-btn" id="ec-prev" aria-label="Précédent"></button>
+            <select id="sel-ecarts" aria-label="Choisir l'année de la carte"></select>
+            <button type="button" class="rond-btn" id="ec-next" aria-label="Suivant"></button>
+          </div>
           <button type="button" class="voir lire" id="ec-lire" aria-pressed="false"></button>
         </div>
         <div class="ec-bilan" id="ec-bilan" aria-live="off"></div>
@@ -1998,9 +2007,17 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
   }
 
   // ---- La carte des écarts : toutes les stations, un hiver ou un mois à la fois, dans la référence choisie en haut
-  const ecartDe = (s, hv, per, ref) => {   // chaque station est centrée avec son propre rythme, celui de ses hivers
+  // Le rythme de réchauffement d'une station pour la période affichée : celui du script quand la station est chargée, sinon la même pente de Sen, calculée sur les écarts du résumé
+  const pentes = {};
+  function penteDe(s, per) {
+    if (per === 'djf') return INDEX[s].pente; const V = villes[s]; if (V && V.mois) return V.mois[per].tendance.pente_decennie;
+    const k = s + per; if (pentes[k] != null) return pentes[k];
+    const l = INDEX[s].am[per].map((v, i) => [i, v]).filter((x) => x[1] != null), p = []; for (let i = 0; i < l.length; i++) for (let j = i + 1; j < l.length; j++) p.push((l[j][1] - l[i][1]) / (l[j][0] - l[i][0]));
+    p.sort((x, y) => x - y); const n = p.length; return (pentes[k] = 10 * (n % 2 ? p[(n - 1) / 2] : (p[n / 2 - 1] + p[n / 2]) / 2));
+  }
+  const ecartDe = (s, hv, per, ref) => {   // chaque station est centrée avec son propre rythme, celui de la période affichée
     const R = INDEX[s], v = (per === 'djf' ? R.anom : (R.am || {})[per] || [])[hv - R.debut];
-    return v == null ? null : ref === 'centre' ? v - R.pente / 10 * (hv - (C.meta.hiver_ref[0] + C.meta.hiver_ref[1]) / 2) : v;
+    return v == null ? null : ref === 'centre' ? v - penteDe(s, per) / 10 * (hv - (C.meta.hiver_ref[0] + C.meta.hiver_ref[1]) / 2) : v;
   };
 
   // Rouge, blanc, bleu : blanc à la normale, puis de plus en plus foncé quand l'écart grandit. Repères à 0, 12, 25, 50, 75 et 100 % de l'échelle.
@@ -2471,8 +2488,8 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
     const v = serie.filter((x) => x.complet).map((x) => x.anomalie), doux = r.anomalie >= 0;
     return rangTexte(rangDe(v, r.anomalie, doux), doux ? 'plus doux' : 'plus froid', fem);
   };
-  // Climat centré : la normale 1991-2020 (centre 2005,5) est déplacée jusqu'à chaque hiver, au rythme constant
-  // du réchauffement des hivers de la ville (pente de Sen sur toute la période, la même pour les trois mois).
+  // Climat centré : la normale 1991-2020 (centre 2005,5) est déplacée jusqu'à chaque hiver, au rythme de réchauffement
+  // de la période affichée (pente de Sen sur toute la série) : l'hiver entier, décembre, janvier et février ont chacun le leur.
   function intervalleSen(serie) {   // intervalle à 95 % de la pente de Sen, par les rangs de Mann-Kendall
     const l = serie.filter((r) => r.complet && r.anomalie != null), n = l.length, p = [];
     for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) p.push((l[j].anomalie - l[i].anomalie) / (l[j].hiver - l[i].hiver));
@@ -2480,33 +2497,35 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
     const e = 1.96 * Math.sqrt(n * (n - 1) * (2 * n + 5) / 18), rang = (k) => p[Math.max(0, Math.min(p.length - 1, Math.round(k)))];
     return { bas: rang((p.length - e) / 2 - 1), haut: rang((p.length + e) / 2) };
   }
-  function rythmeDe(V) {
-    if (V.rythme) return V.rythme;
-    const t = V.meta.tendances.anomalie;
-    return (V.rythme = Object.assign({ an: t.pente_decennie / 10, milieu: (V.meta.hiver_ref[0] + V.meta.hiver_ref[1]) / 2, tendance: t }, intervalleSen(V.hivers)));
+  function rythmeDe(V, per = 'djf') {
+    const garde = V.rythmes || (V.rythmes = {}); if (garde[per]) return garde[per];
+    const t = per === 'djf' ? V.meta.tendances.anomalie : V.mois[per].tendance;
+    return (garde[per] = Object.assign({ an: t.pente_decennie / 10, milieu: (V.meta.hiver_ref[0] + V.meta.hiver_ref[1]) / 2, tendance: t }, intervalleSen(per === 'djf' ? V.hivers : V.mois[per].serie)));
   }
   const milieuTxt = () => String(rythmeDe(C).milieu).replace('.', ',');
-  const decale = (hv) => { const r = rythmeDe(C); return r.an * (hv - r.milieu); };
-  const flou = (hv) => { const r = rythmeDe(C), d = hv - r.milieu, x = [(r.an - r.bas) * d, (r.an - r.haut) * d]; return [Math.min(...x), Math.max(...x)]; };
-  const marge = (hv) => { const f = flou(hv); return '±\u00a0' + fmt((f[1] - f[0]) / 2, 1) + '\u00a0°C'; };
+  const decale = (hv, per) => { const r = rythmeDe(C, per); return r.an * (hv - r.milieu); };
+  const flou = (hv, per) => { const r = rythmeDe(C, per), d = hv - r.milieu, x = [(r.an - r.bas) * d, (r.an - r.haut) * d]; return [Math.min(...x), Math.max(...x)]; };
+  const marge = (hv, per) => { const f = flou(hv, per); return '±\u00a0' + fmt((f[1] - f[0]) / 2, 1) + '\u00a0°C'; };
   const centre = () => etat.ref === 'centre';
   // Une série prête à tracer dans la référence choisie ; l'échelle couvre les deux pour que les barres restent comparables
-  function serieRef(l) {
-    const vals = l.flatMap((r) => r.anomalie == null ? [] : [r.anomalie, r.anomalie - decale(r.hiver), r.loess_bas, r.loess_haut, ...flou(r.hiver)]);
-    return { vals, lignes: !centre() ? l : l.map((r) => { const f = flou(r.hiver); return Object.assign({}, r, { fixe: r.anomalie, anomalie: r.anomalie == null ? null : r.anomalie - decale(r.hiver), loess: null, loess_bas: null, loess_haut: null, flou: f }); }) };
+  function serieRef(l, per) {
+    const vals = l.flatMap((r) => r.anomalie == null ? [] : [r.anomalie, r.anomalie - decale(r.hiver, per), r.loess_bas, r.loess_haut, ...flou(r.hiver, per)]);
+    return { vals, lignes: !centre() ? l : l.map((r) => { const f = flou(r.hiver, per); return Object.assign({}, r, { fixe: r.anomalie, anomalie: r.anomalie == null ? null : r.anomalie - decale(r.hiver, per), loess: null, loess_bas: null, loess_haut: null, flou: f }); }) };
   }
   function climatCentre() {
-    const m = C.meta, R = rythmeDe(C), r10 = signe(10 * R.an, 2) + '\u00a0°C', ref = `${m.hiver_ref[0]}-${m.hiver_ref[1]}`, der = C.hivers.filter((x) => x.complet).slice(-1)[0], ec = decale(der.hiver), ans = der.hiver - R.milieu;
+    const m = C.meta, per = etat.tper, X = per === 'djf' ? null : MOIS3[per], serie = X ? C.mois[per].serie : C.hivers, R = rythmeDe(C, per), ref = `${m.hiver_ref[0]}-${m.hiver_ref[1]}`, der = serie.filter((x) => x.complet).slice(-1)[0], ec = decale(der.hiver, per), ans = der.hiver - R.milieu;
+    const mois = (nom) => (/^[aeiouy]/i.test(nom) ? "d'" : 'de ') + nom.toLowerCase(), r10 = (p) => signe(10 * rythmeDe(C, p).an, 2) + '\u00a0°C', quoi = X ? `des mois ${mois(X.nom)}` : 'des hivers', cas = X ? `${X.nom.toLowerCase()} ${der.annee}` : `l'hiver ${der.label}`;
     $('#intro-anom').textContent = centre()
       ? `Chaque hiver est comparé au climat de son époque : la normale suit le réchauffement, année après année. Rouge, c'était plus doux que ce climat ; bleu, plus froid.`
       : `L'écart à la normale ${ref} : rouge, c'était plus doux ; bleu, plus froid. La barre du haut choisit l'hiver entier ou un mois, et la référence.`;
     $('#aide-ref').replaceChildren(
-      h('p', { text: `La normale ${ref} décrit le climat de son milieu, ${milieuTxt()}. Le climat centré la déplace jusqu'à chaque hiver, comme une fenêtre de 30 ans qui glisserait avec lui, au rythme de réchauffement des hivers de ${m.ville} : ${r10} par décennie. Ce rythme est constant, calculé de ${labelHiver(R.tendance.x_debut)} à ${labelHiver(R.tendance.x_fin)}, et le même pour les trois mois.` }),
-      h('p', { text: `Exemple, l'hiver ${der.label} : ${fmtEcart(der.anomalie)} par rapport à ${ref}. De ${milieuTxt()} à ${der.hiver}, il y a ${fmt(ans, 1)} ans. À ce rythme, le climat a gagné ${fmtT(ec)}. L'écart au climat centré est donc de ${fmtEcart(der.anomalie - ec)} (${marge(der.hiver)}). Avant ${Math.floor(R.milieu)}, c'est l'inverse : le climat était plus froid, l'écart augmente.` }),
-      h('p', { text: `À lire avec prudence : le rythme est lui-même incertain, de ${signe(10 * R.bas, 2)} à ${signe(10 * R.haut, 2)} °C par décennie (95 %). Et il contient une part de variabilité naturelle, comme celle de l'oscillation nord-atlantique : on retire la tendance observée, pas exactement l'effet des activités humaines.` + (estSig(R.tendance) ? '' : ` À ${m.ville}, cette tendance n'est pas significative.`) }));
+      h('p', { text: `La normale ${ref} décrit le climat de son milieu, ${milieuTxt()}. Le climat centré la déplace jusqu'à chaque année, comme une fenêtre de 30 ans qui glisserait avec elle, au rythme du réchauffement ${quoi} ${aVille(m.ville)} : ${r10(per)} par décennie.` }),
+      h('p', { text: `Chaque période a son propre rythme, constant de ${labelHiver(R.tendance.x_debut)} à ${labelHiver(R.tendance.x_fin)} : ${r10('djf')} par décennie pour l'hiver entier, ${r10('dec')} en décembre, ${r10('jan')} en janvier et ${r10('fev')} en février.` }),
+      h('p', { text: `Exemple, ${cas} : ${fmtEcart(der.anomalie)} par rapport à ${ref}. De ${milieuTxt()} à ${der.hiver}, il y a ${fmt(ans, 1)} ans. À ce rythme, le climat a changé de ${fmtEcart(ec)}. L'écart au climat centré est donc de ${fmtEcart(der.anomalie - ec)} (${marge(der.hiver, per)}). Avant ${Math.floor(R.milieu)}, le décalage est de sens inverse.` }),
+      h('p', { text: `À lire avec prudence : ce rythme est lui-même incertain, de ${signe(10 * R.bas, 2)} à ${signe(10 * R.haut, 2)} °C par décennie (95 %)` + (X ? ', et il l\'est plus sur un seul mois que sur l\'hiver entier' : '') + `. Il contient aussi une part de variabilité naturelle, comme celle de l'oscillation nord-atlantique : on retire la tendance observée, pas exactement l'effet des activités humaines.` + (estSig(R.tendance) ? '' : ` ${aVille(m.ville)[0].toUpperCase() + aVille(m.ville).slice(1)}, cette tendance n'est pas significative.`) }));
   }
   function tuilesTemp() {
-    const m = C.meta, ta = (m.tendances || {}).anomalie || {}, l = serieRef(C.hivers).lignes.filter((x) => x.complet && x.anomalie != null);
+    const m = C.meta, ta = (m.tendances || {}).anomalie || {}, l = serieRef(C.hivers, 'djf').lignes.filter((x) => x.complet && x.anomalie != null);
     const froid = l.reduce((a, b) => (b.anomalie < a.anomalie ? b : a)), doux = l.reduce((a, b) => (b.anomalie > a.anomalie ? b : a)), der = l.slice(-10), rap = centre() ? ' par rapport au climat centré' : ' par rapport à la normale';
     poserTuiles('#tiles-temp', [
       { c: centre() ? 'neutre' : ton(ta.pente_decennie), l: centre() ? 'Réchauffement retiré' : 'Tendance des hivers', v: signe(ta.pente_decennie, 2) + '\u00a0°C', s: `par décennie depuis ${labelHiver(ta.x_debut)}, ${estSig(ta) ? 'significatif' : 'non significatif'}` },
@@ -2516,18 +2535,18 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
   const legendeEcarts = (nom) => [itemLegende(cle('k-carre chaud'), nom + ' plus doux'), itemLegende(cle('k-carre froid'), nom + ' plus froid'),
     ...(centre() ? [itemLegende(cle('k-ci'), 'Incertitude du climat centré (95 %)')]
       : [itemLegende(cle('k-ligne', 'var(--fort)'), 'Évolution de fond (LOESS)'), itemLegende(cle('k-ci'), 'Incertitude à 95 %'), itemLegende(cle('k-points', 'var(--ink-2)'), 'Tendance de Sen')])];
-  const pastilleRetrait = () => { const R = rythmeDe(C), p = h('span', { class: 'pastille' }); p.append(h('b', { text: signe(10 * R.an, 2) + '\u00a0°C par décennie' }), ' retirés'); return p; };
+  const pastilleRetrait = (per) => { const R = rythmeDe(C, per), p = h('span', { class: 'pastille' }); p.append(h('b', { text: signe(10 * R.an, 2) + '\u00a0°C par décennie' }), ' retirés'); return p; };
   // Les valeurs communes au cadre de lecture en mode centré
-  const vCentre = (r, normale) => [{ v: fmtEcart(r.anomalie), l: 'Écart au climat centré', c: teinte(r.anomalie) }, { v: fmtEcart(r.fixe), l: 'Écart à 1991-2020', c: teinte(r.fixe) }, { v: fmtT(r.t_moy), l: 'Moyenne' },
-    { v: fmtT(normale + decale(r.hiver)), l: 'Climat centré', c: 'var(--fort)' }, { v: marge(r.hiver), l: 'Incertitude' }];
+  const vCentre = (r, normale, per) => [{ v: fmtEcart(r.anomalie), l: 'Écart au climat centré', c: teinte(r.anomalie) }, { v: fmtEcart(r.fixe), l: 'Écart à 1991-2020', c: teinte(r.fixe) }, { v: fmtT(r.t_moy), l: 'Moyenne' },
+    { v: fmtT(normale + decale(r.hiver, per)), l: 'Climat centré', c: 'var(--fort)' }, { v: marge(r.hiver, per), l: 'Incertitude' }];
   // Un seul graphique : l'hiver entier ou un mois, dans la référence choisie. L'année choisie reste la même d'une période à l'autre.
   function dessinerAnomalies() {
     const m = C.meta, per = etat.tper, X = per === 'djf' ? null : C.mois[per], nom = X && MOIS3[per].nom, serie = X ? X.serie : C.hivers, nrm = X ? X.normale : m.normale_djf, ta = X ? X.tendance : (m.tendances || {}).anomalie;
-    const D = serieRef(serie), l = D.lignes.filter((r) => r.complet && r.anomalie != null), der = l.slice(-10), n = l.length, fin = l[n - 1], quoi = (centre() ? 'écart au climat centré' : 'écart à la normale');
+    const D = serieRef(serie, per), l = D.lignes.filter((r) => r.complet && r.anomalie != null), der = l.slice(-10), n = l.length, fin = l[n - 1], quoi = (centre() ? 'écart au climat centré' : 'écart à la normale');
     $('#h-anom').textContent = X ? `${nom} : ${quoi}, année par année` : quoi[0].toUpperCase() + quoi.slice(1) + ', hiver par hiver';
-    essentiel('#ess-anom', (centre() ? `Le climat centré passe de *${fmtT(nrm + decale(l[0].hiver))}* en ${X ? l[0].annee : l[0].label} à *${fmtT(nrm + decale(fin.hiver))}* en ${X ? fin.annee : fin.label}.` : `${X ? nom : "L'hiver"} est à *${fmtT(nrm)}* en moyenne (1991-2020).`)
+    essentiel('#ess-anom', (centre() ? `Le climat centré passe de *${fmtT(nrm + decale(l[0].hiver, per))}* en ${X ? l[0].annee : l[0].label} à *${fmtT(nrm + decale(fin.hiver, per))}* en ${X ? fin.annee : fin.label}.` : `${X ? nom : "L'hiver"} est à *${fmtT(nrm)}* en moyenne (1991-2020).`)
       + ` Sur les 10 derniers, *${der.filter((r) => r.anomalie > 0).length}* ont été plus doux.`);
-    pastilles('#pas-anom', [centre() ? pastilleRetrait() : pastilleTendance(ta, '\u00a0°C', 2)]);
+    pastilles('#pas-anom', [centre() ? pastilleRetrait(per) : pastilleTendance(ta, '\u00a0°C', 2)]);
     $('#legend-anom').replaceChildren(...legendeEcarts(X ? 'Mois' : 'Hiver'));
     const inc = serie.filter((x) => !x.complet).map((x) => X ? x.annee : x.label), un = X ? 'mois' : 'hiver';
     $('#aide-anom').textContent = centre() ? `Une barre rouge est un ${un} plus doux que le climat de son époque, une barre bleue un ${un} plus froid. La zone grise est l'incertitude sur ce climat : elle s'élargit quand on s'éloigne de ${milieuTxt()}. Quand une barre n'en sort pas, on ne peut pas affirmer que le ${un} était plus doux ou plus froid que le climat de son époque.`.replace('le hiver', "l'hiver")
@@ -2538,7 +2557,7 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
     etat.barres = dessinerEcarts({ cle: 'anom', choisi: (hv) => carteEcarts.aller && carteEcarts.aller(hv), boite: $('#chart-anom'), hauteur: [500, 350], nom: $('#h-anom').textContent, lignes: D.lignes, vals: D.vals, tendance: centre() ? null : ta, unite: centre() ? '°C d\'écart au climat centré' : null,
       annee: !!X, court: X && MOIS3[per].court, noms: X ? ['Année précédente', 'Année suivante'] : null,
       lire: (r) => {
-        const base = centre() ? vCentre(r, nrm) : [{ v: fmtEcart(r.anomalie), l: 'Écart à la normale', c: teinte(r.anomalie) }, { v: fmtT(r.t_moy), l: 'Moyenne' }, surSen(r)];
+        const base = centre() ? vCentre(r, nrm, per) : [{ v: fmtEcart(r.anomalie), l: 'Écart à la normale', c: teinte(r.anomalie) }, { v: fmtT(r.t_moy), l: 'Moyenne' }, surSen(r)];
         const tete = { titre: X ? `${nom} ${r.annee}` : 'Hiver ' + r.label, sous: r.anomalie == null ? 'pas de données' : r.complet ? `${rangEcart(D.lignes, r)} sur ${n}` : un + ' incomplet' };
         if (!X) return Object.assign(tete, { vals: centre() ? base : [...base, nMois(r, 'dec'), nMois(r, 'jan'), nMois(r, 'fev')] });
         const j = joursDuMois(r.hiver, per), b = extremeDe(j, -1), h2 = extremeDe(j, 1), gel = { v: fmt(j.filter((x) => x.tn != null && x.tn < 0).length) + '\u00a0j', l: 'Jours de gel' };
@@ -3116,8 +3135,8 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
       d('Température moyenne (Tm)', `Tm = (Tn + Tx) / 2, pour chaque jour. Suivant la convention météorologique, la minimale est relevée de 18 h UTC la veille à 18 h UTC, et la maximale de 6 h UTC à 6 h UTC le lendemain. Un jour où l'une des deux manque est compté comme manquant (${fmt(m.jours_manquants || 0)} ${pluriel(m.jours_manquants || 0, 'jour', 'jours')} d'hiver sur la période).`),
       d('Hiver', `Décembre de l'année N-1, janvier et février de l'année N : l'hiver 2012 est noté 2011-12. Un hiver avec moins de ${Math.round(100 * m.taux_min_hiver)} % de jours disponibles est affiché en pâle et exclu des tendances.`),
       d('Normales', `Moyennes ${ref}. Les normales de l'hiver portent sur les hivers ${labelHiver(m.hiver_ref[0])} à ${labelHiver(m.hiver_ref[1])} : les décembres vont donc de ${m.hiver_ref[0] - 1} à ${m.hiver_ref[1] - 1}. La normale du jour est la moyenne de chaque date, lissée sur 15 jours.`),
-      ...(etat.ordre.length > 1 ? [d('Carte des écarts', `Chaque station est comparée à sa propre normale ${ref}. En climat centré, elle l'est au climat de son époque, avec son propre rythme de réchauffement : une partie des différences entre stations vient de ces rythmes, qui sont incertains. Le fond de couleur est interpolé entre les stations de plaine par la méthode de Barnes, en deux passes de 160 puis 96 km de portée. Test : en retirant chaque station pour l'estimer avec les autres (31 stations, 1981-2026), l'erreur typique est de 0,3 °C pour l'hiver et 0,4 °C pour un mois. En altitude l'erreur est plus forte : le fond s'écarte en moyenne de 0,8 °C (hiver) à 1,2 °C (mois) de ce qui a été mesuré à Bourg-Saint-Maurice. Le fond donne donc l'allure générale, la valeur exacte se lit dans les bulles. Les hivers et les mois où il manque plus de 10 % des jours restent vides.`)] : []),
-      d('Climat centré', `Normale ${ref} déplacée jusqu'à l'hiver N : normale + rythme × (N − ${milieuTxt()}), avec un rythme constant de ${signe(10 * rythmeDe(C).an, 2)} °C par décennie, la pente de Sen des hivers sur toute la période. Le même rythme sert aux trois mois, car mois par mois il est trop incertain. L'intervalle à 95 % vient des rangs de Mann-Kendall. La démarche est proche de celle de MétéoSuisse et de Rigal et al. (2019) sur les normales d'un climat qui change.`),
+      ...(etat.ordre.length > 1 ? [d('Carte des écarts', `Chaque station est comparée à sa propre normale ${ref}. En climat centré, elle l'est au climat de son époque, avec son propre rythme de réchauffement pour la période affichée : une partie des différences entre stations vient de ces rythmes, qui sont incertains. Le fond de couleur est interpolé entre les stations de plaine par la méthode de Barnes, en deux passes de 160 puis 96 km de portée. Test : en retirant chaque station pour l'estimer avec les autres (31 stations, 1981-2026), l'erreur typique est de 0,3 °C pour l'hiver et 0,4 °C pour un mois. En altitude l'erreur est plus forte : le fond s'écarte en moyenne de 0,8 °C (hiver) à 1,2 °C (mois) de ce qui a été mesuré à Bourg-Saint-Maurice. Le fond donne donc l'allure générale, la valeur exacte se lit dans les bulles. Les hivers et les mois où il manque plus de 10 % des jours restent vides.`)] : []),
+      d('Climat centré', `Normale ${ref} déplacée jusqu'à l'hiver N : normale + rythme × (N − ${milieuTxt()}), avec un rythme constant d'une année à l'autre, la pente de Sen sur toute la série. L'hiver entier et chaque mois ont le leur : ${aVille(m.ville)}, ${['djf', 'dec', 'jan', 'fev'].map((p) => signe(10 * rythmeDe(C, p).an, 2) + (p === 'djf' ? ' °C par décennie pour l\'hiver' : ' en ' + MOIS3[p].nom.toLowerCase())).join(', ')}. Un mois seul varie plus d'une année à l'autre que l'hiver entier : son rythme est donc plus incertain. En moyenne sur 42 stations de plaine, février se réchauffe plus vite que janvier (0,44 °C de plus par décennie), mais cette différence n'est pas significative (p = 0,10). L'écart centré de l'hiver n'est pas exactement la moyenne de ceux des trois mois. L'intervalle à 95 % vient des rangs de Mann-Kendall. La démarche est proche de celle de MétéoSuisse et de Rigal et al. (2019) sur les normales d'un climat qui change.`),
       d('Seuil de vague de froid', `${m.percentile}e percentile de tous les jours de décembre à février des hivers ${labelHiver(m.hiver_ref[0])} à ${labelHiver(m.hiver_ref[1])} : ${fmtJ(m.seuil)}. Le choix du P10 vient des indices de froid de l'ETCCDI (Expert Team on Climate Change Detection and Indices, OMM). Eux le calculent sur la Tn et la Tx, pour chaque jour du calendrier. Ici, c'est une adaptation : un seul seuil pour tout l'hiver, sur la Tm.`),
       d('Vague de froid et pic', `Au moins ${m.duree_min} jours consécutifs strictement sous le seuil` + (aPic(m) ? `, dont au moins ${m.pic_min} jour de pic, sous le ${m.percentile_pic}e percentile (${fmtJ(m.seuil_pic)}). Le pic compte dans la durée : 2 jours sous le P10 et 1 jour sous le P5 qui se suivent font une vague de froid de 3 jours. ${fmt(m.suites_sans_pic)} ${pluriel(m.suites_sans_pic, 'série est écartée', 'séries sont écartées')} faute de pic` : '') + '. Un jour manquant interrompt l\'épisode. La recherche se limite à décembre, janvier et février. L\'exigence d\'un pic sous le P5 est un ajout de Hiver Scope. La durée de 3 jours est plus souple que celle de l\'indice de durée du froid de l\'ETCCDI (CSDI), qui en demande 6. La définition de Météo-France, elle, porte sur la température moyenne du pays : elle ne s\'applique pas à une station seule.'),
       d('Sévérité', 'Somme, sur la durée de l\'épisode, des écarts entre le seuil P10 et la température du jour, en °C·jour.'),
